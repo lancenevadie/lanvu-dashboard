@@ -1,0 +1,4 @@
+property_id,original_balance,interest_rate,amortization_years,monthly_payment,annual_debt_service,min_dscr
+P1,6550000,0.0575,30,38224.02,458688.27,1.25
+P2,12375000,0.056,30,71042.27,852507.29,1.25
+P3,17700000,0.061,30,107261.08,1287132.92,1.25

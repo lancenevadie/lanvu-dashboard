@@ -1,0 +1,11 @@
+line_item,category,actual
+rental_income_collected,income,100833
+other_income,income,7331
+payroll,expense,8434
+repairs_maintenance,expense,2339
+utilities,expense,4509
+marketing,expense,1178
+admin,expense,2007
+management_fee,expense,3245
+property_tax,expense,23181
+insurance,expense,3400

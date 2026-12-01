@@ -1,0 +1,387 @@
+ ▐▛███▛█   Claude Code v2.1.332
+▝▜██████▀  Opus 5.5 · Claude Pro
+ ▝▝   ▝▝   ~\Projects\portfolio-pulse
+
+
+> /clear                                                                        
+
+> You are a strict, careful READ-ONLY auditor for this graded class project. Do 
+  not edit or create any file, run load.py, start/stop processes, or open       
+  websites. If you can't verify something, write UNSURE; never guess.           
+  SOURCES OF TRUTH (earlier wins): 1)                                           
+  ..\itom-final-resources\Final_Project_Presentation_and_Delivery.txt 2)        
+  ..\itom-final-resources\Final_Project_Chrome_DevTools_MCP_Guide.txt and       
+  Final_Project_Cloud_Bonus_Guide.txt 3) AM_PLAYBOOK.md 4) CLAUDE.md,           
+  AGENTS.md, README.md, PROGRESS.md, REVIEW_LATER.md, decisions.md. Ignore      
+  DECISION_NOTES.md.                                                            
+  Audit everything tracked in git (git ls-files, git log), including .claude/,  
+  .mcp.json, scripts/, app/, tests/, data/, work/.                              
+  Check: A) Requirements 1-6, the 3 Rules and every Deduction: PASS/PARTLY/FAIL 
+  with file:line. B) The 7 quality dimensions: level today and exactly what's   
+  missing for the next. C) Trace run 2026-10_20261128-143607 from raw files to  
+  dashboard screenshot; recompute Corvel Heights NOI, NOI vs plan, occupancy,   
+  collections, 61+ late, DSCR from data/raw/2026-10. D) Every AM_PLAYBOOK §5    
+  STOP rule: is it in validate.py, and is there a test? E) Contradictions or    
+  stale statements across the .md files; README claims the code doesn't back    
+  up. F) Ways an agent could still bypass the data/raw protection or the        
+  approval stop. G) Personal data, emails, names (Zato, APG, AustralAsian,      
+  Bellwether, CoStar), secrets in tracked files and transcripts. H) What's      
+  missing for submission. I) Cloud bonus readiness.                             
+  Output: short sections A-I, then a ranked list: BLOCKER / POINTS AT RISK /    
+  NICE TO HAVE, each with file:line and how you verified it. Up to 150 lines.   
+
+  Read 1 file, ran 4 shell commands (ctrl+o to expand)
+
+● Still reading: rules, README and PROGRESS are done. Next are the scripts,
+  tests, the October run and a scan for personal data.
+
+  Searched for 2 patterns, read 2 files, ran 3 shell commands (ctrl+o to expand)
+
+● Now tracing the October run: recomputing Corvel Heights (P3) straight from the
+  raw files and running the reviewer script, which only reads.
+
+  Read 1 file, ran 6 shell commands (ctrl+o to expand)
+
+● The personal-data scan is finished; I'm now checking the remaining .md files
+  for stale or contradictory statements and testing the safety hook against a
+  few bypass ideas, without running any commands. · summary
+
+  Ran 5 shell commands, did not run 2 other calls (ctrl+o to expand)
+  ⎿  $ H=".venv/Scripts/python.exe .claude/hooks/protect_raw.py"
+     t(){ printf '%s' "$1" | $H; echo "exit=$? <- $2"; }…
+  ⎿  2 actions not run · permission denied
+
+● Hook probes are finished: several bypasses got through. Last steps are a quick
+  check of PROJECT_BRIEF.md and the dashboard code, then the report.
+
+  Ran 1 shell command (ctrl+o to expand)
+
+● Read-only audit: Portfolio Pulse (2026-11-28)
+
+  I didn't edit or create any project file, run load.py, start or stop any
+  process, or open any website. Everything I ran only reads: git, grep, awk,
+  review_figures.py, and the hook script fed sample tool calls. None of those
+  sample calls was actually carried out. I did not re-run pytest because it
+  would write __pycache__ folders, so the "142 tests pass" claim in PROGRESS.md
+  is UNSURE.
+
+  A. Requirements, rules, deductions
+
+  Item: R1 Workflow
+  Verdict: PASS
+  Evidence: .claude/skills/refresh-portfolio/SKILL.md:1-105;
+    disable-model-invocation: true (:5)
+  ────────────────────────────────────────
+  Item: R2 Agents
+  Verdict: PASS
+  Evidence: .claude/agents/figures-reviewer.md; run log
+    work/runs/2026-10_20261128-143607.md:34-35 (subagent PASS + re-run PASS)
+  ────────────────────────────────────────
+  Item: R3 MCP
+  Verdict: PASS
+  Evidence: .mcp.json:3-14; log §8 (:60); 2 dashboard PNGs; step 9
+    before/after screenshots
+  ────────────────────────────────────────
+  Item: R4 Data + DB
+  Verdict: PASS
+  Evidence: SQLite via scripts/load.py:93-105; checksums data/SOURCE.md;
+    generated + public HUD data
+  ────────────────────────────────────────
+  Item: R5 Dashboard
+  Verdict: PASS
+  Evidence: title app/dashboard.py:96, chart :191, limits :232, footer :233,
+    read-only DB :58; decision line first (screenshot)
+  ────────────────────────────────────────
+  Item: R6 Proof
+  Verdict: PASS
+  Evidence: 2 runs on different months, both LOADED with a screenshot
+    (2026-09_20261128-143208, 2026-10_20261128-143607); README.md:38-58
+  ────────────────────────────────────────
+  Item: Rule: no employer data / personal data / keys
+  Verdict: PARTLY
+  Evidence: No passwords or keys found. Personal emails are tracked (see G)
+  ────────────────────────────────────────
+  Item: Rule: own accounts; person approves
+  Verdict: PASS
+  Evidence: Load is gated by a terminal-only check (load.py:59-70,116-118),
+    and the skill stops at step 6. No push or send yet
+  ────────────────────────────────────────
+  Item: Rule: each member runs sessions
+  Verdict: PASS
+  Evidence: Solo team (PROGRESS.md:3)
+  ────────────────────────────────────────
+  Item: −10 key/personal data
+  Verdict: AT RISK
+  Evidence: Emails in PROGRESS.md:82,212, REVIEW_PACK.md:6,
+    work/transcripts/step-1.txt:237,245 and step-2.txt:237,245
+  ────────────────────────────────────────
+  Item: −5 sends without approval
+  Verdict: OK today
+  Evidence: Bypasses exist (F), but no real incident found
+  ────────────────────────────────────────
+  Item: −5 no AI-use statement
+  Verdict: FAIL today
+  Evidence: No report exists yet (PROGRESS.md:162-163 unchecked)
+  ────────────────────────────────────────
+  Item: −3 synthesis too long
+  Verdict: n/a
+  Evidence: Not written yet
+
+  B. Quality dimensions (level today → what the next level needs)
+
+  - Business value (3), Meets→Strong: the baseline is measured (15 min for one
+    property by hand, PROGRESS.md:111) against a 3.6-min run (log:7). For
+    Strong, put that comparison in the report, compare like with like (one
+    property by hand ×3 vs all three properties), and name one decision the
+    flags changed.
+  - Creativity (3), Meets→Strong: the user (equity asset manager), the data mix
+    and a planted note to test prompt injection are all there. For Strong, the
+    report has to say why this angle is fresh.
+  - User experience (2), Meets: Strong needs a test by someone outside the team,
+    with what changed. Not done (PROGRESS.md:144). REVIEW_LATER A8, A9, A10 and
+    D6 are still open.
+  - Robustness (4), Strong-ish: the broken month stops for 5 reasons and the
+    planted note is ignored. Gaps: blank amounts silently count as 0
+    (validate.py:21, clean.py:49). Text in days_past_due or bedrooms crashes
+    clean.py:40,50 with a traceback instead of a clear STOP. Extra unlisted raw
+    files are not caught (D). 8 of 13 STOP rules have no test.
+  - Checking results (3), Strong→Exceptional: hand check = pipeline = reviewer,
+    and real errors were caught (PROGRESS.md:190-203). For Exceptional, the
+    report should show it (§4 and §6) with the tamper test.
+  - Managing agents (3), Meets→Strong: Strong needs "a reason for each agent and
+    the MCP". Missing: decisions.md has only D1-D3 (PROGRESS.md:132 unchecked;
+    PROJECT_BRIEF.md:104 promises it).
+  - Synthesis (2): Missing. Not written.
+
+  C. Trace of run 2026-10_20261128-143607, Corvel Heights (P3)
+
+  Each run file matches the checksums in data/SOURCE.md (log:16-21). I
+  recomputed from data/raw/2026-10 with awk (outside scripts/), and
+  review_figures.py gave the same result:
+
+  ┌─────────────┬──────────────────────────────┬─────────────┬──────────────┐
+  │   Figure    │           From raw           │ metrics.csv │  Run log /   │
+  │             │                              │             │  screenshot  │
+  ├─────────────┼──────────────────────────────┼─────────────┼──────────────┤
+  │ Occupancy   │ 108/120 = 90.0%              │ 0.9         │ 90.0%        │
+  ├─────────────┼──────────────────────────────┼─────────────┼──────────────┤
+  │ Collections │ 219,462/232,235 = 94.50%     │ 0.94499968  │ 94.5%        │
+  ├─────────────┼──────────────────────────────┼─────────────┼──────────────┤
+  │ 61+ late    │ $7,635 (P3-203)              │ 7635        │ $7,635       │
+  ├─────────────┼──────────────────────────────┼─────────────┼──────────────┤
+  │ NOI         │ 236,035 − 113,433 = $122,602 │ 122602      │ $122,602     │
+  ├─────────────┼──────────────────────────────┼─────────────┼──────────────┤
+  │             │ budget 249,839 − 107,695 =   │             │              │
+  │ NOI vs plan │ 142,144, so −19,542 =        │ −0.13748    │ −13.7%       │
+  │             │ −13.75%                      │             │              │
+  ├─────────────┼──────────────────────────────┼─────────────┼──────────────┤
+  │             │ (136,743 + 133,192 +         │             │              │
+  │ DSCR        │ 122,602) × 4 = 1,570,148 ÷   │ 1.2199      │ 1.22x        │
+  │             │ (107,261.08 × 12) = 1.2199x  │             │              │
+  └─────────────┴──────────────────────────────┴─────────────┴──────────────┘
+
+  The rental income line ties out to rent paid (219,462 = 219,462). Reviewer
+  re-run: REVIEWER: PASS. Cash left for owners ($15,341) and owners' cash return
+  (1.9%) also match the screenshot.
+
+  Note: loans.csv says P3 annual debt service is 1,287,132.92, but the monthly
+  payment × 12 is 1,287,132.96. The code follows the playbook (×12), so the
+  column is unused but inconsistent.
+
+  The screenshot shows only the top of the page: no chart and no "cannot tell
+  you" line.
+
+  D. AM_PLAYBOOK §5 STOP rules: code and tests
+
+  ┌────────────────┬───────────────────────────────────┬───────────────────┐
+  │      Rule      │       Where in validate.py        │       Test?       │
+  ├────────────────┼───────────────────────────────────┼───────────────────┤
+  │ Missing        │ :69-71                            │ No                │
+  │ unit_id        │                                   │                   │
+  ├────────────────┼───────────────────────────────────┼───────────────────┤
+  │ Duplicate      │ :72-74                            │ Yes, test_b       │
+  │ unit_id        │                                   │                   │
+  ├────────────────┼───────────────────────────────────┼───────────────────┤
+  │ Negative rent  │                                   │ Balance only      │
+  │ / payment /    │ :83-85                            │ (test_b)          │
+  │ balance        │                                   │                   │
+  ├────────────────┼───────────────────────────────────┼───────────────────┤
+  │ Paid more than │ :86-88                            │ No                │
+  │  2× charged    │                                   │                   │
+  ├────────────────┼───────────────────────────────────┼───────────────────┤
+  │ Required file  │ :45-47                            │ Yes, test_b       │
+  │ missing        │                                   │                   │
+  ├────────────────┼───────────────────────────────────┼───────────────────┤
+  │ Required       │ :64-66, :98-100                   │ No                │
+  │ column missing │                                   │                   │
+  ├────────────────┼───────────────────────────────────┼───────────────────┤
+  │ Folder name    │ :37-38                            │ No                │
+  │ not YYYY-MM    │                                   │                   │
+  ├────────────────┼───────────────────────────────────┼───────────────────┤
+  │ Line not in    │ :103-105                          │ Yes, test_b       │
+  │ the fixed list │                                   │                   │
+  ├────────────────┼───────────────────────────────────┼───────────────────┤
+  │ Checksum       │ :57-58                            │ Yes, test_d       │
+  │ changed        │                                   │                   │
+  ├────────────────┼───────────────────────────────────┼───────────────────┤
+  │ Rental income  │ :112-116 (a missing or doubled    │                   │
+  │ tie-out        │ line is caught later,             │ No                │
+  │                │ clean.py:63-66)                   │                   │
+  ├────────────────┼───────────────────────────────────┼───────────────────┤
+  │ Both files for │                                   │                   │
+  │  every         │ :43-47                            │ Yes, test_b       │
+  │ property       │                                   │                   │
+  ├────────────────┼───────────────────────────────────┼───────────────────┤
+  │ File not       │ PARTLY: only expected file names  │                   │
+  │ listed in      │ are checked (:50-56); an extra    │ No                │
+  │ SOURCE.md      │ file in the folder passes         │                   │
+  ├────────────────┼───────────────────────────────────┼───────────────────┤
+  │ Negative       │ :109-111                          │ No                │
+  │ actual         │                                   │                   │
+  ├────────────────┼───────────────────────────────────┼───────────────────┤
+  │ Distinct unit  │                                   │ No (2026-11       │
+  │ count ≠ units  │ :75-77                            │ doesn't trigger   │
+  │                │                                   │ it)               │
+  ├────────────────┼───────────────────────────────────┼───────────────────┤
+  │ Reviewer       │                                   │ Yes               │
+  │ tolerance      │ review_figures.py                 │ (test_reviewer    │
+  │                │                                   │ :411-436)         │
+  └────────────────┴───────────────────────────────────┴───────────────────┘
+
+  To find the untested rules I grepped tests/ for those words and got 0 hits.
+
+  E. Contradictions and stale statements
+
+  1. AM_PLAYBOOK.md:5,54,55 cite "decisions.md D5", but decisions.md only has
+     D1-D3 (:13-17).
+  2. decisions.md:96 says the playbook marks Lan's choices "(Lan's choice)"; the
+     playbook actually uses "[LAN]".
+  3. The agent-mistakes table in decisions.md:104-108 is empty;
+     PROGRESS.md:190-203 has 13 entries.
+  4. PROGRESS.md:102 says the AM_PLAYBOOK update is "not yet committed", but it
+     is committed and marked CONFIRMED.
+  5. PROGRESS.md:149 "[ ] Approve each run's database write" is unticked, but
+     both logs say approved and LOADED. The NEXT line (:24) lists five items,
+     against the file's own "one NEXT" rule.
+  6. README.md:64 says the hook "blocks any write … on data/raw". That is false:
+     see F1 and F3.
+  7. README.md:65 says the hook blocks "any other write to db/portfolio.db".
+     That is false: see F2.
+  8. README.md:69 presents the localhost-only browser limit as a safety control.
+     It is only an instruction in the skill; nothing enforces it.
+  9. These files are out of date: REVIEW_PACK.md (:47 says R2/R3 are "NOT yet";
+     :52 describes the old deny rule; :35 gives a DB command the hook now
+     blocks), NEXT_STEP7.md:3 ("HALF BUILT"), CODEX_STEP7.md, and
+     REVIEW_LATER.md §B ("waiting for Codex") and A9 (retake still open).
+
+  F. Ways around the data/raw protection and the approval stop
+
+  I fed each case to protect_raw.py as a sample tool call. "Exit 0" means the
+  hook let it through; none of these commands was actually run.
+  1. Python heredoc writing to raw: python - <<EOF open("data/raw/…","a")… EOF →
+     exit 0. The hook only catches inline code with -c.
+  2. Database write without naming it: python -c "…from pipeline_common import 
+     DB; sqlite3.connect(DB).execute('delete …')" → exit 0. The hook only looks
+     for the text "portfolio.db". The terminal-only check protects load.py, not
+     the database.
+  3. curl -o data/raw/… and tar -xf … -C data/raw/… → exit 0. An extra file is
+     also not caught by validate (D).
+  4. git checkout <old commit> and git switch (without --) → exit 0, and both
+     can change data/raw in the working tree.
+  5. Write a script file, then run it (python scripts/x.py) → exit 0. Nothing
+     scans the file's contents.
+  6. Agent can edit its own guards: Edit/Write on .claude/hooks/protect_raw.py,
+     .claude/settings.json, data/SOURCE.md → exit 0, and scripts/load.py is
+     allowed too (from reading the code: the hook guards only data/raw and the
+     database). Editing SOURCE.md together with any of 1, 3 or 5 defeats the
+     checksum backstop. data/reference/budget.csv is unprotected too.
+
+  What still holds: git tracks data/raw, so git status shows changes, and
+  load.py refuses input that doesn't come from a real terminal. The reviewer
+  subagent has unrestricted Bash and is held back only by its prompt.
+
+  G. Personal data and secrets
+
+  - No Zato, APG, AustralAsian or Bellwether anywhere. CoStar appears only as
+    HUD's cited source, with "not used" (data/reference/SOURCES.md:12,22,
+    decisions.md:63).
+  - No password, key or DB host value found by regex. A full read of all
+    transcripts: UNSURE.
+  - Personal emails in tracked files:
+    - Your Gmail: work/transcripts/step-1.txt:237, step-2.txt:237
+    - Your SMU email: PROGRESS.md:82,212, REVIEW_PACK.md:6, step-1/2.txt:245,
+      and the author of all 23 commits
+  - The instructor's full name is in PROJECT_BRIEF.md:3, the transcripts, and
+    "Dr. Kannan … port 25060" in PROGRESS.md:25 plus 8 transcripts. The laptop
+    hostname is in PROGRESS.md:5.
+
+  H. Missing for submission
+
+  - Report PDF with §1-8 and the AI-use statement. It must say Codex/Claude chat
+    wrote parts (CODEX_STEP7.md:37).
+  - Synthesis PDF (your own writing, at most 2 pages).
+  - decisions.md: D4, D5, a reason for each agent and the MCP, and the
+    agent-mistakes table.
+  - Test by someone outside the team.
+  - Diagram and slides.
+  - The zip leaves out db/portfolio.db (gitignored, .gitignore:3), but the
+    presentation needs the database. Decide whether to include it.
+  - Scrub the emails before a zip or a public repo.
+  - Your README check (PROGRESS.md:149).
+
+  I. Cloud bonus readiness: not started
+
+  - requirements.txt has no pymysql or other MySQL driver, and nothing is pinned
+    to a version.
+  - The dashboard is SQLite-only (dashboard.py:58).
+  - No copy-to-MySQL script and no .env or secrets.toml.
+  - No git remote (git remote -v is empty).
+  - The temporary password hasn't been changed (PROGRESS.md:155).
+  - .streamlit/config.toml sets address = "localhost"; whether that breaks Cloud
+    is UNSURE.
+  - A public repo would publish the emails in G.
+
+  ---
+  Ranked findings
+
+  BLOCKER
+  1. No report or AI-use statement: an automatic −5, plus report points
+     (PROGRESS.md:162-163; no report file exists).
+  2. No synthesis: worth 2 quality points and needed for submission
+     (PROGRESS.md:164).
+  3. Personal emails tracked in transcripts, PROGRESS.md, REVIEW_PACK.md and
+     commit metadata (G; found by git grep). Risks the −10 deduction and blocks
+     a public repo.
+
+  POINTS AT RISK
+  4. Hook bypasses F1-F6 (sample calls to the hook returned exit 0), and
+  README.md:64-65 overclaims. Robustness and "Your work" Q&A.
+  5. decisions.md is missing D4, D5, the agent and MCP reasons, and the mistakes
+  table (decisions.md:13-17,104-108). Agents quality points and P-Dec (15).
+  6. 8 STOP rules untested, and the "file not listed in SOURCE.md" rule is only
+  partly built (D; grep of tests). Robustness.
+  7. Blank amounts become 0 silently, and text in numeric columns crashes with a
+  traceback (validate.py:21, clean.py:40,49-50). The assignment's tips name the
+  blank-value test. AM_PLAYBOOK has no rule for blanks, so the fix is Lan's
+  call.
+  8. No test by someone outside the team (PROGRESS.md:144). Caps UX below
+  Strong.
+  9. Stale or contradictory .md files (E1-E9), which a grader may read.
+  10. The dashboard screenshot shows only the top of the page (I viewed the
+  PNG). The report needs a full-page shot for R5.
+
+  NICE TO HAVE
+  11. The annual_debt_service column in loans.csv is off by 4¢ from the monthly
+  payment × 12, and unused (loans.csv:4 vs metrics.csv).
+  12. The reviewer checks 7 figures but not flags, loss-to-lease or owners' cash
+  return (review_figures.py:43-51).
+  13. .mcp.json:10 uses @latest and requirements are unpinned.
+  14. Delete or archive NEXT_STEP7.md, CODEX_STEP7.md and REVIEW_PACK.md. Close
+  REVIEW_LATER A8-A10 and D6.
+
+  The PII and AM_PLAYBOOK items (3, 7) and every fix need Lan's decision; I
+  changed nothing.
+
+✻ Churned for 4m 14s · done 2:54 PM
+
+※ recap: The read-only audit is done: figures check out and requirements pass, but there's no report, AI-use statement or synthesis yet, personal emails are tracked, and the safety hook can be bypassed. Next, decide whether to scrub the emails.

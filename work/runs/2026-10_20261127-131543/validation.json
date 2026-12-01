@@ -1,0 +1,15 @@
+{
+  "run_id": "2026-10_20261127-131543",
+  "month": "2026-10",
+  "raw_folder": "data\\raw\\2026-10",
+  "created_at": "2026-11-27T13:15:43",
+  "checksums": {
+    "2026-10/rent_roll_P1.csv": "914e2446bab6a78512ccfc3fbc777d5c04120fe60a5d2b91a257c02b55c0076a",
+    "2026-10/operating_statement_P1.csv": "c423cc6e4ac05b35b22216b9a539132d8e8d45c4ac14ae086c9fc5ae30f6e65c",
+    "2026-10/rent_roll_P2.csv": "03acc8f90e47ead0d5637a8042b6ae7088a4cf1a77614d48687c159ec3e2c2b4",
+    "2026-10/operating_statement_P2.csv": "69503c2f70e13188a2eb3feb75e72411e3a9b0d56e8b20bfa5390a05bbece7fb",
+    "2026-10/rent_roll_P3.csv": "ad82bf5d29e32e4eb7d235e35ce0aec505242015e4f34d063a5c816fc461cea2",
+    "2026-10/operating_statement_P3.csv": "bc97de17b7356db69aaecf42675759cfa6cc97faf8614088ee18b63aaad4207b"
+  },
+  "suspicious_notes": []
+}

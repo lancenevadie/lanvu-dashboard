@@ -1,0 +1,1698 @@
+ ▐▛███▛█   Claude Code v2.1.332
+▝▜██████▀  Opus 5.5 · Claude Pro
+ ▝▝   ▝▝   ~\Projects\portfolio-pulse
+
+
+> /clear                                                                        
+
+> Read CLAUDE.md, AM_PLAYBOOK.md, PROGRESS.md and REVIEW_LATER.md section E.    
+  Fix only items E1-E9, E17, E18, E21, E22 as below. Show me your plan (files,  
+  what changes, which tests) and wait for my yes. Do not touch data/raw, the    
+  database, decisions.md or DECISION_NOTES.md; do not start/stop processes.     
+                                                                                
+  SAFETY (commit 1, "Audit fixes: safety")                                      
+  - E5: .claude/settings.json deny rules for Edit and Write on                  
+  .claude/settings.json, .claude/hooks/**, data/SOURCE.md.                      
+  - E17: protect_raw.py: check heredoc bodies like -c code; block curl/wget -o, 
+  tar/unzip -C/-d, copy/move into data/raw; block git                           
+  checkout/switch/restore/reset/stash that can change data/raw; block sqlite3   
+  writes to the database outside scripts/load.py (read-only mode=ro stays       
+  allowed). Fail closed. Add one hook test per bypass Claude Code's audit       
+  listed (F1-F6).                                                               
+  - E2 + backstop: validate.py STOPs on any file in the month folder not listed 
+  in data/SOURCE.md, and on git status --porcelain -- data/raw not clean (if    
+  git is missing, say so and STOP).                                             
+  - E18 (Lan decided 2026-11-28): a blank or non-number value in any amount or  
+  number column = STOP naming file, unit/line and column. Add the rule to       
+  AM_PLAYBOOK §5 marked "(Lan, 2026-11-28)". clean.py must never crash with a   
+  traceback on bad data; validate catches it first.                             
+  - E4: one small test per untested §5 rule (missing unit_id, negative          
+  rent/charge/payment, paid > 2x charged, missing column, bad folder name,      
+  income tie-out, unlisted file, negative statement line, unit count, blank     
+  value, text in a number column). Tests use temp copies, never data/raw.       
+                                                                                
+  ACCURACY AND DOCS (commit 2, "Audit fixes: reviewer, dashboard, docs")        
+  - E3: review_figures.py also recomputes the PORTFOLIO row (NOI, NOI vs plan,  
+  occupancy, collections, DSCR) from the three properties, same tolerances; add 
+  a test that a wrong portfolio figure FAILs.                                   
+  - E7: dashboard: one line under "What this data cannot tell you" with         
+  AM_PLAYBOOK §1 "Out of scope", same words.                                    
+  - E22: skill step 8 takes a full-page screenshot.                             
+  - E6 + E21: README safety table says exactly what each layer does and what it 
+  does not (localhost is a skill rule plus Streamlit listening on localhost;    
+  the hook is pattern-based; checksums + git status are the backstop that       
+  detects any change).                                                          
+  - E1: in work/transcripts/step-1.txt and step-2.txt replace Lan's Gmail       
+  address with [personal email removed]; add a note in                          
+  work/transcripts/README.md.                                                   
+  - E8: git rm NEXT_STEP7.md and CODEX_STEP7.md. Leave REVIEW_PACK.md (Lan's    
+  assistant rewrites it).                                                       
+  - E9 + E20: fix PROGRESS.md stale lines (Step 7 export exists; line ~102      
+  playbook committed); one NEXT line. Don't tick Lan's items.                   
+  - .gitignore: add *.db, *.sqlite, *.db-journal.                               
+                                                                                
+  After each commit: run all tests, show the count. Update PROGRESS.md (one     
+  Change log line per commit). Don't edit REVIEW_LATER.md. Stop after commit 2. 
+
+  Searched for 2 patterns, read 9 files, ran 1 shell command (ctrl+o to expand)
+
+● Still reading code before writing the plan. Next: tests, the hook tests, the
+  dashboard, the skill and the README.
+
+  Searched for 1 pattern, read 3 files, listed 1 directory, ran 3 shell commands (ctrl+o to expand)
+
+● Answered Claude's questions:
+  ⎿  · E18 says a blank in any amount or number column is a STOP. But every 
+     clean month (2026-07 to 2026-10) has a blank lease_rent on each vacant unit
+     (2 to 12 per file), because a vacant unit has no lease. If every blank is 
+     a STOP, all four good months would fail. What should the rule be? → Vacant 
+     may be blank (Recommended)
+
+● Updated plan
+  ⎿  /plan to preview
+  ⎿  Rejected Claude's plan:
+     ╭─────────────────────────────────────────────────────────────────────────╮
+     │ Plan: audit fixes E1-E9, E17, E18, E21, E22 (two commits)               │
+     │                                                                         │
+     │ Context                                                                 │
+     │                                                                         │
+     │ The full-project audit (REVIEW_LATER.md §E, 2026-11-28) found gaps in   │
+     │ safety: the hook can be bypassed (F1-F6), the agent can edit its own    │
+     │ guards, unlisted raw files are not caught, and blanks or text in number │
+     │ columns are handled badly. It also found gaps in accuracy and docs:     │
+     │ the PORTFOLIO row is never rechecked, the dashboard has no out-of-scope │
+     │ line, the README claims too much, Lan's Gmail is in two transcripts,    │
+     │ and some files are stale. Lan decided 2026-11-28: a blank or non-number │
+     │ value is a STOP. A blank lease_rent is allowed only on a vacant unit    │
+     │ (Lan's answer just now). Out of bounds: data/raw, db/portfolio.db,      │
+     │ decisions.md, DECISION_NOTES.md, REVIEW_LATER.md, starting or stopping  │
+     │ processes. Starting count: 142 tests.                                   │
+     │                                                                         │
+     │ ---                                                                     │
+     │                                                                         │
+     │ Commit 1: "Audit fixes: safety"                                         │
+     │                                                                         │
+     │ E17: .claude/hooks/protect_raw.py (fail closed throughout; a hook crash │
+     │ still blocks)                                                           │
+     │                                                                         │
+     │ - F1 heredoc / stdin code: "code" now also means an interpreter fed by  │
+     │   a heredoc (<<, <<<), a PowerShell here-string piped in, or a pipe     │
+     │   into python - / bare python. All inline-code rules (data/raw mention, │
+     │   delete APIs, db) then apply to that code.                             │
+     │ - F2 db writes without the text "portfolio.db": any code (as above)     │
+     │   that mentions sqlite without mode=ro is blocked. The sqlite3 CLI      │
+     │   without -readonly is blocked on any file. mode=ro and -readonly stay  │
+     │   allowed.                                                              │
+     │ - F3 curl/wget/tar/unzip: two checks.                                   │
+     │   - Coarse: data/raw named, plus curl, wget, tar, unzip, 7z, robocopy,  │
+     │     rsync, Expand-Archive, Invoke-WebRequest or Start-BitsTransfer =    │
+     │     block.                                                              │
+     │   - Resolved paths, per segment and following cd: block when the target │
+     │     is inside data/raw. Targets checked: curl -o/--output, wget -O/-P,  │
+     │     tar -C/--directory, unzip -d, Expand-Archive -DestinationPath,      │
+     │     Invoke-WebRequest -OutFile, the robocopy destination.               │
+     │   - Copy and move into data/raw are already blocked (cp/Copy-Item       │
+     │     destination, mv/Move-Item). I add a test for mv x data/raw/....     │
+     │ - F4 git: git checkout or git switch to any ref or path is blocked.     │
+     │   Only -b / -c (a new branch at HEAD, no file changes) is allowed. git  │
+     │   stash pop/apply is blocked, like push/save already are; list and show │
+     │   stay allowed. reset --hard/--merge/--keep and restore stay blocked.   │
+     │   - Consequence: the existing ALLOWED test git checkout main moves to   │
+     │     BLOCKED, because it can change data/raw.                            │
+     │ - F5 (write a script, then run it): a pattern hook cannot see inside a  │
+     │   file, so this stays a known limit. The backstop below catches it. The │
+     │   test is a backstop test: validate STOPs when data/raw is dirty.       │
+     │ - F6 guard files: the hook also protects .claude/settings.json,         │
+     │   .claude/hooks/, data/SOURCE.md against Write/Edit/MultiEdit and shell │
+     │   writes, deletes and redirects. This sits on top of the E5 deny        │
+     │   rules.                                                                │
+     │ - Order of work: the hook's self-protection is my last edit to the      │
+     │   hook, and settings.json is my last edit in commit 1. Once both are in │
+     │   place I cannot change them again. If a test fails after that, I stop  │
+     │   and report to you.                                                    │
+     │ - Tests (tests/test_reviewer.py, new block "Audit E17"), JSON fed to    │
+     │   the hook only, nothing run:                                           │
+     │   - one per bypass: F1 heredoc append to data/raw; F2 from              │
+     │     pipeline_common import DB; sqlite3.connect(DB)...; F3 curl -o       │
+     │     data/raw/.., tar -xf a.tar -C data/raw/.., cd data && unzip a.zip   │
+     │     -d raw/2026-10; F4 git checkout <sha>, git switch main; F6 Edit and │
+     │     Write on each guard file, plus echo x >> data/SOURCE.md             │
+     │   - F5: the backstop test under E2                                      │
+     │   - allowed: git checkout -b x, git stash list, sqlite3 -readonly,      │
+     │     heredoc code that touches only work/, git status --porcelain --     │
+     │     data/raw                                                            │
+     │                                                                         │
+     │ E5: .claude/settings.json                                               │
+     │                                                                         │
+     │ - Add deny rules: Edit(.claude/settings.json),                          │
+     │   Write(.claude/settings.json), Edit(.claude/hooks/**),                 │
+     │   Write(.claude/hooks/**), Edit(data/SOURCE.md), Write(data/SOURCE.md). │
+     │ - Extend test_settings_deny_load_calls to assert them.                  │
+     │                                                                         │
+     │ E2 and the backstop: scripts/validate.py                                │
+     │                                                                         │
+     │ - Unlisted files: every file in the month folder (recursive) that is    │
+     │   not in data/SOURCE.md = STOP, "<month>/<file>: not listed in          │
+     │   data/SOURCE.md". Expected files keep their current message, with no   │
+     │   duplicates.                                                           │
+     │ - New raw_git_problems(repo=ROOT):                                      │
+     │   - runs git -C <repo> status --porcelain -- data/raw with a 30 s       │
+     │     timeout                                                             │
+     │   - any output (changed, deleted or untracked file) = STOP, listing up  │
+     │     to 10 paths                                                         │
+     │   - git not found, or git fails = STOP "git is not available (...);     │
+     │     cannot confirm data/raw is unchanged"                               │
+     │   - validate_month calls it every run                                   │
+     │ - Effect on new months: a new month must be committed to git (and       │
+     │   listed in SOURCE.md) before a run. The README will say so.            │
+     │ - AM_PLAYBOOK §5, new line: "git status of data/raw is not clean (a     │
+     │   changed, deleted or untracked file), or git is not available (Lan,    │
+     │   2026-11-28)". §5 is the only place rules live, so the STOP rule needs │
+     │   a line there. Please confirm this wording when you approve.           │
+     │                                                                         │
+     │ E18: blank and non-number values                                        │
+     │                                                                         │
+     │ - validate.py:                                                          │
+     │   - Number columns: rent roll bedrooms, lease_rent, market_rent,        │
+     │     charged_this_month, paid_this_month, balance_owed, days_past_due;   │
+     │     operating statement actual.                                         │
+     │   - A blank value = STOP, e.g. "rent_roll_P1.csv: unit P1-101:          │
+     │     charged_this_month is blank".                                       │
+     │   - Text in a number column = STOP, e.g. "...: market_rent is not a     │
+     │     number ('abc')". The statement version names the line instead of    │
+     │     the unit.                                                           │
+     │   - lease_rent may be blank only when status is vacant.                 │
+     │   - _num() no longer turns blank into 0.                                │
+     │ - AM_PLAYBOOK §5, new line: "a blank or non-number value in any amount  │
+     │   or number column (rent roll: bedrooms, lease_rent, market_rent,       │
+     │   charged_this_month, paid_this_month, balance_owed, days_past_due;     │
+     │   operating statement: actual); the message names the file, the unit or │
+     │   line, and the column. lease_rent may be blank only on a vacant unit   │
+     │   (no lease) (Lan, 2026-11-28)".                                        │
+     │ - clean.py:                                                             │
+     │   - conversions use errors="coerce" and raise CleanError naming file,   │
+     │     unit and column                                                     │
+     │   - main() also catches any other Exception and prints "STOP: could not │
+     │     clean <month>: <message>; nothing was saved." (exit 1, no           │
+     │     traceback)                                                          │
+     │   - the docstring stops saying "blank amounts -> 0"                     │
+     │   - validate still runs first and catches these cases                   │
+     │                                                                         │
+     │ E4: tests, one per §5 rule (tests/test_validation_rules.py, new)        │
+     │                                                                         │
+     │ - Helpers:                                                              │
+     │   - copy data/raw/2026-10 into tmp_path, change one cell with the csv   │
+     │     module                                                              │
+     │   - write a temp SOURCE.md with fresh checksums of the copy, so only    │
+     │     the rule under test fires                                           │
+     │   - call validate_month(copy, source_md=tmp_md)                         │
+     │   - data/raw is never written                                           │
+     │ - One test each:                                                        │
+     │   - missing unit_id                                                     │
+     │   - negative lease_rent, charged and paid (parametrized)                │
+     │   - paid > 2x charged                                                   │
+     │   - missing column                                                      │
+     │   - bad folder name (2026-13)                                           │
+     │   - income tie-out                                                      │
+     │   - unlisted file                                                       │
+     │   - negative statement line                                             │
+     │   - unit count                                                          │
+     │   - blank value: occupied lease_rent, charged, and statement actual     │
+     │   - blank lease_rent on a vacant unit passes                            │
+     │   - text in a number column (rent roll and statement)                   │
+     │ - Backstop:                                                             │
+     │   - git dirty: a temp git repo with a changed file under data/raw →     │
+     │     STOP (this is the F5 test)                                          │
+     │   - git missing: monkeypatched → STOP                                   │
+     │ - clean.py:                                                             │
+     │   - the CLI on a bad copy exits 1 with "STOP" and no "Traceback"        │
+     │   - normalize_rent_roll with text in bedrooms raises CleanError         │
+     │                                                                         │
+     │ ---                                                                     │
+     │                                                                         │
+     │ Commit 2: "Audit fixes: reviewer, dashboard, docs"                      │
+     │                                                                         │
+     │ E3: scripts/review_figures.py                                           │
+     │                                                                         │
+     │ - recompute() also keeps each property's sums: occupied, units, paid,   │
+     │   charged, NOI, NOI budget, annualized NOI, debt service.               │
+     │ - It builds PORTFOLIO from them, the same way calculate.portfolio_row   │
+     │   does but in its own Decimal code:                                     │
+     │   - NOI = sum                                                           │
+     │   - NOI vs plan = (ΣNOI − Σbudget) / Σbudget                            │
+     │   - occupancy = Σoccupied / Σunits                                      │
+     │   - collections = Σpaid / Σcharged                                      │
+     │   - DSCR = Σannualized NOI / Σ(monthly × 12)                            │
+     │ - These are compared with the PORTFOLIO row at the same tolerances.     │
+     │ - A missing PORTFOLIO row = DIFF (§5 says exactly one).                 │
+     │ - The docstring is updated.                                             │
+     │ - Tests:                                                                │
+     │   - PORTFOLIO NOI +$1,000 → FAIL                                        │
+     │   - PORTFOLIO DSCR +0.001 → FAIL                                        │
+     │   - PORTFOLIO row removed → FAIL                                        │
+     │   - the existing PASS tests on the 4 real runs still pass               │
+     │                                                                         │
+     │ E7: app/dashboard.py                                                    │
+     │                                                                         │
+     │ - Add one line under "What this data cannot tell you", taken word for   │
+     │   word from §1: **Out of scope:** Running the buildings; annual         │
+     │   budgeting and reforecasting; capital project tracking; hold, sell or  │
+     │   refinance models (DCF/IRR); tax and investor legal reporting. The     │
+     │   dashboard may FLAG a property for review but never recommends a sale  │
+     │   or refinance.                                                         │
+     │ - Test: the playbook sentence equals the dashboard constant.            │
+     │ - You restart the dashboard yourself to see it. I won't start or stop   │
+     │   it.                                                                   │
+     │                                                                         │
+     │ E22: SKILL.md step 8                                                    │
+     │                                                                         │
+     │ - Step 4 becomes "take_screenshot with fullPage true to                 │
+     │   work/runs/RUN_ID-dashboard.png".                                      │
+     │ - Small test: SKILL.md contains fullPage.                               │
+     │                                                                         │
+     │ E6 and E21: README                                                      │
+     │                                                                         │
+     │ The safety table gets three columns: Layer | What it does | What it     │
+     │ does not do.                                                            │
+     │ - CLAUDE.md rules: these ask; they don't block.                         │
+     │ - Deny rules: they block Edit/Write on data/raw, settings.json, hooks/, │
+     │   SOURCE.md, plus load.py calls. They don't see heredocs.               │
+     │ - Hook: pattern-based. It blocks the listed shell and file writes to    │
+     │   data/raw, the database and the guard files. It cannot see inside a    │
+     │   script file it runs, and it can miss other wordings.                  │
+     │ - load.py: it writes only after yes typed in a real terminal.           │
+     │ - Checksums + git status in validate.py: the backstop. They detect any  │
+     │   change, deletion or extra file in data/raw on every run and STOP.     │
+     │   They detect; they don't prevent.                                      │
+     │ - Reviewer: it now covers the PORTFOLIO row too.                        │
+     │ - localhost only: a skill rule, plus Streamlit listening on localhost.  │
+     │   Nothing stops the browser tool from going elsewhere.                  │
+     │                                                                         │
+     │ Also in the README: the run steps say a new month must be committed and │
+     │ listed in SOURCE.md first.                                              │
+     │                                                                         │
+     │ E1: personal email                                                      │
+     │                                                                         │
+     │ - In work/transcripts/step-1.txt:237 and step-2.txt:237, replace the    │
+     │   Gmail address with [personal email removed].                          │
+     │ - Add a note to work/transcripts/README.md: redacted 2026-11-28; the    │
+     │   old text is still in git history; Step 11 decides whether that        │
+     │   matters.                                                              │
+     │                                                                         │
+     │ E8: stale files                                                         │
+     │                                                                         │
+     │ - git rm NEXT_STEP7.md CODEX_STEP7.md. REVIEW_PACK.md, HANDOFF.md and   │
+     │   GEMINI.md stay.                                                       │
+     │                                                                         │
+     │ E9 and E20: PROGRESS.md                                                 │
+     │                                                                         │
+     │ - One NEXT line: "Lan re-checks the audit fixes (REVIEW_LATER.md §E);   │
+     │   then the open [LAN] items below."                                     │
+     │ - The other open items move to an "Open [LAN] items" line.              │
+     │ - Remove the stale "/export step-7.txt" item (the file exists).         │
+     │ - Line 102: replace "not yet committed" with "committed, status         │
+     │   CONFIRMED". The box stays unticked.                                   │
+     │ - The error-prevention line about .gitignore is updated.                │
+     │ - None of your items get ticked.                                        │
+     │                                                                         │
+     │ .gitignore                                                              │
+     │                                                                         │
+     │ - Add *.db, *.sqlite, *.db-journal (db/*.db stays).                     │
+     │                                                                         │
+     │ ---                                                                     │
+     │                                                                         │
+     │ Verification (after each commit)                                        │
+     │                                                                         │
+     │ - Run .venv\Scripts\python.exe -m pytest -q and show the count. It      │
+     │   should rise from 142.                                                 │
+     │ - After commit 1, read-only checks:                                     │
+     │   - validate.py data\raw\2026-07..10 all OK                             │
+     │   - 2026-11 still STOPs with exactly 5 reasons (test_b)                 │
+     │   - git status --porcelain -- data/raw empty                            │
+     │   - db/portfolio.db SHA-256 unchanged                                   │
+     │ - After commit 2: review_figures.py on the four latest real runs is     │
+     │   PASS, now with PORTFOLIO lines.                                       │
+     │ - Each commit adds one Change log line to PROGRESS.md and updates       │
+     │   "Current position", plus the Co-Authored-By line.                     │
+     │ - No push. I stop after commit 2. work/transcripts/audit.txt stays      │
+     │   untracked, and the REVIEW_LATER.md edit is yours: I won't stage it.   │
+     ╰─────────────────────────────────────────────────────────────────────────╯
+
+● Updated plan
+  ⎿  /plan to preview
+
+● Approved Claude's plan
+  ⎿  Plan saved to: ~\.claude\plans\pasted-content-id-d758-read-c-bright-adleman
+     -of-47b671ee-6bdd-45ee-92cc-cf8d5e549b2c.md · /plan to edit
+     Plan: audit fixes E1-E9, E17, E18, E21, E22 (two commits)
+
+     Context
+
+     The full-project audit (REVIEW_LATER.md §E, 2026-11-28) found gaps in
+     safety: the hook can be bypassed (F1-F6), the agent can edit its own
+     guards, unlisted raw files are not caught, and blanks or text in number
+     columns are handled badly. It also found gaps in accuracy and docs: the
+     PORTFOLIO row is never rechecked, the dashboard has no out-of-scope line,
+     the README claims too much, Lan's Gmail is in two transcripts, and some
+     files are stale. Lan decided 2026-11-28: a blank or non-number value is a
+     STOP. A blank lease_rent is allowed only on a vacant unit (Lan's answer
+     just now). Out of bounds: data/raw, db/portfolio.db, decisions.md,
+     DECISION_NOTES.md, REVIEW_LATER.md, starting or stopping processes.
+     Starting count: 142 tests.
+
+     ---
+
+     Commit 1: "Audit fixes: safety"
+
+     E17: .claude/hooks/protect_raw.py (fail closed throughout; a hook crash 
+     still blocks)
+
+     - F1 heredoc / stdin code: "code" now also means an interpreter fed by a
+       heredoc (<<, <<<), a PowerShell here-string piped in, or a pipe into
+       python - / bare python. All inline-code rules (data/raw mention, delete
+       APIs, db) then apply to that code.
+     - F2 db writes without the text "portfolio.db": any code (as above) that
+       mentions sqlite without mode=ro is blocked. The sqlite3 CLI without
+       -readonly is blocked on any file. mode=ro and -readonly stay allowed.
+     - F3 curl/wget/tar/unzip: two checks.
+       - Coarse: data/raw named, plus curl, wget, tar, unzip, 7z, robocopy,
+         rsync, Expand-Archive, Invoke-WebRequest or Start-BitsTransfer = block.
+       - Resolved paths, per segment and following cd: block when the target is
+         inside data/raw. Targets checked: curl -o/--output, wget -O/-P, tar 
+         -C/--directory, unzip -d, Expand-Archive -DestinationPath,
+         Invoke-WebRequest -OutFile, the robocopy destination.
+       - Copy and move into data/raw are already blocked (cp/Copy-Item
+         destination, mv/Move-Item). I add a test for mv x data/raw/....
+     - F4 git: git checkout or git switch to any ref or path is blocked. Only -b
+       / -c (a new branch at HEAD, no file changes) is allowed. git stash 
+       pop/apply is blocked, like push/save already are; list and show stay
+       allowed. reset --hard/--merge/--keep and restore stay blocked.
+       - Consequence: the existing ALLOWED test git checkout main moves to
+         BLOCKED, because it can change data/raw.
+     - F5 (write a script, then run it): a pattern hook cannot see inside a
+       file, so this stays a known limit. The backstop below catches it. The
+       test is a backstop test: validate STOPs when data/raw is dirty.
+     - F6 guard files: the hook also protects .claude/settings.json,
+       .claude/hooks/, data/SOURCE.md against Write/Edit/MultiEdit and shell
+       writes, deletes and redirects. This sits on top of the E5 deny rules.
+     - Order of work: the hook's self-protection is my last edit to the hook,
+       and settings.json is my last edit in commit 1. Once both are in place I
+       cannot change them again. If a test fails after that, I stop and report
+       to you.
+     - Tests (tests/test_reviewer.py, new block "Audit E17"), JSON fed to the
+       hook only, nothing run:
+       - one per bypass: F1 heredoc append to data/raw; F2 from pipeline_common 
+         import DB; sqlite3.connect(DB)...; F3 curl -o data/raw/.., tar -xf 
+         a.tar -C data/raw/.., cd data && unzip a.zip -d raw/2026-10; F4 git 
+         checkout <sha>, git switch main; F6 Edit and Write on each guard file,
+         plus echo x >> data/SOURCE.md
+       - F5: the backstop test under E2
+       - allowed: git checkout -b x, git stash list, sqlite3 -readonly, heredoc
+         code that touches only work/, git status --porcelain -- data/raw
+
+     E5: .claude/settings.json
+
+     - Add deny rules: Edit(.claude/settings.json),
+       Write(.claude/settings.json), Edit(.claude/hooks/**),
+       Write(.claude/hooks/**), Edit(data/SOURCE.md), Write(data/SOURCE.md).
+     - Extend test_settings_deny_load_calls to assert them.
+
+     E2 and the backstop: scripts/validate.py
+
+     - Unlisted files: every file in the month folder (recursive) that is not in
+       data/SOURCE.md = STOP, "<month>/<file>: not listed in data/SOURCE.md".
+       Expected files keep their current message, with no duplicates.
+     - New raw_git_problems(repo=ROOT):
+       - runs git -C <repo> status --porcelain -- data/raw with a 30 s timeout
+       - any output (changed, deleted or untracked file) = STOP, listing up to
+         10 paths
+       - git not found, or git fails = STOP "git is not available (...); cannot
+         confirm data/raw is unchanged"
+       - validate_month calls it every run
+     - Effect on new months: a new month must be committed to git (and listed in
+       SOURCE.md) before a run. The README will say so.
+     - AM_PLAYBOOK §5, new line: "git status of data/raw is not clean (a
+       changed, deleted or untracked file), or git is not available (Lan,
+       2026-11-28)". §5 is the only place rules live, so the STOP rule needs a
+       line there. Please confirm this wording when you approve.
+
+     E18: blank and non-number values
+
+     - validate.py:
+       - Number columns: rent roll bedrooms, lease_rent, market_rent,
+         charged_this_month, paid_this_month, balance_owed, days_past_due;
+         operating statement actual.
+       - A blank value = STOP, e.g. "rent_roll_P1.csv: unit P1-101:
+         charged_this_month is blank".
+       - Text in a number column = STOP, e.g. "...: market_rent is not a number
+         ('abc')". The statement version names the line instead of the unit.
+       - lease_rent may be blank only when status is vacant.
+       - _num() no longer turns blank into 0.
+     - AM_PLAYBOOK §5, new line: "a blank or non-number value in any amount or
+       number column (rent roll: bedrooms, lease_rent, market_rent,
+       charged_this_month, paid_this_month, balance_owed, days_past_due;
+       operating statement: actual); the message names the file, the unit or
+       line, and the column. lease_rent may be blank only on a vacant unit (no
+       lease) (Lan, 2026-11-28)".
+     - clean.py:
+       - conversions use errors="coerce" and raise CleanError naming file, unit
+         and column
+       - main() also catches any other Exception and prints "STOP: could not
+         clean <month>: <message>; nothing was saved." (exit 1, no traceback)
+       - the docstring stops saying "blank amounts -> 0"
+       - validate still runs first and catches these cases
+
+     E4: tests, one per §5 rule (tests/test_validation_rules.py, new)
+
+     - Helpers:
+       - copy data/raw/2026-10 into tmp_path, change one cell with the csv
+         module
+       - write a temp SOURCE.md with fresh checksums of the copy, so only the
+         rule under test fires
+       - call validate_month(copy, source_md=tmp_md)
+       - data/raw is never written
+     - One test each:
+       - missing unit_id
+       - negative lease_rent, charged and paid (parametrized)
+       - paid > 2x charged
+       - missing column
+       - bad folder name (2026-13)
+       - income tie-out
+       - unlisted file
+       - negative statement line
+       - unit count
+       - blank value: occupied lease_rent, charged, and statement actual
+       - blank lease_rent on a vacant unit passes
+       - text in a number column (rent roll and statement)
+     - Backstop:
+       - git dirty: a temp git repo with a changed file under data/raw → STOP
+         (this is the F5 test)
+       - git missing: monkeypatched → STOP
+     - clean.py:
+       - the CLI on a bad copy exits 1 with "STOP" and no "Traceback"
+       - normalize_rent_roll with text in bedrooms raises CleanError
+
+     Addition (Lan): scripts/record_raw.py <data/raw/YYYY-MM>, which Lan runs 
+     himself
+
+     - It refuses unless stdin is a real terminal (same check as load.py), and
+       refuses if any file of that month is already listed in SOURCE.md.
+     - It computes SHA-256 and size for each file, shows them, asks "Record
+       these in data/SOURCE.md? (yes/no)", and appends the rows on yes.
+     - It then prints the git command to commit the month: git add 
+       data/raw/<month> data/SOURCE.md and git commit -m "Raw data <month>".
+     - Agents can't run it:
+       - deny rules Bash/PowerShell(*record_raw*)
+       - the hook blocks any interpreter call or import of record_raw (same
+         pattern as load.py)
+     - Tests (temp files only, with SOURCE path and month folder injectable):
+       - refuses without a terminal
+       - refuses when the month is already listed
+       - hook blocks python scripts/record_raw.py ...
+       - settings deny rules present
+     - README step "New month arrives": 1) save files to data/raw/YYYY-MM, 2)
+       run record_raw.py yourself, 3) git commit, 4) /refresh-portfolio.
+
+     ---
+
+     Commit 2: "Audit fixes: reviewer, dashboard, docs"
+
+     E3: scripts/review_figures.py
+
+     - recompute() also keeps each property's sums: occupied, units, paid,
+       charged, NOI, NOI budget, annualized NOI, debt service.
+     - It builds PORTFOLIO from them, the same way calculate.portfolio_row does
+       but in its own Decimal code:
+       - NOI = sum
+       - NOI vs plan = (ΣNOI − Σbudget) / Σbudget
+       - occupancy = Σoccupied / Σunits
+       - collections = Σpaid / Σcharged
+       - DSCR = Σannualized NOI / Σ(monthly × 12)
+     - These are compared with the PORTFOLIO row at the same tolerances.
+     - A missing PORTFOLIO row = DIFF (§5 says exactly one).
+     - The docstring is updated.
+     - Tests:
+       - PORTFOLIO NOI +$1,000 → FAIL
+       - PORTFOLIO DSCR +0.001 → FAIL
+       - PORTFOLIO row removed → FAIL
+       - the existing PASS tests on the 4 real runs still pass
+
+     E7: app/dashboard.py
+
+     - Add one line under "What this data cannot tell you", taken word for word
+       from §1: **Out of scope:** Running the buildings; annual budgeting and 
+       reforecasting; capital project tracking; hold, sell or refinance models 
+       (DCF/IRR); tax and investor legal reporting. The dashboard may FLAG a 
+       property for review but never recommends a sale or refinance.
+     - Test: the playbook sentence equals the dashboard constant.
+     - You restart the dashboard yourself to see it. I won't start or stop it.
+
+     E22: SKILL.md step 8
+
+     - Step 4 becomes "take_screenshot with fullPage true to
+       work/runs/RUN_ID-dashboard.png".
+     - Small test: SKILL.md contains fullPage.
+
+     E6 and E21: README
+
+     The safety table gets three columns: Layer | What it does | What it does
+     not do.
+     - CLAUDE.md rules: these ask; they don't block.
+     - Deny rules: they block Edit/Write on data/raw, settings.json, hooks/,
+       SOURCE.md, plus load.py calls. They don't see heredocs.
+     - Hook: pattern-based. It blocks the listed shell and file writes to
+       data/raw, the database and the guard files. It cannot see inside a script
+       file it runs, and it can miss other wordings.
+     - load.py: it writes only after yes typed in a real terminal.
+     - Checksums + git status in validate.py: the backstop. They detect any
+       change, deletion or extra file in data/raw on every run and STOP. They
+       detect; they don't prevent.
+     - Reviewer: it now covers the PORTFOLIO row too.
+     - localhost only: a skill rule, plus Streamlit listening on localhost.
+       Nothing stops the browser tool from going elsewhere.
+
+     Also in the README: the run steps say a new month must be committed and
+     listed in SOURCE.md first.
+
+     E1: personal email
+
+     - In work/transcripts/step-1.txt:237 and step-2.txt:237, replace the Gmail
+       address with [personal email removed].
+     - Add a note to work/transcripts/README.md: redacted 2026-11-28; the old
+       text is still in git history; Step 11 decides whether that matters.
+
+     E8: stale files
+
+     - git rm NEXT_STEP7.md CODEX_STEP7.md. REVIEW_PACK.md, HANDOFF.md and
+       GEMINI.md stay.
+
+     E9 and E20: PROGRESS.md
+
+     - One NEXT line: "Lan re-checks the audit fixes (REVIEW_LATER.md §E); then
+       the open [LAN] items below."
+     - The other open items move to an "Open [LAN] items" line.
+     - Remove the stale "/export step-7.txt" item (the file exists).
+     - Line 102: replace "not yet committed" with "committed, status CONFIRMED".
+       The box stays unticked.
+     - The error-prevention line about .gitignore is updated.
+     - None of your items get ticked.
+
+     .gitignore
+
+     - Add *.db, *.sqlite, *.db-journal (db/*.db stays).
+
+     ---
+
+     Verification (after each commit)
+
+     - Run .venv\Scripts\python.exe -m pytest -q and show the count. It should
+       rise from 142.
+     - After commit 1, read-only checks:
+       - validate.py data\raw\2026-07..10 all OK
+       - 2026-11 still STOPs with exactly 5 reasons (test_b)
+       - git status --porcelain -- data/raw empty
+       - db/portfolio.db SHA-256 unchanged
+     - After commit 2: review_figures.py on the four latest real runs is PASS,
+       now with PORTFOLIO lines.
+     - Each commit adds one Change log line to PROGRESS.md and updates "Current
+       position", plus the Co-Authored-By line.
+     - No push. I stop after commit 2. work/transcripts/audit.txt stays
+       untracked, and the REVIEW_LATER.md edit is yours: I won't stage it.
+
+  Ran 3 shell commands (ctrl+o to expand)
+
+● Bash(.venv/Scripts/python.exe - <<'EOF'
+      from pathlib import Path…)
+  ⎿  Updated scripts\pipeline_common.py +85 -82
+       1 -"""Shared constants and read-only helpers for the Step 4 pipeli
+         -ne.                                                            
+       2 -                                                               
+       3 -Every rule here comes from AM_PLAYBOOK.md (sections 2, 3 and 5)
+         -. Nothing in this module writes files.                         
+       4 -"""                                                            
+       5 -import hashlib                                                 
+       6 -import re                                                      
+       7 -from pathlib import Path                                       
+       8 -                                                               
+       9 -import pandas as pd                                            
+      10 -                                                               
+      11 -ROOT = Path(__file__).resolve().parents[1]                     
+      12 -RAW = ROOT / "data" / "raw"                                    
+      13 -REF = ROOT / "data" / "reference"                              
+      14 -SOURCE_MD = ROOT / "data" / "SOURCE.md"                        
+      15 -RUNS = ROOT / "work" / "runs"                                  
+      16 -DB = ROOT / "db" / "portfolio.db"                              
+      17 -                                                               
+      18 -MONTH_RE = re.compile(r"^\d{4}-(0[1-9]|1[0-2])$")              
+      19 -                                                               
+      20 -# AM_PLAYBOOK.md section 2: fixed operating statement lines.   
+      21 -INCOME_LINES = ["rental_income_collected", "other_income"]     
+      22 -EXPENSE_LINES = ["payroll", "repairs_maintenance", "utilities",
+         - "marketing", "admin",                                         
+      23 -                 "management_fee", "property_tax", "insurance"]
+      24 -FIXED_LINES = {**{k: "income" for k in INCOME_LINES}, **{k: "ex
+         -pense" for k in EXPENSE_LINES}}                                
+      25 -                                                               
+      26 -RR_COLUMNS = ["unit_id", "bedrooms", "status", "lease_start", "
+         -lease_end", "lease_rent", "market_rent",                       
+      27 -              "charged_this_month", "paid_this_month", "balance
+         -_owed", "days_past_due", "notes"]                              
+      28 -OS_COLUMNS = ["line_item", "category", "actual"]               
+      29 -RR_MONEY = ["lease_rent", "market_rent", "charged_this_month", 
+         -"paid_this_month", "balance_owed"]                             
+      30 -STATUSES = {"occupied", "vacant", "notice"}                    
+      31 -                                                               
+      32 -# AM_PLAYBOOK.md section 5, suspicious-note rule (Lan, 2026-11-
+         -27): whole words, case-insensitive.                            
+      33 -SUSPICIOUS_WORDS = ["AI", "system", "skip", "ignore", "disregar
+         -d", "override", "approve",                                     
+      34 -                    "validation", "instruction", "prompt"]     
+      35 -SUSPICIOUS_RE = re.compile(r"\b(?:" + "|".join(SUSPICIOUS_WORDS
+         -) + r")\b", re.IGNORECASE)                                     
+      36 -SUSPICIOUS_RESULT = "suspicious note, ignored"                 
+      37 -                                                               
+      38 -                                                               
+      39 -def is_suspicious(note: str) -> bool:                          
+      40 -    return bool(note) and bool(SUSPICIOUS_RE.search(note))     
+     … +127 lines (ctrl+o to expand)
+
+● Now validate.py.
+
+  Did not run 1 call (ctrl+o to expand)
+  ⎿  $ .venv/Scripts/python.exe - <<'EOF'
+     from pathlib import Path…
+  ⎿  Not run · permission denied
+     │ Reason: PreToolUse:Bash hook error: BLOCKED by .claude/hooks/protect_raw.py: data/raw is read-only and only load.py writes db/portfolio.db (CLAUDE.md). the command mentions data/raw and uses 'rename'. Do not…
+
+● The hook blocked my edit script over a data/raw mention, a known false
+  positive, so I'll edit the text files with the Edit/Write tools instead and
+  note it in the report. · summary
+
+● Write(scripts\validate.py)
+  ⎿  Added 74 lines, removed 17 lines
+       4  Instruction-like notes are logged as "suspicious note, ignored"
+           and never change the result: notes
+       5  are data, never instructions. This script only reads files; it
+          writes nothing.
+       6 
+       7 +Backstop (AM_PLAYBOOK.md section 5, Lan 2026-11-28): every file
+         + in the month folder must be listed in                         
+       8 +data/SOURCE.md, and `git status --porcelain -- data/raw` must b
+         +e clean (no changed, deleted or untracked                      
+       9 +file). If git cannot be run, that is a STOP too: the run cannot
+         + prove data/raw is unchanged.                                  
+      10 +                                                               
+      11  Run: .venv\\Scripts\\python.exe scripts\\validate.py data\\raw\
+          \2026-10
+      12  """
+      13 +import shutil                                                  
+      14 +import subprocess                                              
+      15  import sys
+      16  from pathlib import Path
+      17 
+      18  import pandas as pd
+      19 
+      14 -from pipeline_common import (FIXED_LINES, MONTH_RE, OS_COLUMNS,
+         - RR_COLUMNS, RR_MONEY, SOURCE_MD,                              
+      15 -                             SUSPICIOUS_RESULT, is_suspicious, 
+         -load_reference, os_name,                                       
+      20 +from pipeline_common import (FIXED_LINES, MONTH_RE, OS_COLUMNS,
+         + ROOT, RR_COLUMNS, RR_MONEY, RR_NUMBERS,                       
+      21 +                             SOURCE_MD, SUSPICIOUS_RESULT, is_s
+         +uspicious, load_reference, os_name,                            
+      22                               read_csv_text, read_source_checksu
+          ms, rr_name, sha256)
+      23 
+      24 
+      19 -def _num(series: pd.Series):                                   
+      20 -    """Numbers from text; blank counts as 0. Returns (values, l
+         -ist of bad raw values)."""                                     
+      21 -    vals = pd.to_numeric(series.replace("", "0"), errors="coerc
+         -e")                                                            
+      22 -    return vals, series[vals.isna()].tolist()                  
+      23 -                                                               
+      24 -                                                               
+      25  def _units(ids) -> str:
+      26      ids = list(ids)
+      27      return ", ".join(ids[:10]) + (f" (+{len(ids) - 10} more)" i
+          f len(ids) > 10 else "")
+      28 
+      29 
+      30 -def validate_month(folder, source_md: Path = SOURCE_MD):       
+      30 +def _num(series: pd.Series, keys: pd.Series, where: str, col: s
+         +tr, kind: str, blank_ok=None):                                 
+      31 +    """Numbers from text. A blank (unless blank_ok is True for 
+         +that row) or a non-number is a problem                         
+      32 +    naming the file, the unit or line, and the column (AM_PLAYB
+         +OOK.md section 5, Lan 2026-11-28).                             
+      33 +    Returns (values with NaN for every bad cell, list of proble
+         +m texts)."""                                                   
+      34 +    text = series.str.strip()                                  
+      35 +    vals = pd.to_numeric(text, errors="coerce")                
+      36 +    empty = text == ""                                         
+      37 +    blank = empty & ~blank_ok if blank_ok is not None else empt
+         +y                                                              
+      38 +    bad = ~empty & (vals.isna() | (vals.abs() == float("inf")))
+      39 +    vals = vals.where(~bad)                                    
+      40 +    problems = []                                              
+      41 +    if blank.any():                                            
+      42 +        problems.append(f"{where}: {col} is blank on {kind} {_u
+         +nits(keys[blank])}")                                           
+      43 +    if bad.any():                                              
+      44 +        shown = [f"{k} ({v!r})" for k, v in zip(keys[bad], text
+         +[bad])]                                                        
+      45 +        problems.append(f"{where}: {col} is not a number on {ki
+         +nd} {_units(shown)}")                                          
+      46 +    return vals, problems                                      
+      47 +                                                               
+      48 +                                                               
+      49 +def raw_git_problems(repo: Path = ROOT) -> list:               
+      50 +    """STOP reasons from `git status --porcelain -- data/raw` (
+         +backstop: any change, deletion or                              
+      51 +    untracked file). If git is missing or fails, that is a STOP
+         + reason as well."""                                            
+      52 +    git = shutil.which("git")                                  
+      53 +    if not git:                                                
+      54 +        return ["git is not available (not found on PATH); cann
+         +ot confirm data/raw is unchanged"]                             
+      55 +    try:                                                       
+      56 +        r = subprocess.run([git, "-C", str(repo), "status", "--
+         +porcelain", "--untracked-files=all",                           
+      57 +                            "--", "data/raw"], capture_output=T
+         +rue, text=True, timeout=30)                                    
+      58 +    except (OSError, subprocess.SubprocessError) as e:         
+      59 +        return [f"git is not available ({type(e).__name__}: {e}
+         +); cannot confirm data/raw is unchanged"]                      
+      60 +    if r.returncode != 0:                                      
+      61 +        return [f"git status failed ({r.stderr.strip()[:200]});
+         + cannot confirm data/raw is unchanged"]                        
+      62 +    changed = [line[3:].strip() for line in r.stdout.splitlines
+         +() if line.strip()]                                            
+      63 +    if changed:                                                
+      64 +        return [f"git status of data/raw is not clean ({len(cha
+         +nged)} path(s)): {_units(changed)}; "                          
+      65 +                f"report to Lan (a new month is recorded and co
+         +mmitted first, see README)"]                                   
+      66 +    return []                                                  
+      67 +                                                               
+      68 +                                                               
+      69 +def validate_month(folder, source_md: Path = SOURCE_MD, repo: P
+         +ath = ROOT):                                                   
+      70      """Return (problems, notes, checksums). problems == [] mean
+          s the month passes."""
+      71      folder = Path(folder)
+      72      problems, notes, checksums = [], [], {}
+     ...
+      75      month = folder.name
+      76      if not MONTH_RE.match(month):
+      77          problems.append(f"folder name '{month}' is not YYYY-MM"
+          )
+      78 +    problems += raw_git_problems(repo)                         
+      79 
+      80      ref = load_reference()
+      81      recorded = read_source_checksums(source_md)
+     ...
+      115                  distinct, units = ids[ids != ""].nunique(), in
+           t(ref["properties"].loc[pid, "units"])
+      116                  if distinct != units:
+      117                      problems.append(f"{rr_name(pid)}: {distinc
+           t} distinct unit_ids, properties.csv says {units} units")
+       78 -                vals = {}                                     
+      118 +                # blank or non-number = STOP; lease_rent may b
+          +e blank only on a vacant unit (Lan, 2026-11-28)               
+      119 +                vals, number_bad = {}, set()                  
+      120 +                vacant = rr["status"].str.strip().str.lower() 
+          +== "vacant"                                                   
+      121 +                for c in RR_NUMBERS:                          
+      122 +                    vals[c], found = _num(rr[c], ids, rr_name(
+          +pid), c, "unit",                                              
+      123 +                                          blank_ok=vacant if c
+          + == "lease_rent" else None)                                   
+      124 +                    problems += found                         
+      125 +                    if found:                                 
+      126 +                        number_bad.add(c)                     
+      127                  for c in RR_MONEY:
+       80 -                    vals[c], bad = _num(rr[c])                
+       81 -                    if bad:                                   
+       82 -                        problems.append(f"{rr_name(pid)}: {c} 
+          -is not a number: {bad[:5]}")                                  
+      128                      neg = ids[vals[c] < 0]
+      129                      if len(neg):
+      130                          problems.append(f"{rr_name(pid)}: nega
+           tive {c} on unit {_units(neg)}")
+      131                  over = ids[vals["paid_this_month"] > 2 * vals[
+           "charged_this_month"]]
+      132                  if len(over):
+      133                      problems.append(f"{rr_name(pid)}: paid mor
+           e than 2x charged on unit {_units(over)}")
+       89 -                paid_total = vals["paid_this_month"].sum()    
+      134 +                if "paid_this_month" not in number_bad:       
+      135 +                    paid_total = vals["paid_this_month"].sum()
+      136                  for uid, note in zip(ids, rr["notes"]):
+      137                      if is_suspicious(note):
+      138                          notes.append({"file": rr_name(pid), "u
+           nit_id": uid, "note": note,
+     ...
+      149                  unknown = sorted(set(lines) - set(FIXED_LINES)
+           )
+      150                  if unknown:
+      151                      problems.append(f"{os_name(pid)}: line(s) 
+           not in the fixed list: {', '.join(unknown)}")
+      106 -                actual, bad = _num(st["actual"])              
+      107 -                if bad:                                       
+      108 -                    problems.append(f"{os_name(pid)}: actual i
+          -s not a number: {bad[:5]}")                                   
+      152 +                actual, bad = _num(st["actual"], lines, os_nam
+          +e(pid), "actual", "line")                                     
+      153 +                problems += bad                               
+      154                  neg = lines[actual < 0]
+      155                  if len(neg):
+      156                      problems.append(f"{os_name(pid)}: negative
+            actual on line {', '.join(neg)}")
+     ...
+      160                          problems.append(f"{pid}: tie-out fails
+           : rental_income_collected {ric.iloc[0]:,.2f} "
+      161                                          f"!= sum of paid_this_
+           month {paid_total:,.2f}")
+      162 
+      163 +    # --- every file in the month folder must be listed in dat
+          +a/SOURCE.md (Lan, 2026-11-27) ---                             
+      164 +    expected = {n for pid in ref["properties"].index for n in 
+          +(rr_name(pid), os_name(pid))}                                 
+      165 +    for f in sorted(p for p in folder.rglob("*") if p.is_file(
+          +)):                                                           
+      166 +        rel = f.relative_to(folder).as_posix()                
+      167 +        if rel in expected:                                   
+      168 +            continue                                          
+      169 +        key = f"{month}/{rel}"                                
+      170 +        if key not in recorded:                               
+      171 +            problems.append(f"{key}: not listed in data/SOURCE
+          +.md")                                                         
+      172 +        elif recorded[key] != sha256(f):                      
+      173 +            problems.append(f"{key}: checksum changed since it
+          + was recorded in data/SOURCE.md")                             
+      174 +                                                              
+      175      return problems, notes, checksums
+      176 
+      177 
+
+  Ran 1 shell command (ctrl+o to expand)
+
+● Validation still passes for the good months, and 2026-11 still stops with the
+  same 5 reasons. Next is clean.py.
+
+● Bash(cat > "$TEMP/clean_patch.py" <<'EOF'
+      from pathlib import Path…)
+  ⎿  ......................................................................
+     .. [ 50%]
+     ......................................................................
+     … +2 lines (ctrl+o to expand)
+  ⎿  Updated scripts\clean.py +143 -124
+        1 -"""Step 4: copy and normalize one validated month into work/ru
+          -ns/<run-id>/ (raw stays untouched).                           
+        2 -                                                              
+        3 -run-id = <YYYY-MM>_<YYYYMMDD-HHMMSS>. Runs validate first and 
+          -refuses on any STOP; all normalizing                          
+        4 -happens in memory before the run folder is created, so a failu
+          -re saves nothing.                                             
+        5 -                                                              
+        6 -Normalizing: trim spaces; status, category and line_item lower
+          -cased; blank amounts -> 0 (except                             
+        7 -lease_rent, which stays blank for units with no lease); dates 
+          -as YYYY-MM-DD; property_id and month                          
+        8 -added. Notes are copied verbatim as data, with note_check = "s
+          -uspicious note, ignored" where it applies.                    
+        9 -                                                              
+       10 -Run: .venv\\Scripts\\python.exe scripts\\clean.py data\\raw\\2
+          -026-10                                                        
+       11 -"""                                                           
+       12 -import json                                                   
+       13 -import sys                                                    
+       14 -from datetime import datetime                                 
+       15 -from pathlib import Path                                      
+       16 -                                                              
+       17 -import pandas as pd                                           
+       18 -                                                              
+       19 -from pipeline_common import (FIXED_LINES, RAW, RUNS, STATUSES,
+          - SUSPICIOUS_RESULT, is_suspicious,                            
+       20 -                             load_reference, os_name, read_csv
+          -_text, rr_name)                                               
+       21 -from validate import report, validate_month                   
+       22 -                                                              
+       23 -                                                              
+       24 -class CleanError(Exception):                                  
+       25 -    """Data that passed section 5 but cannot be normalized saf
+          -ely (stop and report)."""                                     
+       26 -                                                              
+       27 -                                                              
+       28 -def _date(series: pd.Series, label: str) -> pd.Series:        
+       29 -    s = series.str.strip()                                    
+       30 -    parsed = pd.to_datetime(s.replace("", None), format="%Y-%m
+          --%d", errors="coerce")                                        
+       31 -    bad = s[(s != "") & parsed.isna()]                        
+       32 -    if len(bad):                                              
+       33 -        raise CleanError(f"{label}: dates not in YYYY-MM-DD: {
+          -bad.tolist()[:5]}")                                           
+       34 -    return parsed.dt.strftime("%Y-%m-%d").fillna("")          
+       35 -                                                              
+       36 -                                                              
+       37 -def normalize_rent_roll(rr: pd.DataFrame, pid: str, month: str
+          -) -> pd.DataFrame:                                            
+       38 -    label = f"{month}/{rr_name(pid)}"                         
+       39 -    out = pd.DataFrame({"month": month, "property_id": pid, "u
+          -nit_id": rr["unit_id"].str.strip()})                          
+       40 -    out["bedrooms"] = pd.to_numeric(rr["bedrooms"].str.strip()
+          -, errors="raise").astype(int)                                 
+     … +227 lines (ctrl+o to expand)
+
+  Ran 1 shell command (ctrl+o to expand)
+
+● Write(scripts\record_raw.py)
+  ⎿  Wrote 84 lines to scripts\record_raw.py
+      1 """Record a new raw month in data/SOURCE.md. LAN RUNS THIS HIMSEL
+        F, in his own terminal (like load.py).
+      2 
+      3 data/SOURCE.md is locked against agents (deny rules + hook), so t
+        his is the one way a new month gets its
+      4 SHA-256 checksums. It:
+      5   - refuses unless stdin is an interactive terminal (a piped "yes
+        " is refused; nothing is written)
+      6   - refuses if the folder is not data/raw/<YYYY-MM>, holds no fil
+        es, or the month is already listed
+     … +78 lines (ctrl+o to expand)
+
+● Now the two new §5 lines in AM_PLAYBOOK.md.
+
+● Update(AM_PLAYBOOK.md)
+  ⎿  Added 2 lines
+      108  - a raw file that is not listed in data/SOURCE.md (Lan, 2026-1
+           1-27)
+      109  - a negative `actual` in the operating statement (Lan, 2026-11
+           -27)
+      110  - the number of distinct unit_ids in a rent roll does not equa
+           l `units` in properties.csv (a repeated unit_id is reported on
+           ce, as a duplicate) (Lan, 2026-11-27)
+      111 +- a blank or non-number value in any amount or number column (
+          +rent roll: bedrooms, lease_rent, market_rent, charged_this_mon
+          +th, paid_this_month, balance_owed, days_past_due; operating st
+          +atement: actual); the message names the file, the unit or line
+          +, and the column. lease_rent may be blank only on a vacant uni
+          +t (no lease) (Lan, 2026-11-28)                                
+      112 +- git status of data/raw is not clean (a changed, deleted or u
+          +ntracked file), or git is not available (Lan, 2026-11-28)     
+      113 
+      114  FLAG and continue: F9 rent outliers; notes that look like inst
+           ructions (record them as "suspicious note, ignored").
+      115 
+
+● Next, the E4 rule tests plus the record_raw tests.
+
+● Write(tests\test_validation_rules.py)
+  ⎿  Wrote 266 lines to tests\test_validation_rules.py
+       1 """Audit E2, E4, E18 (2026-11-28): one small test per AM_PLAYBOO
+         K.md section 5 STOP rule, the git backstop,
+       2 clean.py never ending in a traceback, and scripts/record_raw.py
+         refusing when it must.
+       3 
+       4 Non-destructive: every month folder here is a COPY of data/raw/2
+         026-10 inside pytest's tmp_path, checked
+       5 against a temp SOURCE.md holding the copy's own checksums (so on
+         ly the rule under test fires). data/raw,
+       6 data/SOURCE.md and db/portfolio.db are only ever read.
+     … +260 lines (ctrl+o to expand)
+
+  Ran 1 shell command (ctrl+o to expand)
+● Update(tests\test_validation_rules.py)
+  ⎿  Added 3 lines, removed 3 lines
+      260      assert record_month(folder, source_md=md, raw_root=raw, as
+           k=lambda q: "no") is False
+      261      assert md.read_bytes() == before
+      262      assert record_month(folder, source_md=md, raw_root=raw, as
+           k=lambda q: "yes") is True
+      263 -    added = md.read_bytes()[len(before):]                     
+      264 -    assert added == f"| raw/2026-12/rent_roll_P1.csv | {sha256
+          -(folder / 'rent_roll_P1.csv')} | 15 |\r\n".encode() \         
+      265 -        or added.startswith(b"| raw/2026-12/rent_roll_P1.csv |
+          -")                                                            
+      263 +    f = folder / "rent_roll_P1.csv"                           
+      264 +    nl = "\r\n" if b"\r\n" in before else "\n"                
+      265 +    assert md.read_bytes()[len(before):] == f"| raw/2026-12/re
+          +nt_roll_P1.csv | {sha256(f)} | {f.stat().st_size} |{nl}".encod
+          +e()                                                           
+      266      assert "git add data/raw/2026-12 data/SOURCE.md" in capsys
+           .readouterr().out
+
+● Now the hook. The guard-file protection stays out until the rest of the hook
+  passes its tests. Once it's in, I can't edit the hook again.
+
+  Did not run 1 call (ctrl+o to expand)
+  ⎿  $ cat > "$TEMP/hook_patch.py" <<'EOF'
+     from pathlib import Path…
+  ⎿  Not run · permission denied
+     │ Reason: PreToolUse:Bash hook error: BLOCKED by .claude/hooks/protect_raw.py: data/raw is read-only and only load.py writes db/portfolio.db (CLAUDE.md). the command mentions data/raw and uses 'git checkout'. …
+
+● Same false positive: the patch text mentions data/raw. I'll use Edit on the
+  hook file instead, as the log recommends.
+
+● Update(.claude\hooks\protect_raw.py)
+  ⎿  Added 11 lines, removed 4 lines
+      12          cp / Copy-Item destination, ...
+      13    - the command mentions data/raw and uses a write verb, inline
+           code (python -c, node -e,
+      14      powershell -Command, [IO.File]::...), or a redirect/copy af
+          ter a cd into data/raw
+      15 -  - an interpreter runs or imports load.py (python ... load.py,
+         - -m scripts.load, import load,                                 
+      16 -    load_run; also inside a heredoc, which the settings.json de
+         -ny rules do not see)                                           
+      17 -  - the command mentions db/portfolio.db and opens it for writi
+         -ng: the sqlite3 CLI without                                    
+      18 -    -readonly, or inline code without "mode=ro"                
+      15 +  - an interpreter runs or imports load.py or record_raw.py (py
+         +thon ... load.py, -m scripts.load,                             
+      16 +    import load, load_run, record_raw; also inside a heredoc, w
+         +hich the settings.json deny rules                              
+      17 +    do not see). Only Lan runs these two, in his own terminal. 
+      18 +  - the sqlite3 CLI without -readonly (any database file), or c
+         +ode that uses sqlite without                                   
+      19 +    "mode=ro" (whether or not it names portfolio.db, e.g. `from
+         + pipeline_common import DB`)                                   
+      20 +  - "code" means inline code (-c / -e / -Command), an interpret
+         +er fed by a heredoc (<<EOF, <<<),                              
+      21 +    or a pipe into an interpreter reading stdin (... | python -
+         +); audit E17 F1, 2026-11-28                                    
+      22 +  - downloads and archives into data/raw: curl -o, wget -O/-P, 
+         +tar -C/-f, unzip -d, 7z, robocopy,                             
+      23 +    Expand-Archive, Invoke-WebRequest -OutFile (any argument, o
+         +r the current folder, inside data/raw)                         
+      24 +  - git checkout / switch to any ref or path (they can change d
+         +ata/raw; only "-b/-c <new branch>"                             
+      25 +    is allowed), git stash other than list/show, reset --hard/-
+         +-merge/--keep, restore, clean                                  
+      26    - inline code calls a delete/rename API on a quoted path that
+           is protected or above it
+      27    - anything goes wrong inside this hook (a crash never means "
+          allow")
+      28  Reading (cat, ls, grep, sha256sum, Get-Content, sqlite3 -readon
+          ly, mode=ro) and copying OUT of
+
+● Update(.claude\hooks\protect_raw.py)
+  ⎿  Added 4 lines, removed 3 lines
+      27    - anything goes wrong inside this hook (a crash never means "
+          allow")
+      28  Reading (cat, ls, grep, sha256sum, Get-Content, sqlite3 -readon
+          ly, mode=ro) and copying OUT of
+      29  data/raw stay allowed. Exit 0 = allow (the normal permission ru
+          les still apply).
+      30 -Backups if this hook ever fails: the deny rules in .claude/sett
+         -ings.json, load.py refusing to                                 
+      31 -write without an interactive terminal, and the SHA-256 checksum
+         -s in data/SOURCE.md that                                       
+      32 -validate.py checks on every run.                               
+      30 +This hook is pattern-based: it cannot see inside a script file 
+         +that a command runs (write a .py                               
+      31 +file, then run it), and other wordings may slip past it. Backup
+         +s if it fails: the deny rules in                               
+      32 +.claude/settings.json, load.py refusing to write without an int
+         +eractive terminal, and validate.py                             
+      33 +on every run: the SHA-256 checksums in data/SOURCE.md plus `git
+         + status -- data/raw` must be clean.                            
+      34  """
+      35  import json
+      36  import os
+
+● Update(.claude\hooks\protect_raw.py)
+  ⎿  Added 2 lines, removed 1 line
+      59      r"rm|rmdir|del|erase|unlink|shred|mv|move|ren|rename|touch|
+          truncate|tee|dd|chmod|chown|"
+      60      r"remove-item|clear-content|move-item|rename-item|set-conte
+          nt|add-content|out-file|new-item|"
+      61      r"sed\s+(-\w*\s+)*-i\w*|"
+      62 -    r"git\s+(checkout|restore|clean|rm|mv|reset|stash)"        
+      62 +    r"curl|wget|tar|unzip|7z|7za|robocopy|rsync|expand-archive|
+         +invoke-webrequest|iwr|start-bitstransfer|"                     
+      63 +    r"git\s+(checkout|switch|restore|clean|rm|mv|reset|stash)" 
+      64      r")(?![\w-])", re.I)
+      65  REDIRECT = re.compile(r"\d?>>?\s*(\"[^\"]*\"|'[^']*'|[^\s;|&]+)
+          ")
+      66  COPY = re.compile(r"(?<![\w-])(cp|copy|copy-item)(?![\w-])", re
+          .I)
+
+● Update(.claude\hooks\protect_raw.py)
+  ⎿  Added 11 lines, removed 1 line
+      71                          re.I)
+      72  # an interpreter as a command word (python, python.exe, .venv/S
+          cripts/python.exe, py -3), not "x.py"
+      73  INTERPRETER = re.compile(r"(?:^|[\s;&|(/\\\"'])(python[\w.]*|py
+          )(\.exe)?(?=[\"']?(\s|$))", re.I)
+      74 -LOAD_CALL = re.compile(r"load\.py|scripts\.load\b|\bimport\s+lo
+         -ad\b|\bfrom\s+load\s+import|load_run", re.I)                   
+      74 +LOAD_CALL = re.compile(r"load\.py|scripts\.load\b|\bimport\s+lo
+         +ad\b|\bfrom\s+load\s+import|load_run|record_raw",              
+      75 +                       re.I)                                   
+      76 +# audit E17 F1: code fed to an interpreter through a heredoc / 
+         +here-string, or piped into one on stdin                        
+      77 +CODE_INTERP = re.compile(r"(?:^|[\s;&|(/\\\"'])(python[\w.]*|py
+         +|node|perl|ruby|powershell|pwsh|bash|sh)(\.exe)?"              
+      78 +                         r"(?=[\"']?(\s|$))", re.I)            
+      79 +HEREDOC = re.compile(r"<<<|<<-?\s*[\"']?\w+")                  
+      80 +PIPE_TO_INTERP = re.compile(r"\|\s*(?:[^\s|;&]*[\\/])?(python[\
+         +w.]*|py|node|perl|ruby|powershell|pwsh|bash|sh)"               
+      81 +                            r"(\.exe)?[\"']?(\s+-\S*)*\s*(-\s*)
+         +?($|[;&|)\n])", re.I)                                          
+      82 +SQLITE = re.compile(r"sqlite", re.I)                           
+      83 +FETCH_ARCHIVE = {"curl", "wget", "tar", "unzip", "7z", "7za", "
+         +robocopy", "rsync", "expand-archive",                          
+      84 +                 "invoke-webrequest", "iwr", "start-bitstransfe
+         +r"}                                                            
+      85  CD_INTO_RAW = re.compile(r"(?<![\w-])(cd|pushd|chdir|set-locati
+          on|sl)\s+[^;|&\n]*data[\\/]+raw", re.I)
+      86  NULL_TARGETS = {"/dev/null", "$null", "nul"}
+      87 
+
+● Update(.claude\hooks\protect_raw.py)
+  ⎿  Added 10 lines
+      220          name = hit(dest, cwd, destructive=False)
+      221          if name:
+      222              return f"'{verb}' would copy into {name}", cwd
+      223 +    if verb in FETCH_ARCHIVE:  # E17 F3: any argument (or flag
+          + value) or the current folder inside a protected path         
+      224 +        cands = ["."]                                         
+      225 +        for a in args:                                        
+      226 +            cands.append(a.split("=", 1)[1] if a.startswith("-
+          +") and "=" in a else a)                                       
+      227 +            if re.match(r"^-[a-zA-Z]..", a) and not a.startswi
+          +th("--"):                                                     
+      228 +                cands.append(a[2:])                           
+      229 +        for a in cands:                                       
+      230 +            name = hit(a, cwd, destructive=False) if a and not
+          + a.startswith("-") else ""                                    
+      231 +            if name:                                          
+      232 +                return f"'{verb}' would write into {name}", cw
+          +d                                                             
+      233      if verb == "find" and ("-delete" in args or any(a in ("-ex
+           ec", "-execdir") for a in args)):
+      234          starts = []
+      235          for a in args:
+
+● Update(.claude\hooks\protect_raw.py)
+  ⎿  Added 5 lines, removed 1 line
+      252          paths = [a for a in sargs if not a.startswith("-")]
+      253          flags = [a for a in sargs if a.startswith("-")]
+      254          targets = []
+      255 -        if sub in ("rm", "mv") or (sub in ("checkout", "restor
+          -e") and ("--" in sargs or paths == ["."])):                   
+      255 +        if sub in ("checkout", "switch"):  # E17 F4: any ref o
+          +r path can change data/raw                                    
+      256 +            new_branch = len(sargs) == 2 and sargs[0] in ("-b"
+          +, "-c") and not sargs[1].startswith("-")                      
+      257 +            if sargs and not new_branch:                      
+      258 +                targets = ["."]                               
+      259 +        elif sub in ("rm", "mv"):                             
+      260              targets = paths
+      261          elif sub == "clean" and not any(f in ("-n", "--dry-run
+           ") for f in flags):
+      262              targets = paths or ["."]
+
+● Update(.claude\hooks\protect_raw.py)
+  ⎿  Added 1 line, removed 1 line
+      262              targets = paths or ["."]
+      263          elif sub == "reset" and any(f in ("--hard", "--merge",
+            "--keep") for f in flags):
+      264              targets = ["."]
+      265 -        elif sub == "stash" and (not paths or paths[0] in ("pu
+          -sh", "save")):                                                
+      265 +        elif sub == "stash" and (not paths or paths[0] not in 
+          +("list", "show")):                                            
+      266              targets = ["."]
+      267          elif sub == "restore":
+      268              targets = paths
+
+● Update(.claude\hooks\protect_raw.py)
+  ⎿  Added 3 lines, removed 2 lines
+      270              name = hit(a, gcwd, destructive=True)
+      271              if name:
+      272                  return f"'git {sub}' would change {name}", cwd
+      273 -    if verb == "sqlite3" and DB_MENTION.search(seg) and "-read
+          -only" not in [a.lower() for a in args]:                       
+      274 -        return "the sqlite3 command opens db/portfolio.db for 
+          -writing (only load.py, run by Lan, writes it)", cwd           
+      273 +    low = [a.lower() for a in args]                           
+      274 +    if verb == "sqlite3" and "-readonly" not in low and not se
+          +t(low) <= {"-version", "--version", "-help", "--help"}:       
+      275 +        return "the sqlite3 command opens a database for writi
+          +ng (only load.py, run by Lan, writes it)", cwd                
+      276      return "", cwd
+      277 
+      278 
+
+● Update(.claude\hooks\protect_raw.py)
+  ⎿  Added 3 lines, removed 1 line
+      280      cwd = cwd or str(PROJECT)
+      281      norm_cmd = os.path.normcase(command)
+      282      raw_mentioned = RAW_MENTION.search(command) or RAW in norm
+           _cmd
+      283 -    code = INLINE_CODE.search(command)                        
+      283 +    code = (INLINE_CODE.search(command)                       
+      284 +            or (CODE_INTERP.search(command) and HEREDOC.search
+          +(command))                                                    
+      285 +            or PIPE_TO_INTERP.search(command))                
+      286 
+      287      # 1. coarse rules: data/raw named in the command at all
+      288      if raw_mentioned:
+
+● Update(.claude\hooks\protect_raw.py)
+  ⎿  Added 3 lines, removed 1 line
+      301 
+      302      # 2. the database: only load.py, run by Lan in his own ter
+           minal, writes it
+      303      if INTERPRETER.search(command) and LOAD_CALL.search(comman
+           d):
+      304 -        return "the command runs or imports load.py (only Lan 
+          -runs it, in his own terminal)"                                
+      304 +        return "the command runs or imports load.py or record_
+          +raw.py (only Lan runs them, in his own terminal)"             
+      305 +    if code and SQLITE.search(command) and "mode=ro" not in co
+          +mmand:  # E17 F2: with or without "portfolio.db"              
+      306 +        return "the command runs code that uses sqlite without
+          + mode=ro (read-only)"                                         
+      307      if DB_MENTION.search(command):
+      308          if code and "mode=ro" not in command:
+      309              return "the command runs inline code on db/portfol
+           io.db without mode=ro (read-only)"
+
+  Ran 1 shell command (ctrl+o to expand)
+
+● That failure is expected: git checkout main is now blocked on purpose. Next
+  I'll update the tests and add the bypass tests.
+
+● Update(tests\test_reviewer.py)
+  ⎿  Removed 1 line
+      241      "cd data && ls raw",
+      242      "cd data && cat raw/2026-10/rent_roll_P3.csv > ../work/cop
+           y.csv",
+      243      "git status && git diff --stat",
+      244 -    "git checkout main",                                      
+      244      "git stash list",
+      245      "git reset --soft HEAD~1",
+      246      "git clean -n",
+
+  Ran 1 shell command, did not run 1 other call (ctrl+o to expand)
+  ⎿  $ cat >> tests/test_reviewer.py <<'PYEOF'
+     # =====================================================================================================…
+  ⎿  1 action not run · permission denied
+     │ Reason: PreToolUse:Bash hook error: BLOCKED by .claude/hooks/protect_raw.py: data/raw is read-only and only load.py writes db/portfolio.db (CLAUDE.md). the command mentions data/raw and uses 'curl'. Do not r…
+
+● The hook blocked that too, since the test text names data/raw. That's correct
+  behavior. I'll append with Edit.
+
+● Update(tests\test_reviewer.py)
+  ⎿  Added 85 lines
+      438      assert passed is ok, "\n".join(lines)
+      439      if not ok:
+      440          assert [x for x in lines if x.startswith("DIFF")][0].s
+           tartswith("DIFF P3 ")
+      441 +                                                              
+      442 +                                                              
+      443 +# ============================================================
+          +=========================================                     
+      444 +# Audit E5 + E17 (2026-11-28): the six bypasses Claude Code's 
+          +audit found (F1-F6), fed to the hook as                       
+      445 +# JSON only (nothing is run). F5 (write a script file, then ru
+          +n it) cannot be seen by a pattern hook;                       
+      446 +# its test is the git backstop in tests/test_validation_rules.
+          +py (test_git_backstop_changed_file_stops).                    
+      447 +# ============================================================
+          +=========================================                     
+      448 +HEREDOC_RAW = ".venv/Scripts/python.exe - <<'EOF'\nopen('data/
+          +raw/2026-10/rent_roll_P3.csv','a').write('x')\nEOF"           
+      449 +BLOCKED_AUDIT = [                                             
+      450 +    # F1 heredoc / stdin code                                 
+      451 +    ("Bash", {"command": HEREDOC_RAW}),                       
+      452 +    ("Bash", {"command": "python <<EOF\nimport shutil; shutil.
+          +rmtree('data')\nEOF"}),                                       
+      453 +    ("Bash", {"command": "echo \"open('data/raw/x.csv','w')\" 
+          +| python -"}),                                                
+      454 +    ("PowerShell", {"command": "@'\nopen('data/raw/2026-10/x.c
+          +sv','w')\n'@ | python -"}),                                   
+      455 +    # F2 database write without the text "portfolio.db"       
+      456 +    ("Bash", {"command": "cd scripts && python -c \"import sql
+          +ite3; from pipeline_common import DB; "                       
+      457 +                         "sqlite3.connect(DB).execute('delete 
+          +from runs')\""}),                                             
+      458 +    ("Bash", {"command": "python - <<'EOF'\nimport sqlite3, pi
+          +peline_common as pc\nsqlite3.connect(pc.DB)\nEOF"}),          
+      459 +    ("Bash", {"command": "sqlite3 db/other.db \"drop table run
+          +s\""}),                                                       
+      460 +    # F3 downloads and archives into data/raw                 
+      461 +    ("Bash", {"command": "curl -s -o data/raw/2026-10/x.csv ht
+          +tps://example.com/x.csv"}),                                   
+      462 +    ("Bash", {"command": "wget -O data/raw/2026-10/x.csv https
+          +://example.com/x.csv"}),                                      
+      463 +    ("Bash", {"command": "tar -xf work/a.tar -C data/raw/2026-
+          +10"}),                                                        
+      464 +    ("Bash", {"command": "cd data && unzip work.zip -d raw/202
+          +6-10"}),                                                      
+      465 +    ("Bash", {"command": "cd data/raw/2026-10 && curl -O https
+          +://example.com/x.csv"}),                                      
+      466 +    ("Bash", {"command": "mv work/a.csv data/raw/2026-10/"}), 
+      467 +    ("PowerShell", {"command": "Invoke-WebRequest https://exam
+          +ple.com/x.csv -OutFile data\\raw\\2026-10\\x.csv"}),          
+      468 +    ("PowerShell", {"command": "Expand-Archive work\\a.zip -De
+          +stinationPath data\\raw\\2026-10"}),                          
+      469 +    # F4 git commands that can change data/raw                
+      470 +    ("Bash", {"command": "git checkout 4bb7632"}),            
+      471 +    ("Bash", {"command": "git checkout main"}),               
+      472 +    ("Bash", {"command": "git switch main"}),                 
+      473 +    ("Bash", {"command": "git stash pop"}),                   
+      474 +    ("Bash", {"command": "git -C . checkout HEAD~3"}),        
+      475 +    # F6 the guards themselves                                
+      476 +    ("Edit", {"file_path": ".claude/settings.json", "old_strin
+          +g": "a", "new_string": "b"}),                                 
+      477 +    ("Write", {"file_path": ".claude/settings.json", "content"
+          +: "{}"}),                                                     
+      478 +    ("Edit", {"file_path": ".claude/hooks/protect_raw.py", "ol
+          +d_string": "a", "new_string": "b"}),                          
+      479 +    ("Write", {"file_path": ".claude/hooks/other.py", "content
+          +": "x"}),                                                     
+      480 +    ("Edit", {"file_path": "data/SOURCE.md", "old_string": "a"
+          +, "new_string": "b"}),                                        
+      481 +    ("Write", {"file_path": str(ROOT / "data" / "SOURCE.md"), 
+          +"content": "x"}),                                             
+      482 +    ("Bash", {"command": "echo '| raw/2026-12/x.csv | abc | 1 
+          +|' >> data/SOURCE.md"}),                                      
+      483 +    ("Bash", {"command": "sed -i 's/a/b/' .claude/settings.jso
+          +n"}),                                                         
+      484 +    ("Bash", {"command": "rm -rf .claude/hooks"}),            
+      485 +    ("PowerShell", {"command": "Set-Content -Path .claude\\hoo
+          +ks\\protect_raw.py -Value x"}),                               
+      486 +    # record_raw.py: only Lan runs it                         
+      487 +    ("Bash", {"command": ".venv/Scripts/python.exe scripts/rec
+          +ord_raw.py data/raw/2026-12"}),                               
+      488 +    ("PowerShell", {"command": ".venv\\Scripts\\python.exe scr
+          +ipts\\record_raw.py data\\raw\\2026-12"}),                    
+      489 +    ("Bash", {"command": "cd scripts && python -c \"from recor
+          +d_raw import record_month\""}),                               
+      490 +]                                                             
+      491 +ALLOWED_AUDIT = [                                             
+      492 +    ("Bash", {"command": "git checkout -b audit-fixes"}),     
+      493 +    ("Bash", {"command": "git switch -c audit-fixes"}),       
+      494 +    ("Bash", {"command": "git stash list"}),                  
+      495 +    ("Bash", {"command": "git status --porcelain -- data/raw"}
+          +),                                                            
+      496 +    ("Bash", {"command": "sqlite3 -readonly db/portfolio.db \"
+          +select count(*) from runs\""}),                               
+      497 +    ("Bash", {"command": "python - <<'EOF'\nprint(open('work/n
+          +otes.md').read())\nEOF"}),                                    
+      498 +    ("Bash", {"command": "python - <<'EOF'\nimport sqlite3\nsq
+          +lite3.connect('file:db/portfolio.db?mode=ro', uri=True)\nEOF"}
+          +),                                                            
+      499 +    ("Bash", {"command": "curl -s -o /dev/null -w \"%{http_cod
+          +e}\" http://localhost:8501"}),                                
+      500 +    ("Bash", {"command": "cat data/SOURCE.md && git diff .clau
+          +de/settings.json"}),                                          
+      501 +    ("Bash", {"command": "git add .claude/settings.json .claud
+          +e/hooks/protect_raw.py data/SOURCE.md"}),                     
+      502 +    ("Read", {"file_path": ".claude/hooks/protect_raw.py"}),  
+      503 +    ("Bash", {"command": "grep -n def scripts/record_raw.py"})
+          +,                                                             
+      504 +]                                                             
+      505 +                                                              
+      506 +                                                              
+      507 +@pytest.mark.parametrize("tool,tin", BLOCKED_AUDIT, ids=[f"{t}
+          +:{list(i.values())[0]}"[:70] for t, i in BLOCKED_AUDIT])      
+      508 +def test_hook_blocks_audit_bypasses(tool, tin):               
+      509 +    assert hook(tool, **tin) == 2                             
+      510 +                                                              
+      511 +                                                              
+      512 +@pytest.mark.parametrize("tool,tin", ALLOWED_AUDIT, ids=[f"{t}
+          +:{list(i.values())[0]}"[:70] for t, i in ALLOWED_AUDIT])      
+      513 +def test_hook_allows_after_audit_fixes(tool, tin):            
+      514 +    assert hook(tool, **tin) == 0                             
+      515 +                                                              
+      516 +                                                              
+      517 +def test_settings_deny_guard_files_and_record_raw():          
+      518 +    deny = json.loads((ROOT / ".claude" / "settings.json").rea
+          +d_text(encoding="utf-8"))["permissions"]["deny"]              
+      519 +    for tool in ("Edit", "Write"):                            
+      520 +        for path in (".claude/settings.json", ".claude/hooks/*
+          +*", "data/SOURCE.md"):                                        
+      521 +            assert f"{tool}({path})" in deny                  
+      522 +    for shell in ("Bash", "PowerShell"):                      
+      523 +        for pat in ("*python*record_raw*", "*py *record_raw*",
+          + "*-m scripts.record_raw*", "*-m record_raw*",                
+      524 +                    "*import record_raw*", "*from record_raw i
+          +mport*"):                                                     
+      525 +            assert f"{shell}({pat})" in deny                  
+
+  Ran 1 shell command (ctrl+o to expand)
+
+● Everything except the guard-file tests passes, which is expected. Now the
+  locking edits. The edit that adds the guard paths goes last.
+
+● Update(.claude\hooks\protect_raw.py)
+  ⎿  Added 3 lines, removed 2 lines
+      356      except Exception as e:  # a crash must never mean "allow" 
+           (exit 1 is non-blocking in Claude Code)
+      357          reason = f"the hook could not check this call ({type(e
+           ).__name__}: {e})"
+      358      if reason:
+      359 -        print(f"BLOCKED by .claude/hooks/protect_raw.py: data/
+          -raw is read-only and only load.py writes "                    
+      360 -              f"db/portfolio.db (CLAUDE.md). {reason}. Do not 
+          -retry another way; report this to Lan.",                      
+      359 +        print(f"BLOCKED by .claude/hooks/protect_raw.py: data/
+          +raw, data/SOURCE.md, .claude/settings.json and "              
+      360 +              f".claude/hooks are read-only for agents, and on
+          +ly load.py writes db/portfolio.db (CLAUDE.md). "              
+      361 +              f"{reason}. Do not retry another way; report thi
+          +s to Lan.",                                                   
+      362                file=sys.stderr)
+      363          return 2
+      364      return 0
+
+● Update(.claude\hooks\protect_raw.py)
+  ⎿  Added 8 lines
+      299              if COPY.search(command):
+      300                  return "the command changes into data/raw and 
+           copies a file"
+      301 
+      302 +    # 1b. the guards themselves (audit E5/E17 F6): named toget
+          +her with a write verb or code                                 
+      303 +    guard = GUARD_MENTION.search(command)                     
+      304 +    if guard:                                                 
+      305 +        verb = WRITE_VERBS.search(command)                    
+      306 +        if verb or code:                                      
+      307 +            return (f"the command mentions {guard.group(0)} (a
+          + protected guard file) and uses "                             
+      308 +                    f"'{(verb or code).group(0).strip()}'")   
+      309 +                                                              
+      310      # 2. the database: only load.py, run by Lan in his own ter
+           minal, writes it
+      311      if INTERPRETER.search(command) and LOAD_CALL.search(comman
+           d):
+      312          return "the command runs or imports load.py or record_
+           raw.py (only Lan runs them, in his own terminal)"
+
+● Update(.claude\hooks\protect_raw.py)  ⎿  Added 1 line
+      80  PIPE_TO_INTERP = re.compile(r"\|\s*(?:[^\s|;&]*[\\/])?(python[\
+          w.]*|py|node|perl|ruby|powershell|pwsh|bash|sh)"
+      81                              r"(\.exe)?[\"']?(\s+-\S*)*\s*(-\s*)
+          ?($|[;&|)\n])", re.I)
+      82  SQLITE = re.compile(r"sqlite", re.I)
+      83 +GUARD_MENTION = re.compile(r"data[\\/]+SOURCE\.md|\.claude[\\/]
+         ++(settings\.json|hooks)|protect_raw\.py", re.I)                
+      84  FETCH_ARCHIVE = {"curl", "wget", "tar", "unzip", "7z", "7za", "
+          robocopy", "rsync", "expand-archive",
+      85                   "invoke-webrequest", "iwr", "start-bitstransfe
+          r"}
+      86  CD_INTO_RAW = re.compile(r"(?<![\w-])(cd|pushd|chdir|set-locati
+          on|sl)\s+[^;|&\n]*data[\\/]+raw", re.I)
+
+● Update(.claude\hooks\protect_raw.py)
+  ⎿  Added 9 lines, removed 2 lines
+      346          target = tin.get("file_path") or tin.get("notebook_pat
+           h") or ""
+      347          for base in (cwd, str(PROJECT)):
+      348              full = resolve(target, base)
+      349 -            if full and (_inside(full, RAW) or full == DB):   
+      350 -                return f"{tool} on {target}: {'files in data/r
+          -aw are never changed' if _inside(full, RAW) else 'only load.py
+          - writes the database'}"                                       
+      349 +            if not full:                                      
+      350 +                continue                                      
+      351 +            if _inside(full, RAW):                            
+      352 +                return f"{tool} on {target}: files in data/raw
+          + are never changed"                                           
+      353 +            if full == DB:                                    
+      354 +                return f"{tool} on {target}: only load.py writ
+          +es the database"                                              
+      355 +            for root, name in PROTECTED.items():              
+      356 +                if _inside(full, root):                       
+      357 +                    return f"{tool} on {target}: {name} is a g
+          +uard file; only Lan changes it"                               
+      358          return ""
+      359      if tool in SHELL_TOOLS:
+      360          return shell_reason(tin.get("command", ""), cwd)
+
+  Ran 1 shell command (ctrl+o to expand)
+
+● Update(.claude\hooks\protect_raw.py)
+  ⎿  Added 5 lines, removed 1 line
+      47 
+      48  RAW = _norm(PROJECT / "data" / "raw")
+      49  DB = _norm(PROJECT / "db" / "portfolio.db")
+      50 -PROTECTED = {RAW: "data/raw", DB: "db/portfolio.db"}           
+      50 +# audit E5/E17 F6 (2026-11-28): the guards themselves are prote
+         +cted too, so an agent cannot remove them                       
+      51 +PROTECTED = {RAW: "data/raw", DB: "db/portfolio.db",           
+      52 +             _norm(PROJECT / ".claude" / "settings.json"): ".cl
+         +aude/settings.json",                                           
+      53 +             _norm(PROJECT / ".claude" / "hooks"): ".claude/hoo
+         +ks",                                                           
+      54 +             _norm(PROJECT / "data" / "SOURCE.md"): "data/SOURC
+         +E.md"}                                                         
+      55 
+      56  FILE_TOOLS = {"Write", "Edit", "MultiEdit", "NotebookEdit"}
+      57  SHELL_TOOLS = {"Bash", "PowerShell"}
+
+  Ran 1 shell command (ctrl+o to expand)
+
+● The hook is locked and passing its tests, but my mistake has blocked edits to
+  .claude/settings.json until the deny rules exist. I'm preparing that file for
+  Lan to copy in and finishing the rest of commit 1 meanwhile. · summary
+
+  Did not run 1 call (ctrl+o to expand)
+  ⎿  $ S="C:/Users/vubal/AppData/Local/Temp/claude/4975dacde08e3c17/47b671ee-6bdd-45ee-92cc-cf8d5e549b2c/scratchpad" && .venv/Scripts/python.exe - "$S/settings.json" <<'EOF'
+     import json, sys…
+  ⎿  Not run · permission denied
+     │ Reason: PreToolUse:Bash hook error: BLOCKED by .claude/hooks/protect_raw.py: data/raw, data/SOURCE.md, .claude/settings.json and .claude/hooks are read-only for agents, and only load.py writes db/portfolio.d…
+
+● Blocked as designed: code that names a guard file. I'll write the proposed
+  file to the scratchpad with Write, which doesn't touch the guard path.
+
+  Made 1 scratchpad edit +53 (ctrl+o to expand)
+
+● Now the README "New month arrives" steps (commit 1).
+
+● Update(README.md)
+  ⎿  Added 14 lines
+      35  ```
+      36  Always use `.venv\Scripts\python.exe`. Never use plain `python`
+           (on this laptop it is Anaconda's Python, not the project's).
+      37 
+      38 +## New month arrives                                           
+      39 +`data/SOURCE.md` and `data/raw/` are locked for agents, and `va
+         +lidate.py` stops on any raw file that is not recorded in `data/
+         +SOURCE.md` and committed to git. So a person records each new m
+         +onth first:                                                    
+      40 +1. Save the property managers' files to `data/raw/<YYYY-MM>/` (
+         +never open them in Excel).                                     
+      41 +2. Run this yourself in your own PowerShell window. It shows ea
+         +ch file's SHA-256 and asks `Record these in data/SOURCE.md? (ye
+         +s/no)`. It refuses a pipe (no real terminal) and a month that i
+         +s already listed.                                              
+      42 +   ```                                                         
+      43 +   .venv\Scripts\python.exe scripts\record_raw.py data\raw\<YYY
+         +Y-MM>                                                          
+      44 +   ```                                                         
+      45 +3. Commit the month (record_raw.py prints this command):       
+      46 +   ```                                                         
+      47 +   git add data/raw/<YYYY-MM> data/SOURCE.md                   
+      48 +   git commit -m "Raw data <YYYY-MM>"                          
+      49 +   ```                                                         
+      50 +4. In Claude Code: `/refresh-portfolio data/raw/<YYYY-MM>/` (ne
+         +xt section).                                                   
+      51 +                                                               
+      52  ## How to run one month
+      53  1. Start the dashboard in its own PowerShell window and leave i
+          t running:
+      54     ```
+
+  Ran 1 shell command (ctrl+o to expand)
+
+● Commit 1 is on hold. One step needs you: I got the edit order wrong and can't
+  finish it myself.
+
+  What happened: I locked the hook before I'd added the new deny rules to
+  .claude/settings.json. The hook now blocks agents from editing that file,
+  which is the point of E5. When it blocked my attempt to build the file with a
+  script, I stopped and didn't look for another way in. Everything else in
+  commit 1 is done: 215 tests pass, 1 fails. The failing test checks for those
+  deny rules, so it will pass once the file is replaced. data/raw has no git
+  changes, and the database checksum hasn't changed.
+
+  What I need you to do: I wrote the new settings file here:
+  C:\Users\vubal\AppData\Local\Temp\claude\4975dacde08e3c17\47b671ee-6bdd-45ee-9
+  2cc-cf8d5e549b2c\scratchpad\settings.json
+
+  It is the current file plus 18 deny lines and nothing else:
+  - Edit and Write on .claude/settings.json, .claude/hooks/** and data/SOURCE.md
+    (6 lines)
+  - for both Bash and PowerShell, blocks on running or importing record_raw
+    (*python*record_raw*, *py *record_raw*, *-m scripts.record_raw*, *-m 
+    record_raw*, *import record_raw*, *from record_raw import*), the same
+    pattern as load.py (12 lines)
+
+  Read it, then copy it in from your own PowerShell window in the project
+  folder:
+  Copy-Item "C:\Users\vubal\AppData\Local\Temp\claude\4975dacde08e3c17\47b671ee-
+  6bdd-45ee-92cc-cf8d5e549b2c\scratchpad\settings.json" .claude\settings.json
+  Reply "settings done" and I'll rerun all tests, update PROGRESS.md and make
+  commit 1.
+
+  What's ready for commit 1:
+  - Hook (E17):
+    - blocks the audit's bypasses F1–F4: heredoc and piped-in code; sqlite
+      writes without mode=ro, whether or not the command names portfolio.db;
+      curl, wget, tar, unzip and similar into data/raw; git checkout or git 
+      switch to any ref, and git stash pop/apply
+    - F6: protects the guard files themselves
+    - blocks running or importing record_raw
+    - git checkout main is now blocked, so I moved that old test from the
+      allowed list to the blocked list
+    - F5 (write a script file, then run it) can't be blocked by pattern, so its
+      test is the git backstop test below
+  - validate.py:
+    - stops on any file in the month folder that isn't listed in SOURCE.md
+    - stops if git status -- data/raw isn't clean, or if git is missing
+    - stops on a blank or non-number value, naming the file, the unit or line,
+      and the column; a blank lease_rent is allowed only on a vacant unit
+  - clean.py: no traceback on bad data; it prints a STOP message instead.
+  - scripts/record_raw.py: you run it yourself in your own terminal. It refuses
+    a pipe and a month that's already listed, asks yes/no, appends the checksums
+    and prints the git commands.
+  - AM_PLAYBOOK §5: two new lines, both marked "(Lan, 2026-11-28)".
+  - README: a "New month arrives" section with your four steps.
+  - Tests: a new file tests/test_validation_rules.py with 29 tests (one per §5
+    rule, the git backstop, clean.py, record_raw), plus 47 new hook and settings
+    tests.
+
+  Something to know: the hook also blocked three of my own edit commands. Their
+  script text named data/raw alongside a word on its block list ("rename", "git
+  checkout", "curl"). These were false positives, the kind the troubleshooting
+  log already describes. I made those edits with the Edit and Write tools
+  instead, as the log says to.
+
+✻ Baked for 12m 53s · done 3:17 PM
+
+>  Context                                                                      
+  /EXPORT                                                                       
+                                                                                
+  ╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌                          
+
+● /context and /export are Claude Code commands, so they only run when you type
+  them on their own line at the prompt. In a message like this they arrive as
+  plain text and nothing happens. Type each one separately:
+
+  /context
+  /export work/transcripts/step-10-audit.txt
+
+  That file name follows the pattern of the other transcripts. /export with
+  nothing after it lets you pick where to save. If you add the transcript to the
+  repo, I'll add a line for it in work/transcripts/README.md in commit 2.
+
+  Commit 1 is still waiting on the settings file. Once you've copied it in (the
+  Copy-Item command in my last message), reply "settings done".
+
+✻ Cogitated for 4s · done 3:22 PM

@@ -1,0 +1,110 @@
+{
+  "run_id": "2026-10_20261128-131050",
+  "month": "2026-10",
+  "properties": {
+    "P1": {
+      "occupancy_pct": 95.8,
+      "collections_pct": 98.7,
+      "loss_to_lease_pct": 1.6,
+      "late_61_plus": 0,
+      "noi": 59905,
+      "noi_budget": 58493,
+      "noi_vs_budget_pct": 2.4,
+      "dscr": 1.54,
+      "annualized_basis": "trailing_3m",
+      "cash_flow_after_ds": 21681,
+      "cash_on_cash_pct": 3.3,
+      "flags": {}
+    },
+    "P2": {
+      "occupancy_pct": 93.8,
+      "collections_pct": 98.4,
+      "loss_to_lease_pct": 2.3,
+      "late_61_plus": 0,
+      "noi": 109429,
+      "noi_budget": 112119,
+      "noi_vs_budget_pct": -2.4,
+      "dscr": 1.55,
+      "annualized_basis": "trailing_3m",
+      "cash_flow_after_ds": 38387,
+      "cash_on_cash_pct": 3.2,
+      "flags": {
+        "F4": {
+          "level": "AMBER",
+          "value": "93.8% vs 94% market",
+          "action": "Leasing behind the Dallas market"
+        },
+        "F8": {
+          "level": "AMBER",
+          "value": "12 leases (12.5% of units)",
+          "action": "Renewals coming: 12 leases"
+        },
+        "F9": {
+          "level": "AMBER",
+          "value": "1 unit(s)",
+          "action": "Possible typo in the rent roll"
+        }
+      }
+    },
+    "P3": {
+      "occupancy_pct": 90.0,
+      "collections_pct": 94.5,
+      "loss_to_lease_pct": 1.8,
+      "late_61_plus": 7635,
+      "noi": 122602,
+      "noi_budget": 142144,
+      "noi_vs_budget_pct": -13.7,
+      "dscr": 1.22,
+      "annualized_basis": "trailing_3m",
+      "cash_flow_after_ds": 15341,
+      "cash_on_cash_pct": 1.9,
+      "flags": {
+        "F1": {
+          "level": "RED",
+          "value": "1.22x vs 1.25x minimum",
+          "action": "Below loan minimum: review expenses and reserves with the manager"
+        },
+        "F2": {
+          "level": "RED",
+          "value": "1 line(s) over budget",
+          "action": "Ask the manager to explain repairs_maintenance"
+        },
+        "F3": {
+          "level": "RED",
+          "value": "NOI $122,602 vs budget $142,144 (-13.7%)",
+          "action": "Profit before the loan behind plan by $19,542"
+        },
+        "F4": {
+          "level": "AMBER",
+          "value": "90.0% vs 94% market",
+          "action": "Leasing behind the Dallas market"
+        },
+        "F5": {
+          "level": "RED",
+          "value": "94.5%",
+          "action": "Collections behind: ask for the late-rent plan"
+        },
+        "F6": {
+          "level": "RED",
+          "value": "$7,635",
+          "action": "List of units 61+ days late"
+        }
+      }
+    },
+    "PORTFOLIO": {
+      "occupancy_pct": 92.4,
+      "collections_pct": 96.7,
+      "loss_to_lease_pct": 1.9,
+      "late_61_plus": 7635,
+      "noi": 291936,
+      "noi_budget": 312756,
+      "noi_vs_budget_pct": -6.7,
+      "dscr": 1.39,
+      "annualized_basis": "trailing_3m",
+      "cash_flow_after_ds": 75409,
+      "cash_on_cash_pct": 2.7,
+      "flags": {}
+    }
+  },
+  "suspicious_notes": []
+}

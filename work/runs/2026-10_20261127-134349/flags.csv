@@ -1,0 +1,28 @@
+month,property_id,flag,level,value,action,detail
+2026-10,P1,F1,OK,1.54x vs 1.25x minimum,,
+2026-10,P1,F2,OK,0 line(s) over budget,,
+2026-10,P1,F3,OK,"NOI $59,905 vs budget $58,493 (+2.4%)",,
+2026-10,P1,F4,OK,95.8% vs 94% market,,
+2026-10,P1,F5,OK,98.7%,,
+2026-10,P1,F6,OK,$0,,
+2026-10,P1,F7,OK,1.6%,,
+2026-10,P1,F8,OK,3 leases (6.2% of units),,
+2026-10,P1,F9,OK,0 unit(s),,
+2026-10,P2,F1,OK,1.55x vs 1.25x minimum,,
+2026-10,P2,F2,OK,0 line(s) over budget,,
+2026-10,P2,F3,OK,"NOI $109,429 vs budget $112,119 (-2.4%)",,
+2026-10,P2,F4,AMBER,93.8% vs 94% market,Leasing behind the Dallas market,
+2026-10,P2,F5,OK,98.4%,,
+2026-10,P2,F6,OK,$0,,
+2026-10,P2,F7,OK,2.3%,,
+2026-10,P2,F8,AMBER,12 leases (12.5% of units),Renewals coming: 12 leases,
+2026-10,P2,F9,AMBER,1 unit(s),Possible typo in the rent roll,P2-403 $195
+2026-10,P3,F1,RED,1.22x vs 1.25x minimum,Below loan minimum: review expenses and reserves with the manager,
+2026-10,P3,F2,RED,1 line(s) over budget,Ask the manager to explain repairs_maintenance,"repairs_maintenance +$6,186 (+77.3%) RED"
+2026-10,P3,F3,RED,"NOI $122,602 vs budget $142,144 (-13.7%)","Profit before the loan behind plan by $19,542",
+2026-10,P3,F4,AMBER,90.0% vs 94% market,Leasing behind the Dallas market,
+2026-10,P3,F5,RED,94.5%,Collections behind: ask for the late-rent plan,
+2026-10,P3,F6,RED,"$7,635",List of units 61+ days late,P3-203
+2026-10,P3,F7,OK,1.8%,,
+2026-10,P3,F8,OK,9 leases (7.5% of units),,
+2026-10,P3,F9,OK,0 unit(s),,

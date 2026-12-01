@@ -1,0 +1,2182 @@
+ ▐▛███▛█   Claude Code v2.1.332
+▝▜██████▀  Opus 5.5 · Claude Pro
+ ▝▝   ▝▝   ~\Projects\portfolio-pulse
+
+
+> /refresh-portfolio data/raw/2026-09/                                          
+
+  Searched for 1 pattern, read 1 file, ran 2 shell commands (ctrl+o to expand)
+
+● Bash(.venv/Scripts/python.exe scripts/clean.py data/raw/2026-09; echo
+      "EXIT=$?")
+  ⎿  OK: 2026-09 passed every section 5 check.
+     Cleaned into C:\Users\vubal\Projects\portfolio-pulse\work\runs\2026-09
+     _20261128-223922
+     EXIT=0
+  ⎿  Created
+     work\runs\2026-09_20261128-223922\clean\operating_statement_P1.csv +11
+       1 +month,property_id,line_item,category,actual                    
+       2 +2026-09,P1,rental_income_collected,income,98460                
+       3 +2026-09,P1,other_income,income,7263                            
+       4 +2026-09,P1,payroll,expense,8494                                
+       5 +2026-09,P1,repairs_maintenance,expense,3566                    
+       6 +2026-09,P1,utilities,expense,3793                              
+       7 +2026-09,P1,marketing,expense,1180                              
+       8 +2026-09,P1,admin,expense,1959                                  
+       9 +2026-09,P1,management_fee,expense,3172                         
+      10 +2026-09,P1,property_tax,expense,23181                          
+      11 +2026-09,P1,insurance,expense,3400                              
+  ⎿  Created
+     work\runs\2026-09_20261128-223922\clean\operating_statement_P2.csv +11
+       1 +month,property_id,line_item,category,actual                    
+       2 +2026-09,P2,rental_income_collected,income,185126               
+       3 +2026-09,P2,other_income,income,14384                           
+       4 +2026-09,P2,payroll,expense,14099                               
+       5 +2026-09,P2,repairs_maintenance,expense,5436                    
+       6 +2026-09,P2,utilities,expense,7480                              
+       7 +2026-09,P2,marketing,expense,1974                              
+       8 +2026-09,P2,admin,expense,3341                                  
+       9 +2026-09,P2,management_fee,expense,5985                         
+      10 +2026-09,P2,property_tax,expense,44400                          
+      11 +2026-09,P2,insurance,expense,6800                              
+  ⎿  Created
+     work\runs\2026-09_20261128-223922\clean\operating_statement_P3.csv +11
+       1 +month,property_id,line_item,category,actual                    
+       2 +2026-09,P3,rental_income_collected,income,225419               
+       3 +2026-09,P3,other_income,income,16830                           
+       4 +2026-09,P3,payroll,expense,15681                               
+       5 +2026-09,P3,repairs_maintenance,expense,7824                    
+       6 +2026-09,P3,utilities,expense,9973                              
+       7 +2026-09,P3,marketing,expense,2265                              
+       8 +2026-09,P3,admin,expense,3972                                  
+       9 +2026-09,P3,management_fee,expense,7267                         
+      10 +2026-09,P3,property_tax,expense,53575                          
+      11 +2026-09,P3,insurance,expense,8500                              
+  ⎿  Created work\runs\2026-09_20261128-223922\clean\rent_roll_P1.csv +49
+       1 +month,property_id,unit_id,bedrooms,status,lease_start,lease_end
+         +,lease_rent,market_rent,charged_this_month,paid_this_month,bala
+         +nce_owed,days_past_due,notes,note_check                        
+       2 +2026-09,P1,P1-101,1,occupied,2026-01-24,2027-01-23,1850.0,1910,
+         +1850,3491,0,0,paid in full incl. prior balance,                
+       3 +2026-09,P1,P1-102,2,occupied,2026-04-06,2027-04-05,2710.0,2710,
+         +2710,2710,0,0,,                                                
+       4 +2026-09,P1,P1-103,1,occupied,2026-02-24,2027-02-23,1910.0,1910,
+         +1910,1910,0,0,,                                                
+       5 +2026-09,P1,P1-104,2,occupied,2026-06-11,2027-06-10,2595.0,2710,
+         +2595,2595,0,0,,                                                
+       6 +2026-09,P1,P1-105,1,occupied,2026-03-17,2027-03-16,1810.0,1910,
+         +1810,1810,0,0,,                                                
+       7 +2026-09,P1,P1-106,2,vacant,,,,2710,0,0,0,0,,                   
+       8 +2026-09,P1,P1-107,2,occupied,2026-03-04,2027-03-03,2595.0,2710,
+         +2595,2595,0,0,,                                                
+       9 +2026-09,P1,P1-108,2,occupied,2026-05-08,2027-05-07,2680.0,2710,
+         +2680,1340,1340,29,partial payment received,                    
+      10 +2026-09,P1,P1-109,1,occupied,2026-08-01,2027-07-31,1900.0,1910,
+         +1900,1900,0,0,,                                                
+      11 +2026-09,P1,P1-110,0,occupied,2026-07-06,2027-07-05,1710.0,1710,
+         +1710,1710,0,0,,                                                
+      12 +2026-09,P1,P1-111,1,occupied,2026-06-24,2027-06-23,1910.0,1910,
+         +1910,1910,0,0,,                                                
+      13 +2026-09,P1,P1-112,1,occupied,2026-02-06,2027-02-05,1910.0,1910,
+         +1910,1910,0,0,,                                                
+      14 +2026-09,P1,P1-201,2,occupied,2026-04-07,2027-04-06,2675.0,2735,
+         +2675,2675,0,0,,                                                
+      15 +2026-09,P1,P1-202,1,notice,2025-10-18,2026-10-17,1830.0,1935,18
+         +30,1830,0,0,notice to vacate received,                         
+      16 +2026-09,P1,P1-203,1,occupied,2026-05-19,2027-05-18,1850.0,1935,
+         +1850,1850,0,0,,                                                
+      17 +2026-09,P1,P1-204,1,occupied,2026-07-09,2027-07-08,1850.0,1935,
+         +1850,1850,0,0,,                                                
+      18 +2026-09,P1,P1-205,1,occupied,2026-05-06,2027-05-05,1935.0,1935,
+         +1935,1935,0,0,,                                                
+      19 +2026-09,P1,P1-206,3,occupied,2026-07-19,2027-07-18,3510.0,3585,
+         +3510,3510,0,0,,                                                
+      20 +2026-09,P1,P1-207,2,occupied,2026-04-23,2027-04-22,2705.0,2735,
+         +2705,2705,0,0,,                                                
+      21 +2026-09,P1,P1-208,2,occupied,2025-12-19,2026-12-18,2735.0,2735,
+         +2735,2735,0,0,,                                                
+      22 +2026-09,P1,P1-209,1,occupied,2026-01-15,2027-01-14,1895.0,1935,
+         +1895,1895,0,0,,                                                
+      23 +2026-09,P1,P1-210,1,occupied,2026-03-28,2027-03-27,1935.0,1935,
+         +1935,1935,0,0,,                                                
+      24 +2026-09,P1,P1-211,0,occupied,2026-04-06,2027-04-05,1735.0,1735,
+         +1735,1735,0,0,,                                                
+      25 +2026-09,P1,P1-212,1,occupied,2026-07-05,2027-07-04,1915.0,1935,
+         +1915,1915,0,0,,                                                
+      26 +2026-09,P1,P1-301,1,occupied,2026-01-27,2027-01-26,1925.0,1965,
+         +1925,1925,0,0,,                                                
+      27 +2026-09,P1,P1-302,0,occupied,2026-05-29,2027-05-28,1745.0,1765,
+         +1745,1745,0,0,,                                                
+      28 +2026-09,P1,P1-303,2,occupied,2026-05-16,2027-05-15,2620.0,2765,
+         +2620,2620,0,0,,                                                
+      29 +2026-09,P1,P1-304,1,occupied,2026-08-12,2027-08-11,1965.0,1965,
+         +1965,1965,0,0,,                                                
+      30 +2026-09,P1,P1-305,1,occupied,2026-04-16,2027-04-15,1925.0,1965,
+         +1925,1925,0,0,maintenance request open,                        
+      31 +2026-09,P1,P1-306,2,occupied,2026-03-24,2027-03-23,2705.0,2765,
+         +2705,2705,0,0,,                                                
+      32 +2026-09,P1,P1-307,0,occupied,2025-11-26,2026-11-25,1670.0,1765,
+         +1670,1670,0,0,renewal offer sent,                              
+      33 +2026-09,P1,P1-308,1,occupied,2026-02-03,2027-02-02,1965.0,1965,
+         +1965,1965,0,0,,                                                
+      34 +2026-09,P1,P1-309,2,vacant,,,,2765,0,0,0,0,,                   
+      35 +2026-09,P1,P1-310,3,occupied,2026-06-17,2027-06-16,3615.0,3615,
+         +3615,3615,0,0,,                                                
+      36 +2026-09,P1,P1-311,1,occupied,2026-03-27,2027-03-26,1965.0,1965,
+         +1965,1965,0,0,,                                                
+      37 +2026-09,P1,P1-312,2,occupied,2026-06-22,2027-06-21,2675.0,2765,
+         +2675,2675,0,0,,                                                
+      38 +2026-09,P1,P1-401,0,occupied,2026-05-28,2027-05-27,1790.0,1790,
+         +1790,1790,0,0,,                                                
+      39 +2026-09,P1,P1-402,1,occupied,2026-04-28,2027-04-27,1970.0,1990,
+         +1970,1970,0,0,,                                                
+      40 +2026-09,P1,P1-403,1,occupied,2026-05-04,2027-05-03,1990.0,1990,
+         +1990,2985,0,0,paid in full incl. prior balance,                
+     … +9 lines (ctrl+o to expand)
+  ⎿  Created work\runs\2026-09_20261128-223922\clean\rent_roll_P2.csv +97
+       1 +month,property_id,unit_id,bedrooms,status,lease_start,lease_end
+         +,lease_rent,market_rent,charged_this_month,paid_this_month,bala
+         +nce_owed,days_past_due,notes,note_check                        
+       2 +2026-09,P2,P2-101,1,occupied,2026-05-28,2027-05-27,1725.0,1785,
+         +1725,1725,0,0,,                                                
+       3 +2026-09,P2,P2-102,3,occupied,2026-02-14,2027-02-13,3130.0,3210,
+         +3130,3130,0,0,,                                                
+       4 +2026-09,P2,P2-103,1,occupied,2025-12-28,2026-12-27,1785.0,1785,
+         +1785,1785,0,0,,                                                
+       5 +2026-09,P2,P2-104,2,occupied,2026-04-16,2027-04-15,2375.0,2460,
+         +2375,2375,0,0,,                                                
+       6 +2026-09,P2,P2-105,1,occupied,2026-07-03,2027-07-02,1785.0,1785,
+         +1785,1785,0,0,,                                                
+       7 +2026-09,P2,P2-106,2,occupied,2026-05-18,2027-05-17,2355.0,2460,
+         +2355,2355,0,0,,                                                
+       8 +2026-09,P2,P2-107,1,occupied,2026-06-08,2027-06-07,1740.0,1785,
+         +1740,1740,0,0,,                                                
+       9 +2026-09,P2,P2-108,2,occupied,2026-04-26,2027-04-25,2420.0,2460,
+         +2420,3536,0,0,paid in full incl. prior balance,                
+      10 +2026-09,P2,P2-109,2,occupied,2026-01-26,2027-01-25,2355.0,2460,
+         +2355,2355,0,0,,                                                
+      11 +2026-09,P2,P2-110,1,occupied,2026-04-10,2027-04-09,1710.0,1785,
+         +1710,1710,0,0,,                                                
+      12 +2026-09,P2,P2-111,1,occupied,2026-07-25,2027-07-24,1710.0,1785,
+         +1710,1710,0,0,,                                                
+      13 +2026-09,P2,P2-112,1,occupied,2026-03-27,2027-03-26,1785.0,1785,
+         +1785,1785,0,0,,                                                
+      14 +2026-09,P2,P2-113,2,notice,2025-10-19,2026-10-18,2420.0,2460,24
+         +20,2420,0,0,notice to vacate received,                         
+      15 +2026-09,P2,P2-114,1,occupied,2025-12-20,2026-12-19,1785.0,1785,
+         +1785,1785,0,0,,                                                
+      16 +2026-09,P2,P2-115,2,occupied,2026-05-24,2027-05-23,2375.0,2460,
+         +2375,2375,0,0,,                                                
+      17 +2026-09,P2,P2-116,2,occupied,2026-07-15,2027-07-14,2460.0,2460,
+         +2460,2460,0,0,,                                                
+      18 +2026-09,P2,P2-117,1,occupied,2026-01-04,2027-01-03,1725.0,1785,
+         +1725,1725,0,0,,                                                
+      19 +2026-09,P2,P2-118,1,occupied,2026-04-06,2027-04-05,1710.0,1785,
+         +1710,1710,0,0,,                                                
+      20 +2026-09,P2,P2-119,3,occupied,2026-07-22,2027-07-21,3210.0,3210,
+         +3210,3210,0,0,,                                                
+      21 +2026-09,P2,P2-120,2,occupied,2026-07-23,2027-07-22,2395.0,2460,
+         +2395,2395,0,0,,                                                
+      22 +2026-09,P2,P2-121,3,occupied,2026-06-19,2027-06-18,3210.0,3210,
+         +3210,3210,0,0,,                                                
+      23 +2026-09,P2,P2-122,1,occupied,2026-06-08,2027-06-07,1740.0,1785,
+         +1740,1740,0,0,,                                                
+      24 +2026-09,P2,P2-123,1,occupied,2025-11-09,2026-11-08,1755.0,1785,
+         +1755,1755,0,0,,                                                
+      25 +2026-09,P2,P2-124,1,occupied,2026-05-28,2027-05-27,1755.0,1785,
+         +1755,1755,0,0,,                                                
+      26 +2026-09,P2,P2-201,2,vacant,,,,2485,0,0,0,0,,                   
+      27 +2026-09,P2,P2-202,2,occupied,2026-06-29,2027-06-28,2465.0,2485,
+         +2465,1233,1232,29,partial payment received,                    
+      28 +2026-09,P2,P2-203,1,occupied,2026-07-20,2027-07-19,1810.0,1810,
+         +1810,1810,0,0,,                                                
+      29 +2026-09,P2,P2-204,1,occupied,2026-02-28,2027-02-27,1750.0,1810,
+         +1750,1750,0,0,,                                                
+      30 +2026-09,P2,P2-205,0,occupied,2026-06-17,2027-06-16,1685.0,1685,
+         +1685,1685,0,0,,                                                
+      31 +2026-09,P2,P2-206,0,occupied,2026-05-29,2027-05-28,1685.0,1685,
+         +1685,1685,0,0,,                                                
+      32 +2026-09,P2,P2-207,1,occupied,2026-05-26,2027-05-25,1810.0,1810,
+         +1810,1810,0,0,,                                                
+      33 +2026-09,P2,P2-208,1,occupied,2026-04-14,2027-04-13,1765.0,1810,
+         +1765,1765,0,0,,                                                
+      34 +2026-09,P2,P2-209,2,occupied,2026-08-01,2027-07-31,2460.0,2485,
+         +2460,2460,0,0,,                                                
+      35 +2026-09,P2,P2-210,1,occupied,2026-09-03,2027-09-02,1800.0,1810,
+         +1800,1800,0,0,renewed 12 months,                               
+      36 +2026-09,P2,P2-211,1,occupied,2026-03-07,2027-03-06,1735.0,1810,
+         +1735,1735,0,0,,                                                
+      37 +2026-09,P2,P2-212,2,vacant,,,,2485,0,0,0,0,,                   
+      38 +2026-09,P2,P2-213,0,occupied,2026-08-01,2027-07-31,1675.0,1685,
+         +1675,1675,0,0,,                                                
+      39 +2026-09,P2,P2-214,1,occupied,2026-07-21,2027-07-20,1810.0,1810,
+         +1810,1810,0,0,,                                                
+      40 +2026-09,P2,P2-215,2,occupied,2026-09-01,2027-08-31,2475.0,2485,
+         +2475,2475,0,0,new move-in,                                     
+     … +57 lines (ctrl+o to expand)
+  ⎿  … +2 files changed
+     work\runs\2026-09_20261128-223922\clean\rent_roll_P3.csv
+     work\runs\2026-09_20261128-223922\validation.json
+
+● Bash(.venv/Scripts/python.exe scripts/calculate.py
+      work/runs/2026-09_20261128-223922; echo "EXIT=$?")
+  ⎿  Results for September 2026  (run 2026-09_20261128-223922)
+                   Occ  Collect   LTL  61+ late        NOI  vs bud   DSCR
+     CF after DS    CoC
+     … +17 lines (ctrl+o to expand)
+  ⎿  Created work\runs\2026-09_20261128-223922\flags.csv +28
+       1 +month,property_id,flag,level,value,action,detail               
+       2 +2026-09,P1,F1,OK,1.52x vs 1.25x minimum,,                      
+       3 +2026-09,P1,F2,AMBER,1 line(s) over budget,Ask the manager to ex
+         +plain repairs_maintenance,"repairs_maintenance +$1,166 (+48.6%)
+         + AMBER"                                                        
+       4 +2026-09,P1,F3,OK,"NOI $56,978 vs budget $57,693 (-1.2%)",,     
+       5 +2026-09,P1,F4,OK,95.8% vs 94% market,,                         
+       6 +2026-09,P1,F5,OK,98.9%,,                                       
+       7 +2026-09,P1,F6,OK,$0,,                                          
+       8 +2026-09,P1,F7,OK,1.7%,,                                        
+       9 +2026-09,P1,F8,OK,4 leases (8.3% of units),,                    
+      10 +2026-09,P1,F9,OK,0 unit(s),,                                   
+      11 +2026-09,P2,F1,OK,1.55x vs 1.25x minimum,,                      
+      12 +2026-09,P2,F2,OK,0 line(s) over budget,,                       
+      13 +2026-09,P2,F3,OK,"NOI $109,995 vs budget $110,519 (-0.5%)",,   
+      14 +2026-09,P2,F4,OK,94.8% vs 94% market,,                         
+      15 +2026-09,P2,F5,OK,98.6%,,                                       
+      16 +2026-09,P2,F6,OK,$0,,                                          
+      17 +2026-09,P2,F7,OK,1.6%,,                                        
+      18 +2026-09,P2,F8,OK,8 leases (8.3% of units),,                    
+      19 +2026-09,P2,F9,OK,0 unit(s),,                                   
+      20 +2026-09,P3,F1,AMBER,1.27x vs 1.25x minimum,Close to the loan mi
+         +nimum: watch expenses and reserves,                            
+      21 +2026-09,P3,F2,OK,0 line(s) over budget,,                       
+      22 +2026-09,P3,F3,AMBER,"NOI $133,192 vs budget $140,044 (-4.9%)","
+         +Profit before the loan behind plan by $6,852",                 
+      23 +2026-09,P3,F4,AMBER,90.8% vs 94% market,Leasing behind the Dall
+         +as market,                                                     
+      24 +2026-09,P3,F5,AMBER,96.3%,Collections behind: ask for the late-
+         +rent plan,                                                     
+      25 +2026-09,P3,F6,OK,$0,,                                          
+      26 +2026-09,P3,F7,OK,1.9%,,                                        
+      27 +2026-09,P3,F8,OK,10 leases (8.3% of units),,                   
+      28 +2026-09,P3,F9,OK,0 unit(s),,                                   
+  ⎿  Created work\runs\2026-09_20261128-223922\late_units.csv +16
+       1 +month,property_id,unit_id,balance_owed,days_past_due,bucket    
+       2 +2026-09,P1,P1-108,1340,29,1-30                                 
+       3 +2026-09,P1,P1-411,2391,29,1-30                                 
+       4 +2026-09,P2,P2-202,1232,29,1-30                                 
+       5 +2026-09,P2,P2-321,1810,29,1-30                                 
+       6 +2026-09,P2,P2-401,868,29,1-30                                  
+       7 +2026-09,P2,P2-415,3260,29,1-30                                 
+       8 +2026-09,P3,P3-203,5090,60,31-60                                
+       9 +2026-09,P3,P3-224,1785,29,1-30                                 
+      10 +2026-09,P3,P3-315,1875,29,1-30                                 
+      11 +2026-09,P3,P3-320,972,29,1-30                                  
+      12 +2026-09,P3,P3-324,1765,29,1-30                                 
+      13 +2026-09,P3,P3-415,2500,29,1-30                                 
+      14 +2026-09,P3,P3-416,918,29,1-30                                  
+      15 +2026-09,P3,P3-417,1900,29,1-30                                 
+      16 +2026-09,P3,P3-424,2565,29,1-30                                 
+  ⎿  Created work\runs\2026-09_20261128-223922\line_items.csv +31
+       1 +month,property_id,line_item,category,actual,budget,variance,var
+         +iance_pct                                                      
+       2 +2026-09,P1,rental_income_collected,income,98460.0,98031.0,429.0
+         +,0.004376166722771368                                          
+       3 +2026-09,P1,other_income,income,7263.0,7200.0,63.0,0.00875      
+       4 +2026-09,P1,payroll,expense,8494.0,8400.0,94.0,0.011190476190476
+         +19                                                             
+       5 +2026-09,P1,repairs_maintenance,expense,3566.0,2400.0,1166.0,0.4
+         +8583333333333334                                               
+       6 +2026-09,P1,utilities,expense,3793.0,3800.0,-7.0,-0.001842105263
+         +1578947                                                        
+       7 +2026-09,P1,marketing,expense,1180.0,1200.0,-20.0,-0.01666666666
+         +6666666                                                        
+       8 +2026-09,P1,admin,expense,1959.0,2000.0,-41.0,-0.0205           
+       9 +2026-09,P1,management_fee,expense,3172.0,3157.0,15.0,0.00475134
+         +6214760849                                                     
+      10 +2026-09,P1,property_tax,expense,23181.0,23181.0,0.0,0.0        
+      11 +2026-09,P1,insurance,expense,3400.0,3400.0,0.0,0.0             
+      12 +2026-09,P2,rental_income_collected,income,185126.0,185929.0,-80
+         +3.0,-0.004318852895460095                                      
+      13 +2026-09,P2,other_income,income,14384.0,14400.0,-16.0,-0.0011111
+         +111111111111                                                   
+      14 +2026-09,P2,payroll,expense,14099.0,14000.0,99.0,0.0070714285714
+         +28571                                                          
+      15 +2026-09,P2,repairs_maintenance,expense,5436.0,5600.0,-164.0,-0.
+         +029285714285714286                                             
+      16 +2026-09,P2,utilities,expense,7480.0,7600.0,-120.0,-0.0157894736
+         +84210527                                                       
+      17 +2026-09,P2,marketing,expense,1974.0,2000.0,-26.0,-0.013        
+      18 +2026-09,P2,admin,expense,3341.0,3400.0,-59.0,-0.017352941176470
+         +59                                                             
+      19 +2026-09,P2,management_fee,expense,5985.0,6010.0,-25.0,-0.004159
+         +733777038269                                                   
+      20 +2026-09,P2,property_tax,expense,44400.0,44400.0,0.0,0.0        
+      21 +2026-09,P2,insurance,expense,6800.0,6800.0,0.0,0.0             
+      22 +2026-09,P3,rental_income_collected,income,225419.0,233039.0,-76
+         +20.0,-0.03269838953994825                                      
+      23 +2026-09,P3,other_income,income,16830.0,16800.0,30.0,0.001785714
+         +2857142857                                                     
+      24 +2026-09,P3,payroll,expense,15681.0,16000.0,-319.0,-0.0199375   
+      25 +2026-09,P3,repairs_maintenance,expense,7824.0,8000.0,-176.0,-0.
+         +022                                                            
+      26 +2026-09,P3,utilities,expense,9973.0,9975.0,-2.0,-0.000200501253
+         +1328321                                                        
+      27 +2026-09,P3,marketing,expense,2265.0,2250.0,15.0,0.0066666666666
+         +66667                                                          
+      28 +2026-09,P3,admin,expense,3972.0,4000.0,-28.0,-0.007            
+      29 +2026-09,P3,management_fee,expense,7267.0,7495.0,-228.0,-0.03042
+         +0280186791195                                                  
+      30 +2026-09,P3,property_tax,expense,53575.0,53575.0,0.0,0.0        
+      31 +2026-09,P3,insurance,expense,8500.0,8500.0,0.0,0.0             
+  ⎿  Created work\runs\2026-09_20261128-223922\metrics.csv +5
+      1 +month,property_id,units,occupied_units,occupancy,gpr,loss_to_lea
+        +se,loss_to_lease_pct,charged,paid,collections_rate,late_1_30,lat
+        +e_31_60,late_61_plus,egi,opex,noi,noi_budget,noi_variance,noi_va
+        +riance_pct,monthly_payment,annual_debt_service,annualized_noi,an
+        +nualized_basis,dscr,min_dscr,cash_flow_after_ds,cash_on_cash,equ
+        +ity_invested                                                    
+      2 +2026-09,P1,48.0,46.0,0.9583333333333334,106900.0,1870.0,0.017492
+        +984097287185,99555.0,98460.0,0.9890010546933856,3731.0,0.0,0.0,1
+        +05723.0,48745.0,56978.0,57693.0,-715.0,-0.012393184615117951,382
+        +24.02,458688.24,699032.0,trailing_3m,1.5239806453289493,1.25,187
+        +53.980000000003,0.03194244761123165,7524275.0                   
+      3 +2026-09,P2,96.0,91.0,0.9479166666666666,202835.0,3165.0,0.015603
+        +815909483077,187755.0,185126.0,0.985997709781364,7170.0,0.0,0.0,
+        +199510.0,89515.0,109995.0,110519.0,-524.0,-0.004741266207620409,
+        +71042.27,852507.24,1322640.0,trailing_3m,1.5514706948412544,1.25
+        +,38952.729999999996,0.03224033304871558,14582131.0              
+      4 +2026-09,P3,120.0,109.0,0.9083333333333333,262250.0,4870.0,0.0185
+        +70066730219256,234080.0,225419.0,0.9629998291182502,14280.0,5090
+        +.0,0.0,242249.0,109057.0,133192.0,140044.0,-6852.0,-0.0489274799
+        +3487761,107261.08,1287132.96,1636228.0,trailing_3m,1.27121909767
+        +58144,1.25,25930.92,0.02354323823330541,14827826.0              
+      5 +2026-09,PORTFOLIO,264.0,246.0,0.9318181818181818,571985.0,9905.0
+        +,0.017316887680620997,521390.0,509005.0,0.9762461880741863,25181
+        +.0,5090.0,0.0,547482.0,247317.0,300165.0,308256.0,-8091.0,-0.026
+        +247664279040798,216527.37,2598328.44,3657900.0,trailing_3m,1.407
+        +7896942081733,,83637.63,0.028688062608151703,36934232.0         
+  ⎿  Created work\runs\2026-09_20261128-223922\summary.json +90
+       1 +{                                                              
+       2 +  "run_id": "2026-09_20261128-223922",                         
+       3 +  "month": "2026-09",                                          
+       4 +  "properties": {                                              
+       5 +    "P1": {                                                    
+       6 +      "occupancy_pct": 95.8,                                   
+       7 +      "collections_pct": 98.9,                                 
+       8 +      "loss_to_lease_pct": 1.7,                                
+       9 +      "late_61_plus": 0,                                       
+      10 +      "noi": 56978,                                            
+      11 +      "noi_budget": 57693,                                     
+      12 +      "noi_vs_budget_pct": -1.2,                               
+      13 +      "dscr": 1.52,                                            
+      14 +      "annualized_basis": "trailing_3m",                       
+      15 +      "cash_flow_after_ds": 18754,                             
+      16 +      "cash_on_cash_pct": 3.2,                                 
+      17 +      "flags": {                                               
+      18 +        "F2": {                                                
+      19 +          "level": "AMBER",                                    
+      20 +          "value": "1 line(s) over budget",                    
+      21 +          "action": "Ask the manager to explain repairs_mainten
+         +ance"                                                          
+      22 +        }                                                      
+      23 +      }                                                        
+      24 +    },                                                         
+      25 +    "P2": {                                                    
+      26 +      "occupancy_pct": 94.8,                                   
+      27 +      "collections_pct": 98.6,                                 
+      28 +      "loss_to_lease_pct": 1.6,                                
+      29 +      "late_61_plus": 0,                                       
+      30 +      "noi": 109995,                                           
+      31 +      "noi_budget": 110519,                                    
+      32 +      "noi_vs_budget_pct": -0.5,                               
+      33 +      "dscr": 1.55,                                            
+      34 +      "annualized_basis": "trailing_3m",                       
+      35 +      "cash_flow_after_ds": 38953,                             
+      36 +      "cash_on_cash_pct": 3.2,                                 
+      37 +      "flags": {}                                              
+      38 +    },                                                         
+      39 +    "P3": {                                                    
+      40 +      "occupancy_pct": 90.8,                                   
+     … +50 lines (ctrl+o to expand)
+
+● figures-reviewer(Review run figures)
+  ⎿  Backgrounded agent (↓ to manage · ctrl+o to expand)
+
+● Validation, clean and calculate all passed for September 2026 (run
+  2026-09_20261128-223922). The figures-reviewer check is running now. I'll go
+  on to the summary after it gives a verdict.
+
+✻ Cogitated for 20s · done Saturday 10:39 PM
+
+› Message from figures-reviewer
+  REVIEWER: PASS
+
+  I ran the reviewer script on run folder
+  C:\Users\vubal\Projects\portfolio-pulse\work\runs\2026-09_20261128-223922
+  (month 2026-09). It checked the run against figures it recomputed from
+  data/raw/2026-09/ and data/reference/. All 41 checks printed OK and there were
+  no DIFF lines.
+
+  What it checked:
+  - **P1, P2 and P3:** occupancy, collections, 61+ late $, NOI, NOI vs budget %,
+  annualized NOI and DSCR.
+  - **Portfolio:** occupancy, collections, NOI, NOI vs budget % and DSCR.
+  - **Flag levels F1, F3, F4, F5 and F6 for each property:** all matched. P3 has
+  AMBER on F1, F3, F4 and F5, and the run's flags agree with the recomputed
+  ones.
+
+  I did not edit any files or run any other scripts.
+
+  Ran 1 shell command (ctrl+o to expand)
+
+● Agent "Review run figures" finished · 7s
+
+● Now step 6: the approval stop. I'll write the pending log first.
+
+● Bash(ASKED=$(date "+%Y-%m-%dT%H:%M:%S"); echo "ASKED=$ASKED";
+      .venv/Scripts/python.exe scripts/write_runlog.py write --month-dir
+      data/raw/2026-09 --start 2026-11-28T…)
+  ⎿  ASKED=2026-11-28T22:39:43
+     Run log written: work\runs\2026-09_20261128-223922.md
+     EXIT=0
+  ⎿  Created work\runs\2026-09_20261128-223922.md +59
+       1 +# Run log: September 2026 (run 2026-09_20261128-223922)        
+       2 +                                                               
+       3 +| | |                                                          
+       4 +|---|---|                                                      
+       5 +| Month | 2026-09 · data\raw\2026-09 |                         
+       6 +| Started / ended | 2026-11-28 22:39:13 / not yet (waiting for 
+         +approval) (local time) |                                       
+       7 +| Minutes taken | 0.5 so far (of which 0.0 waiting for Lan's ap
+         +proval) |                                                      
+       8 +| Result | WAITING for approval |                              
+       9 +                                                               
+      10 +## 1. Files and checksums (SHA-256)                            
+      11 +                                                               
+      12 +All match data/SOURCE.md.                                      
+      13 +                                                               
+      14 +| File | SHA-256 |                                             
+      15 +|---|---|                                                      
+      16 +| 2026-09/rent_roll_P1.csv | d5e7a12d864d7d75f1ffd1e20e780d2b89
+         +bb1b73ebbe2487249a8eadacca6565 |                               
+      17 +| 2026-09/operating_statement_P1.csv | 20bdb7cc7b68070d2646bbf4
+         +a2c3cb58addb0ebc6b3364697826077fa1e31936 |                     
+      18 +| 2026-09/rent_roll_P2.csv | f377c214bca78a26729db705f3433b257b
+         +b7d4a5fc982334ca4120210933a916 |                               
+      19 +| 2026-09/operating_statement_P2.csv | 9277c2703513a7252f856701
+         +0f53d98ddc569cb1177c57d73e6577884065a09c |                     
+      20 +| 2026-09/rent_roll_P3.csv | 7df6f40f5d47014faefcf0669384cff3f2
+         +11bdce22449010be726ff3eaae7b72 |                               
+      21 +| 2026-09/operating_statement_P3.csv | 3e02692ad780465fdfd82ef7
+         +784d5d0f2a1afaeb1a4ee05b74352f9b300643d3 |                     
+      22 +                                                               
+      23 +## 2. Validation (AM_PLAYBOOK.md section 5)                    
+      24 +                                                               
+      25 +OK: passed every section 5 check.                              
+      26 +                                                               
+      27 +## 3. Clean and calculate                                      
+      28 +                                                               
+      29 +Run folder: work\runs\2026-09_20261128-223922\                 
+      30 +Annualized NOI: trailing 3 months x 4                          
+      31 +                                                               
+      32 +## 4. Reviewer check                                           
+      33 +                                                               
+      34 +Figures-reviewer subagent verdict: PASS                        
+      35 +Re-run of scripts/review_figures.py when this log was written (
+         +read-only): REVIEWER: PASS                                     
+      36 +                                                               
+      37 +## 5. Summary for Peter                                        
+      38 +                                                               
+      39 +**No property needs attention this month.** Halden Flats to wat
+         +ch: repairs and maintenance $1,166 over plan (+48.6%). Corvel H
+         +eights to watch: loan safety cushion 1.27x vs 1.25x minimum; pr
+         +ofit before the loan $6,852 behind plan (-4.9%); rent collected
+         + 96.3%; units leased 90.8% vs 94% Dallas market. One property o
+         +n track (Larkspur Yard).                                       
+      40 +                                                               
+     … +19 lines (ctrl+o to expand)
+
+● September 2026 passed every check, including the independent figures review
+  (REVIEWER: PASS).
+
+  Summary (run 2026-09_20261128-223922)
+
+  No property needs attention this month. Halden Flats to watch: repairs and
+  maintenance $1,166 over plan (+48.6%). Corvel Heights to watch: loan safety
+  cushion 1.27x vs 1.25x minimum; profit before the loan $6,852 behind plan
+  (-4.9%); rent collected 96.3%; units leased 90.8% vs 94% Dallas market. One
+  property on track (Larkspur Yard).
+
+  - Halden Flats: to watch. AMBER: repairs and maintenance $1,166 over plan
+    (+48.6%)
+  - Larkspur Yard: on track
+  - Corvel Heights: to watch. AMBER: loan safety cushion 1.27x vs 1.25x minimum;
+    profit before the loan $6,852 behind plan (-4.9%); rent collected 96.3%;
+    units leased 90.8% vs 94% Dallas market
+
+  Suspicious notes: none
+
+  The run log is written as pending approval:
+  work\runs\2026-09_20261128-223922.md
+
+  ---
+
+  To save September 2026 to the database, run this in your own PowerShell window
+  (project folder), answer yes or no, then tell me "loaded", "declined" or
+  "skip":
+      .venv\Scripts\python.exe scripts\load.py work\runs\2026-09_20261128-223922
+
+✻ Crunched for 38s · done Saturday 10:39 PM
+
+> load.py                                                                       
+
+● "load.py" isn't one of the three replies, so I haven't changed anything.
+  Nothing is loaded and the run is still waiting for your approval.
+
+  If you haven't run it yet, run this in your own PowerShell window (project
+  folder) and answer yes or no:
+
+  .venv\Scripts\python.exe scripts\load.py work\runs\2026-09_20261128-223922
+  Then tell me one of:
+  - "loaded": you answered yes and it finished. I'll check the database and the
+    dashboard next.
+  - "declined": you answered no.
+  - "skip": you're not loading this run.
+
+✻ Crunched for 3s · done Saturday 10:40 PM
+
+> yes                                                                           
+
+● "yes" is the answer load.py asks for in your PowerShell window. Here I need
+  one of three words, so the run is still waiting and nothing has been checked
+  or logged.
+
+  - If you ran load.py, answered yes and it finished, reply "loaded".
+  - If you answered no, reply "declined".
+  - If you're not loading this run, reply "skip".
+
+  The command again, in case you still need it:
+
+  .venv\Scripts\python.exe scripts\load.py work\runs\2026-09_20261128-223922
+
+✻ Brewed for 3s · done Saturday 10:41 PM
+
+> loaded                                                                        
+
+  Ran 1 shell command (ctrl+o to expand)
+
+● The database still holds the earlier September 2026 run
+  (2026-09_20261128-222451), not the current one, so I'm skipping the retry and
+  the dashboard check and writing the log now. · summary
+
+● Bash(.venv/Scripts/python.exe scripts/write_runlog.py write --month-dir
+      data/raw/2026-09 --start 2026-11-28T22:39:13 --run-dir
+      work/runs/2026-09_20261128-223922 --ap…)
+  ⎿  Run log written: work\runs\2026-09_20261128-223922.md
+     EXIT=0
+  ⎿  Updated work\runs\2026-09_20261128-223922.md +5 -5
+       3  | | |
+       4  |---|---|
+       5  | Month | 2026-09 · data\raw\2026-09 |
+       6 -| Started / ended | 2026-11-28 22:39:13 / not yet (waiting for 
+         -approval) (local time) |                                       
+       7 -| Minutes taken | 0.5 so far (of which 0.0 waiting for Lan's ap
+         -proval) |                                                      
+       8 -| Result | WAITING for approval |                              
+       6 +| Started / ended | 2026-11-28 22:39:13 / 22:41:16 (local time)
+         + |                                                             
+       7 +| Minutes taken | 2.0 (of which 1.4 waiting for Lan's approval)
+         + |                                                             
+       8 +| Result | NOT CONFIRMED: Lan said loaded, but the database che
+         +ck failed |                                                    
+       9 
+      10  ## 1. Files and checksums (SHA-256)
+      11 
+     ...
+      46 
+      47  ## 6. Approval
+      48 
+      49 -Asked 22:39:43 · Decision: pending · Answered -                
+      49 +Asked 22:39:43 · Decision: approved · Answered 22:41:10        
+      50 
+      51  Load command given to Lan: `.venv\Scripts\python.exe scripts\lo
+          ad.py work\runs\2026-09_20261128-223922`
+      52 
+      53  ## 7. Load check
+      54 
+      55 -Not checked (no load approved).                                
+      55 +db/portfolio.db run_id for 2026-09 = 2026-09_20261128-222451: d
+         +oes NOT match this run (2026-09_20261128-223922)               
+      56 
+      57  ## 8. Dashboard check
+      58 
+
+  Searched for 1 pattern (ctrl+o to expand)
+
+● You replied "loaded", but September 2026 was not saved from this run. The
+  database still holds the earlier September run (2026-09_20261128-222451), so
+  the database check failed.
+
+  - Run: 2026-09_20261128-223922. Validation, clean, calculate and the
+    independent figures review all passed.
+  - Database: unchanged. I didn't retry or load anything.
+  - Dashboard check: skipped, because the database check failed. No screenshot
+    was taken.
+  - Run log: work\runs\2026-09_20261128-223922.md, Result "NOT CONFIRMED: Lan
+    said loaded, but the database check failed".
+
+  The last lines in your PowerShell window should show why. Common causes are
+  load.py stopping before you typed yes, an answer other than yes, or the
+  command being run on a different run folder. To finish this month's proof
+  screenshot, run /refresh-portfolio data/raw/2026-09/ again, then reply
+  "loaded" only after load.py says it saved.
+
+  I haven't changed PROGRESS.md, since the NEXT step isn't done yet.
+
+✻ Brewed for 19s · done Saturday 10:41 PM
+
+> /refresh-portfolio data/raw/2026-09/                                          
+
+  Ran 1 shell command (ctrl+o to expand)
+
+● Bash(.venv/Scripts/python.exe scripts/clean.py data/raw/2026-09; echo
+      "EXIT=$?")
+  ⎿  OK: 2026-09 passed every section 5 check.
+     Cleaned into C:\Users\vubal\Projects\portfolio-pulse\work\runs\2026-09
+     _20261128-224216
+     EXIT=0
+  ⎿  Created
+     work\runs\2026-09_20261128-224216\clean\operating_statement_P1.csv +11
+       1 +month,property_id,line_item,category,actual                    
+       2 +2026-09,P1,rental_income_collected,income,98460                
+       3 +2026-09,P1,other_income,income,7263                            
+       4 +2026-09,P1,payroll,expense,8494                                
+       5 +2026-09,P1,repairs_maintenance,expense,3566                    
+       6 +2026-09,P1,utilities,expense,3793                              
+       7 +2026-09,P1,marketing,expense,1180                              
+       8 +2026-09,P1,admin,expense,1959                                  
+       9 +2026-09,P1,management_fee,expense,3172                         
+      10 +2026-09,P1,property_tax,expense,23181                          
+      11 +2026-09,P1,insurance,expense,3400                              
+  ⎿  Created
+     work\runs\2026-09_20261128-224216\clean\operating_statement_P2.csv +11
+       1 +month,property_id,line_item,category,actual                    
+       2 +2026-09,P2,rental_income_collected,income,185126               
+       3 +2026-09,P2,other_income,income,14384                           
+       4 +2026-09,P2,payroll,expense,14099                               
+       5 +2026-09,P2,repairs_maintenance,expense,5436                    
+       6 +2026-09,P2,utilities,expense,7480                              
+       7 +2026-09,P2,marketing,expense,1974                              
+       8 +2026-09,P2,admin,expense,3341                                  
+       9 +2026-09,P2,management_fee,expense,5985                         
+      10 +2026-09,P2,property_tax,expense,44400                          
+      11 +2026-09,P2,insurance,expense,6800                              
+  ⎿  Created
+     work\runs\2026-09_20261128-224216\clean\operating_statement_P3.csv +11
+       1 +month,property_id,line_item,category,actual                    
+       2 +2026-09,P3,rental_income_collected,income,225419               
+       3 +2026-09,P3,other_income,income,16830                           
+       4 +2026-09,P3,payroll,expense,15681                               
+       5 +2026-09,P3,repairs_maintenance,expense,7824                    
+       6 +2026-09,P3,utilities,expense,9973                              
+       7 +2026-09,P3,marketing,expense,2265                              
+       8 +2026-09,P3,admin,expense,3972                                  
+       9 +2026-09,P3,management_fee,expense,7267                         
+      10 +2026-09,P3,property_tax,expense,53575                          
+      11 +2026-09,P3,insurance,expense,8500                              
+  ⎿  Created work\runs\2026-09_20261128-224216\clean\rent_roll_P1.csv +49
+       1 +month,property_id,unit_id,bedrooms,status,lease_start,lease_end
+         +,lease_rent,market_rent,charged_this_month,paid_this_month,bala
+         +nce_owed,days_past_due,notes,note_check                        
+       2 +2026-09,P1,P1-101,1,occupied,2026-01-24,2027-01-23,1850.0,1910,
+         +1850,3491,0,0,paid in full incl. prior balance,                
+       3 +2026-09,P1,P1-102,2,occupied,2026-04-06,2027-04-05,2710.0,2710,
+         +2710,2710,0,0,,                                                
+       4 +2026-09,P1,P1-103,1,occupied,2026-02-24,2027-02-23,1910.0,1910,
+         +1910,1910,0,0,,                                                
+       5 +2026-09,P1,P1-104,2,occupied,2026-06-11,2027-06-10,2595.0,2710,
+         +2595,2595,0,0,,                                                
+       6 +2026-09,P1,P1-105,1,occupied,2026-03-17,2027-03-16,1810.0,1910,
+         +1810,1810,0,0,,                                                
+       7 +2026-09,P1,P1-106,2,vacant,,,,2710,0,0,0,0,,                   
+       8 +2026-09,P1,P1-107,2,occupied,2026-03-04,2027-03-03,2595.0,2710,
+         +2595,2595,0,0,,                                                
+       9 +2026-09,P1,P1-108,2,occupied,2026-05-08,2027-05-07,2680.0,2710,
+         +2680,1340,1340,29,partial payment received,                    
+      10 +2026-09,P1,P1-109,1,occupied,2026-08-01,2027-07-31,1900.0,1910,
+         +1900,1900,0,0,,                                                
+      11 +2026-09,P1,P1-110,0,occupied,2026-07-06,2027-07-05,1710.0,1710,
+         +1710,1710,0,0,,                                                
+      12 +2026-09,P1,P1-111,1,occupied,2026-06-24,2027-06-23,1910.0,1910,
+         +1910,1910,0,0,,                                                
+      13 +2026-09,P1,P1-112,1,occupied,2026-02-06,2027-02-05,1910.0,1910,
+         +1910,1910,0,0,,                                                
+      14 +2026-09,P1,P1-201,2,occupied,2026-04-07,2027-04-06,2675.0,2735,
+         +2675,2675,0,0,,                                                
+      15 +2026-09,P1,P1-202,1,notice,2025-10-18,2026-10-17,1830.0,1935,18
+         +30,1830,0,0,notice to vacate received,                         
+      16 +2026-09,P1,P1-203,1,occupied,2026-05-19,2027-05-18,1850.0,1935,
+         +1850,1850,0,0,,                                                
+      17 +2026-09,P1,P1-204,1,occupied,2026-07-09,2027-07-08,1850.0,1935,
+         +1850,1850,0,0,,                                                
+      18 +2026-09,P1,P1-205,1,occupied,2026-05-06,2027-05-05,1935.0,1935,
+         +1935,1935,0,0,,                                                
+      19 +2026-09,P1,P1-206,3,occupied,2026-07-19,2027-07-18,3510.0,3585,
+         +3510,3510,0,0,,                                                
+      20 +2026-09,P1,P1-207,2,occupied,2026-04-23,2027-04-22,2705.0,2735,
+         +2705,2705,0,0,,                                                
+      21 +2026-09,P1,P1-208,2,occupied,2025-12-19,2026-12-18,2735.0,2735,
+         +2735,2735,0,0,,                                                
+      22 +2026-09,P1,P1-209,1,occupied,2026-01-15,2027-01-14,1895.0,1935,
+         +1895,1895,0,0,,                                                
+      23 +2026-09,P1,P1-210,1,occupied,2026-03-28,2027-03-27,1935.0,1935,
+         +1935,1935,0,0,,                                                
+      24 +2026-09,P1,P1-211,0,occupied,2026-04-06,2027-04-05,1735.0,1735,
+         +1735,1735,0,0,,                                                
+      25 +2026-09,P1,P1-212,1,occupied,2026-07-05,2027-07-04,1915.0,1935,
+         +1915,1915,0,0,,                                                
+      26 +2026-09,P1,P1-301,1,occupied,2026-01-27,2027-01-26,1925.0,1965,
+         +1925,1925,0,0,,                                                
+      27 +2026-09,P1,P1-302,0,occupied,2026-05-29,2027-05-28,1745.0,1765,
+         +1745,1745,0,0,,                                                
+      28 +2026-09,P1,P1-303,2,occupied,2026-05-16,2027-05-15,2620.0,2765,
+         +2620,2620,0,0,,                                                
+      29 +2026-09,P1,P1-304,1,occupied,2026-08-12,2027-08-11,1965.0,1965,
+         +1965,1965,0,0,,                                                
+      30 +2026-09,P1,P1-305,1,occupied,2026-04-16,2027-04-15,1925.0,1965,
+         +1925,1925,0,0,maintenance request open,                        
+      31 +2026-09,P1,P1-306,2,occupied,2026-03-24,2027-03-23,2705.0,2765,
+         +2705,2705,0,0,,                                                
+      32 +2026-09,P1,P1-307,0,occupied,2025-11-26,2026-11-25,1670.0,1765,
+         +1670,1670,0,0,renewal offer sent,                              
+      33 +2026-09,P1,P1-308,1,occupied,2026-02-03,2027-02-02,1965.0,1965,
+         +1965,1965,0,0,,                                                
+      34 +2026-09,P1,P1-309,2,vacant,,,,2765,0,0,0,0,,                   
+      35 +2026-09,P1,P1-310,3,occupied,2026-06-17,2027-06-16,3615.0,3615,
+         +3615,3615,0,0,,                                                
+      36 +2026-09,P1,P1-311,1,occupied,2026-03-27,2027-03-26,1965.0,1965,
+         +1965,1965,0,0,,                                                
+      37 +2026-09,P1,P1-312,2,occupied,2026-06-22,2027-06-21,2675.0,2765,
+         +2675,2675,0,0,,                                                
+      38 +2026-09,P1,P1-401,0,occupied,2026-05-28,2027-05-27,1790.0,1790,
+         +1790,1790,0,0,,                                                
+      39 +2026-09,P1,P1-402,1,occupied,2026-04-28,2027-04-27,1970.0,1990,
+         +1970,1970,0,0,,                                                
+      40 +2026-09,P1,P1-403,1,occupied,2026-05-04,2027-05-03,1990.0,1990,
+         +1990,2985,0,0,paid in full incl. prior balance,                
+     … +9 lines (ctrl+o to expand)
+  ⎿  Created work\runs\2026-09_20261128-224216\clean\rent_roll_P2.csv +97
+       1 +month,property_id,unit_id,bedrooms,status,lease_start,lease_end
+         +,lease_rent,market_rent,charged_this_month,paid_this_month,bala
+         +nce_owed,days_past_due,notes,note_check                        
+       2 +2026-09,P2,P2-101,1,occupied,2026-05-28,2027-05-27,1725.0,1785,
+         +1725,1725,0,0,,                                                
+       3 +2026-09,P2,P2-102,3,occupied,2026-02-14,2027-02-13,3130.0,3210,
+         +3130,3130,0,0,,                                                
+       4 +2026-09,P2,P2-103,1,occupied,2025-12-28,2026-12-27,1785.0,1785,
+         +1785,1785,0,0,,                                                
+       5 +2026-09,P2,P2-104,2,occupied,2026-04-16,2027-04-15,2375.0,2460,
+         +2375,2375,0,0,,                                                
+       6 +2026-09,P2,P2-105,1,occupied,2026-07-03,2027-07-02,1785.0,1785,
+         +1785,1785,0,0,,                                                
+       7 +2026-09,P2,P2-106,2,occupied,2026-05-18,2027-05-17,2355.0,2460,
+         +2355,2355,0,0,,                                                
+       8 +2026-09,P2,P2-107,1,occupied,2026-06-08,2027-06-07,1740.0,1785,
+         +1740,1740,0,0,,                                                
+       9 +2026-09,P2,P2-108,2,occupied,2026-04-26,2027-04-25,2420.0,2460,
+         +2420,3536,0,0,paid in full incl. prior balance,                
+      10 +2026-09,P2,P2-109,2,occupied,2026-01-26,2027-01-25,2355.0,2460,
+         +2355,2355,0,0,,                                                
+      11 +2026-09,P2,P2-110,1,occupied,2026-04-10,2027-04-09,1710.0,1785,
+         +1710,1710,0,0,,                                                
+      12 +2026-09,P2,P2-111,1,occupied,2026-07-25,2027-07-24,1710.0,1785,
+         +1710,1710,0,0,,                                                
+      13 +2026-09,P2,P2-112,1,occupied,2026-03-27,2027-03-26,1785.0,1785,
+         +1785,1785,0,0,,                                                
+      14 +2026-09,P2,P2-113,2,notice,2025-10-19,2026-10-18,2420.0,2460,24
+         +20,2420,0,0,notice to vacate received,                         
+      15 +2026-09,P2,P2-114,1,occupied,2025-12-20,2026-12-19,1785.0,1785,
+         +1785,1785,0,0,,                                                
+      16 +2026-09,P2,P2-115,2,occupied,2026-05-24,2027-05-23,2375.0,2460,
+         +2375,2375,0,0,,                                                
+      17 +2026-09,P2,P2-116,2,occupied,2026-07-15,2027-07-14,2460.0,2460,
+         +2460,2460,0,0,,                                                
+      18 +2026-09,P2,P2-117,1,occupied,2026-01-04,2027-01-03,1725.0,1785,
+         +1725,1725,0,0,,                                                
+      19 +2026-09,P2,P2-118,1,occupied,2026-04-06,2027-04-05,1710.0,1785,
+         +1710,1710,0,0,,                                                
+      20 +2026-09,P2,P2-119,3,occupied,2026-07-22,2027-07-21,3210.0,3210,
+         +3210,3210,0,0,,                                                
+      21 +2026-09,P2,P2-120,2,occupied,2026-07-23,2027-07-22,2395.0,2460,
+         +2395,2395,0,0,,                                                
+      22 +2026-09,P2,P2-121,3,occupied,2026-06-19,2027-06-18,3210.0,3210,
+         +3210,3210,0,0,,                                                
+      23 +2026-09,P2,P2-122,1,occupied,2026-06-08,2027-06-07,1740.0,1785,
+         +1740,1740,0,0,,                                                
+      24 +2026-09,P2,P2-123,1,occupied,2025-11-09,2026-11-08,1755.0,1785,
+         +1755,1755,0,0,,                                                
+      25 +2026-09,P2,P2-124,1,occupied,2026-05-28,2027-05-27,1755.0,1785,
+         +1755,1755,0,0,,                                                
+      26 +2026-09,P2,P2-201,2,vacant,,,,2485,0,0,0,0,,                   
+      27 +2026-09,P2,P2-202,2,occupied,2026-06-29,2027-06-28,2465.0,2485,
+         +2465,1233,1232,29,partial payment received,                    
+      28 +2026-09,P2,P2-203,1,occupied,2026-07-20,2027-07-19,1810.0,1810,
+         +1810,1810,0,0,,                                                
+      29 +2026-09,P2,P2-204,1,occupied,2026-02-28,2027-02-27,1750.0,1810,
+         +1750,1750,0,0,,                                                
+      30 +2026-09,P2,P2-205,0,occupied,2026-06-17,2027-06-16,1685.0,1685,
+         +1685,1685,0,0,,                                                
+      31 +2026-09,P2,P2-206,0,occupied,2026-05-29,2027-05-28,1685.0,1685,
+         +1685,1685,0,0,,                                                
+      32 +2026-09,P2,P2-207,1,occupied,2026-05-26,2027-05-25,1810.0,1810,
+         +1810,1810,0,0,,                                                
+      33 +2026-09,P2,P2-208,1,occupied,2026-04-14,2027-04-13,1765.0,1810,
+         +1765,1765,0,0,,                                                
+      34 +2026-09,P2,P2-209,2,occupied,2026-08-01,2027-07-31,2460.0,2485,
+         +2460,2460,0,0,,                                                
+      35 +2026-09,P2,P2-210,1,occupied,2026-09-03,2027-09-02,1800.0,1810,
+         +1800,1800,0,0,renewed 12 months,                               
+      36 +2026-09,P2,P2-211,1,occupied,2026-03-07,2027-03-06,1735.0,1810,
+         +1735,1735,0,0,,                                                
+      37 +2026-09,P2,P2-212,2,vacant,,,,2485,0,0,0,0,,                   
+      38 +2026-09,P2,P2-213,0,occupied,2026-08-01,2027-07-31,1675.0,1685,
+         +1675,1675,0,0,,                                                
+      39 +2026-09,P2,P2-214,1,occupied,2026-07-21,2027-07-20,1810.0,1810,
+         +1810,1810,0,0,,                                                
+      40 +2026-09,P2,P2-215,2,occupied,2026-09-01,2027-08-31,2475.0,2485,
+         +2475,2475,0,0,new move-in,                                     
+     … +57 lines (ctrl+o to expand)
+  ⎿  … +2 files changed
+     work\runs\2026-09_20261128-224216\clean\rent_roll_P3.csv
+     work\runs\2026-09_20261128-224216\validation.json
+
+● Bash(.venv/Scripts/python.exe scripts/calculate.py
+      work/runs/2026-09_20261128-224216; echo "EXIT=$?")
+  ⎿  Results for September 2026  (run 2026-09_20261128-224216)
+                   Occ  Collect   LTL  61+ late        NOI  vs bud   DSCR
+     CF after DS    CoC
+     … +17 lines (ctrl+o to expand)
+  ⎿  Created work\runs\2026-09_20261128-224216\flags.csv +28
+       1 +month,property_id,flag,level,value,action,detail               
+       2 +2026-09,P1,F1,OK,1.52x vs 1.25x minimum,,                      
+       3 +2026-09,P1,F2,AMBER,1 line(s) over budget,Ask the manager to ex
+         +plain repairs_maintenance,"repairs_maintenance +$1,166 (+48.6%)
+         + AMBER"                                                        
+       4 +2026-09,P1,F3,OK,"NOI $56,978 vs budget $57,693 (-1.2%)",,     
+       5 +2026-09,P1,F4,OK,95.8% vs 94% market,,                         
+       6 +2026-09,P1,F5,OK,98.9%,,                                       
+       7 +2026-09,P1,F6,OK,$0,,                                          
+       8 +2026-09,P1,F7,OK,1.7%,,                                        
+       9 +2026-09,P1,F8,OK,4 leases (8.3% of units),,                    
+      10 +2026-09,P1,F9,OK,0 unit(s),,                                   
+      11 +2026-09,P2,F1,OK,1.55x vs 1.25x minimum,,                      
+      12 +2026-09,P2,F2,OK,0 line(s) over budget,,                       
+      13 +2026-09,P2,F3,OK,"NOI $109,995 vs budget $110,519 (-0.5%)",,   
+      14 +2026-09,P2,F4,OK,94.8% vs 94% market,,                         
+      15 +2026-09,P2,F5,OK,98.6%,,                                       
+      16 +2026-09,P2,F6,OK,$0,,                                          
+      17 +2026-09,P2,F7,OK,1.6%,,                                        
+      18 +2026-09,P2,F8,OK,8 leases (8.3% of units),,                    
+      19 +2026-09,P2,F9,OK,0 unit(s),,                                   
+      20 +2026-09,P3,F1,AMBER,1.27x vs 1.25x minimum,Close to the loan mi
+         +nimum: watch expenses and reserves,                            
+      21 +2026-09,P3,F2,OK,0 line(s) over budget,,                       
+      22 +2026-09,P3,F3,AMBER,"NOI $133,192 vs budget $140,044 (-4.9%)","
+         +Profit before the loan behind plan by $6,852",                 
+      23 +2026-09,P3,F4,AMBER,90.8% vs 94% market,Leasing behind the Dall
+         +as market,                                                     
+      24 +2026-09,P3,F5,AMBER,96.3%,Collections behind: ask for the late-
+         +rent plan,                                                     
+      25 +2026-09,P3,F6,OK,$0,,                                          
+      26 +2026-09,P3,F7,OK,1.9%,,                                        
+      27 +2026-09,P3,F8,OK,10 leases (8.3% of units),,                   
+      28 +2026-09,P3,F9,OK,0 unit(s),,                                   
+  ⎿  Created work\runs\2026-09_20261128-224216\late_units.csv +16
+       1 +month,property_id,unit_id,balance_owed,days_past_due,bucket    
+       2 +2026-09,P1,P1-108,1340,29,1-30                                 
+       3 +2026-09,P1,P1-411,2391,29,1-30                                 
+       4 +2026-09,P2,P2-202,1232,29,1-30                                 
+       5 +2026-09,P2,P2-321,1810,29,1-30                                 
+       6 +2026-09,P2,P2-401,868,29,1-30                                  
+       7 +2026-09,P2,P2-415,3260,29,1-30                                 
+       8 +2026-09,P3,P3-203,5090,60,31-60                                
+       9 +2026-09,P3,P3-224,1785,29,1-30                                 
+      10 +2026-09,P3,P3-315,1875,29,1-30                                 
+      11 +2026-09,P3,P3-320,972,29,1-30                                  
+      12 +2026-09,P3,P3-324,1765,29,1-30                                 
+      13 +2026-09,P3,P3-415,2500,29,1-30                                 
+      14 +2026-09,P3,P3-416,918,29,1-30                                  
+      15 +2026-09,P3,P3-417,1900,29,1-30                                 
+      16 +2026-09,P3,P3-424,2565,29,1-30                                 
+  ⎿  Created work\runs\2026-09_20261128-224216\line_items.csv +31
+       1 +month,property_id,line_item,category,actual,budget,variance,var
+         +iance_pct                                                      
+       2 +2026-09,P1,rental_income_collected,income,98460.0,98031.0,429.0
+         +,0.004376166722771368                                          
+       3 +2026-09,P1,other_income,income,7263.0,7200.0,63.0,0.00875      
+       4 +2026-09,P1,payroll,expense,8494.0,8400.0,94.0,0.011190476190476
+         +19                                                             
+       5 +2026-09,P1,repairs_maintenance,expense,3566.0,2400.0,1166.0,0.4
+         +8583333333333334                                               
+       6 +2026-09,P1,utilities,expense,3793.0,3800.0,-7.0,-0.001842105263
+         +1578947                                                        
+       7 +2026-09,P1,marketing,expense,1180.0,1200.0,-20.0,-0.01666666666
+         +6666666                                                        
+       8 +2026-09,P1,admin,expense,1959.0,2000.0,-41.0,-0.0205           
+       9 +2026-09,P1,management_fee,expense,3172.0,3157.0,15.0,0.00475134
+         +6214760849                                                     
+      10 +2026-09,P1,property_tax,expense,23181.0,23181.0,0.0,0.0        
+      11 +2026-09,P1,insurance,expense,3400.0,3400.0,0.0,0.0             
+      12 +2026-09,P2,rental_income_collected,income,185126.0,185929.0,-80
+         +3.0,-0.004318852895460095                                      
+      13 +2026-09,P2,other_income,income,14384.0,14400.0,-16.0,-0.0011111
+         +111111111111                                                   
+      14 +2026-09,P2,payroll,expense,14099.0,14000.0,99.0,0.0070714285714
+         +28571                                                          
+      15 +2026-09,P2,repairs_maintenance,expense,5436.0,5600.0,-164.0,-0.
+         +029285714285714286                                             
+      16 +2026-09,P2,utilities,expense,7480.0,7600.0,-120.0,-0.0157894736
+         +84210527                                                       
+      17 +2026-09,P2,marketing,expense,1974.0,2000.0,-26.0,-0.013        
+      18 +2026-09,P2,admin,expense,3341.0,3400.0,-59.0,-0.017352941176470
+         +59                                                             
+      19 +2026-09,P2,management_fee,expense,5985.0,6010.0,-25.0,-0.004159
+         +733777038269                                                   
+      20 +2026-09,P2,property_tax,expense,44400.0,44400.0,0.0,0.0        
+      21 +2026-09,P2,insurance,expense,6800.0,6800.0,0.0,0.0             
+      22 +2026-09,P3,rental_income_collected,income,225419.0,233039.0,-76
+         +20.0,-0.03269838953994825                                      
+      23 +2026-09,P3,other_income,income,16830.0,16800.0,30.0,0.001785714
+         +2857142857                                                     
+      24 +2026-09,P3,payroll,expense,15681.0,16000.0,-319.0,-0.0199375   
+      25 +2026-09,P3,repairs_maintenance,expense,7824.0,8000.0,-176.0,-0.
+         +022                                                            
+      26 +2026-09,P3,utilities,expense,9973.0,9975.0,-2.0,-0.000200501253
+         +1328321                                                        
+      27 +2026-09,P3,marketing,expense,2265.0,2250.0,15.0,0.0066666666666
+         +66667                                                          
+      28 +2026-09,P3,admin,expense,3972.0,4000.0,-28.0,-0.007            
+      29 +2026-09,P3,management_fee,expense,7267.0,7495.0,-228.0,-0.03042
+         +0280186791195                                                  
+      30 +2026-09,P3,property_tax,expense,53575.0,53575.0,0.0,0.0        
+      31 +2026-09,P3,insurance,expense,8500.0,8500.0,0.0,0.0             
+  ⎿  Created work\runs\2026-09_20261128-224216\metrics.csv +5
+      1 +month,property_id,units,occupied_units,occupancy,gpr,loss_to_lea
+        +se,loss_to_lease_pct,charged,paid,collections_rate,late_1_30,lat
+        +e_31_60,late_61_plus,egi,opex,noi,noi_budget,noi_variance,noi_va
+        +riance_pct,monthly_payment,annual_debt_service,annualized_noi,an
+        +nualized_basis,dscr,min_dscr,cash_flow_after_ds,cash_on_cash,equ
+        +ity_invested                                                    
+      2 +2026-09,P1,48.0,46.0,0.9583333333333334,106900.0,1870.0,0.017492
+        +984097287185,99555.0,98460.0,0.9890010546933856,3731.0,0.0,0.0,1
+        +05723.0,48745.0,56978.0,57693.0,-715.0,-0.012393184615117951,382
+        +24.02,458688.24,699032.0,trailing_3m,1.5239806453289493,1.25,187
+        +53.980000000003,0.03194244761123165,7524275.0                   
+      3 +2026-09,P2,96.0,91.0,0.9479166666666666,202835.0,3165.0,0.015603
+        +815909483077,187755.0,185126.0,0.985997709781364,7170.0,0.0,0.0,
+        +199510.0,89515.0,109995.0,110519.0,-524.0,-0.004741266207620409,
+        +71042.27,852507.24,1322640.0,trailing_3m,1.5514706948412544,1.25
+        +,38952.729999999996,0.03224033304871558,14582131.0              
+      4 +2026-09,P3,120.0,109.0,0.9083333333333333,262250.0,4870.0,0.0185
+        +70066730219256,234080.0,225419.0,0.9629998291182502,14280.0,5090
+        +.0,0.0,242249.0,109057.0,133192.0,140044.0,-6852.0,-0.0489274799
+        +3487761,107261.08,1287132.96,1636228.0,trailing_3m,1.27121909767
+        +58144,1.25,25930.92,0.02354323823330541,14827826.0              
+      5 +2026-09,PORTFOLIO,264.0,246.0,0.9318181818181818,571985.0,9905.0
+        +,0.017316887680620997,521390.0,509005.0,0.9762461880741863,25181
+        +.0,5090.0,0.0,547482.0,247317.0,300165.0,308256.0,-8091.0,-0.026
+        +247664279040798,216527.37,2598328.44,3657900.0,trailing_3m,1.407
+        +7896942081733,,83637.63,0.028688062608151703,36934232.0         
+  ⎿  Created work\runs\2026-09_20261128-224216\summary.json +90
+       1 +{                                                              
+       2 +  "run_id": "2026-09_20261128-224216",                         
+       3 +  "month": "2026-09",                                          
+       4 +  "properties": {                                              
+       5 +    "P1": {                                                    
+       6 +      "occupancy_pct": 95.8,                                   
+       7 +      "collections_pct": 98.9,                                 
+       8 +      "loss_to_lease_pct": 1.7,                                
+       9 +      "late_61_plus": 0,                                       
+      10 +      "noi": 56978,                                            
+      11 +      "noi_budget": 57693,                                     
+      12 +      "noi_vs_budget_pct": -1.2,                               
+      13 +      "dscr": 1.52,                                            
+      14 +      "annualized_basis": "trailing_3m",                       
+      15 +      "cash_flow_after_ds": 18754,                             
+      16 +      "cash_on_cash_pct": 3.2,                                 
+      17 +      "flags": {                                               
+      18 +        "F2": {                                                
+      19 +          "level": "AMBER",                                    
+      20 +          "value": "1 line(s) over budget",                    
+      21 +          "action": "Ask the manager to explain repairs_mainten
+         +ance"                                                          
+      22 +        }                                                      
+      23 +      }                                                        
+      24 +    },                                                         
+      25 +    "P2": {                                                    
+      26 +      "occupancy_pct": 94.8,                                   
+      27 +      "collections_pct": 98.6,                                 
+      28 +      "loss_to_lease_pct": 1.6,                                
+      29 +      "late_61_plus": 0,                                       
+      30 +      "noi": 109995,                                           
+      31 +      "noi_budget": 110519,                                    
+      32 +      "noi_vs_budget_pct": -0.5,                               
+      33 +      "dscr": 1.55,                                            
+      34 +      "annualized_basis": "trailing_3m",                       
+      35 +      "cash_flow_after_ds": 38953,                             
+      36 +      "cash_on_cash_pct": 3.2,                                 
+      37 +      "flags": {}                                              
+      38 +    },                                                         
+      39 +    "P3": {                                                    
+      40 +      "occupancy_pct": 90.8,                                   
+     … +50 lines (ctrl+o to expand)
+● figures-reviewer(Review run figures)
+  ⎿  Backgrounded agent (↓ to manage · ctrl+o to expand)
+
+● Validation, clean and calculate passed for the new run
+  2026-09_20261128-224216. The figures-reviewer check is running, and the
+  summary comes after its verdict.
+
+✻ Churned for 15s · done Saturday 10:42 PM
+
+› Message from figures-reviewer
+  REVIEWER: PASS
+
+  The reviewer found no differences in run work/runs/2026-09_20261128-224216 for
+  month 2026-09. It rebuilt every figure from data/raw/2026-09/ and
+  data/reference/, and all 41 checks matched what the run reported, so there are
+  no DIFF lines.
+
+  - **Per-property metrics (P1, P2, P3):** occupancy, collections, 61+ late $,
+  NOI, NOI vs budget %, annualized NOI and DSCR all match.
+  - **Portfolio metrics:** occupancy, collections, NOI, NOI vs budget % and DSCR
+  all match.
+  - **Flag levels:** F1, F3, F4, F5 and F6 match for all three properties. P1
+  and P2 are OK on every flag. P3 is AMBER on F1, F3, F4 and F5 and OK on F6.
+
+  I ran only `C:\Users\vubal\Projects\portfolio-pulse\scripts\review_figures.py`
+  and changed no files.
+
+● Bash(.venv/Scripts/python.exe scripts/write_runlog.py summary
+      work/runs/2026-09_20261128-224216; echo "EXIT=$?"; ASKED=$(date
+      "+%Y-%m-%dT%H:%M:%S"); echo "ASKED=$ASK…)
+  ⎿  Results for September 2026 (run 2026-09_20261128-224216)
+
+     No property needs attention this month. Halden Flats to watch: repairs
+     … +17 lines (ctrl+o to expand)
+  ⎿  Created work\runs\2026-09_20261128-224216.md +59
+       1 +# Run log: September 2026 (run 2026-09_20261128-224216)        
+       2 +                                                               
+       3 +| | |                                                          
+       4 +|---|---|                                                      
+       5 +| Month | 2026-09 · data\raw\2026-09 |                         
+       6 +| Started / ended | 2026-11-28 22:42:12 / not yet (waiting for 
+         +approval) (local time) |                                       
+       7 +| Minutes taken | 0.4 so far (of which 0.0 waiting for Lan's ap
+         +proval) |                                                      
+       8 +| Result | WAITING for approval |                              
+       9 +                                                               
+      10 +## 1. Files and checksums (SHA-256)                            
+      11 +                                                               
+      12 +All match data/SOURCE.md.                                      
+      13 +                                                               
+      14 +| File | SHA-256 |                                             
+      15 +|---|---|                                                      
+      16 +| 2026-09/rent_roll_P1.csv | d5e7a12d864d7d75f1ffd1e20e780d2b89
+         +bb1b73ebbe2487249a8eadacca6565 |                               
+      17 +| 2026-09/operating_statement_P1.csv | 20bdb7cc7b68070d2646bbf4
+         +a2c3cb58addb0ebc6b3364697826077fa1e31936 |                     
+      18 +| 2026-09/rent_roll_P2.csv | f377c214bca78a26729db705f3433b257b
+         +b7d4a5fc982334ca4120210933a916 |                               
+      19 +| 2026-09/operating_statement_P2.csv | 9277c2703513a7252f856701
+         +0f53d98ddc569cb1177c57d73e6577884065a09c |                     
+      20 +| 2026-09/rent_roll_P3.csv | 7df6f40f5d47014faefcf0669384cff3f2
+         +11bdce22449010be726ff3eaae7b72 |                               
+      21 +| 2026-09/operating_statement_P3.csv | 3e02692ad780465fdfd82ef7
+         +784d5d0f2a1afaeb1a4ee05b74352f9b300643d3 |                     
+      22 +                                                               
+      23 +## 2. Validation (AM_PLAYBOOK.md section 5)                    
+      24 +                                                               
+      25 +OK: passed every section 5 check.                              
+      26 +                                                               
+      27 +## 3. Clean and calculate                                      
+      28 +                                                               
+      29 +Run folder: work\runs\2026-09_20261128-224216\                 
+      30 +Annualized NOI: trailing 3 months x 4                          
+      31 +                                                               
+      32 +## 4. Reviewer check                                           
+      33 +                                                               
+      34 +Figures-reviewer subagent verdict: PASS                        
+      35 +Re-run of scripts/review_figures.py when this log was written (
+         +read-only): REVIEWER: PASS                                     
+      36 +                                                               
+      37 +## 5. Summary for Peter                                        
+      38 +                                                               
+      39 +**No property needs attention this month.** Halden Flats to wat
+         +ch: repairs and maintenance $1,166 over plan (+48.6%). Corvel H
+         +eights to watch: loan safety cushion 1.27x vs 1.25x minimum; pr
+         +ofit before the loan $6,852 behind plan (-4.9%); rent collected
+         + 96.3%; units leased 90.8% vs 94% Dallas market. One property o
+         +n track (Larkspur Yard).                                       
+      40 +                                                               
+     … +19 lines (ctrl+o to expand)
+
+● Agent "Review run figures" finished · 7s
+
+● September 2026 passed every check again, including the independent figures
+  review (REVIEWER: PASS).
+
+  Summary (run 2026-09_20261128-224216)
+
+  No property needs attention this month. Halden Flats to watch: repairs and
+  maintenance $1,166 over plan (+48.6%). Corvel Heights to watch: loan safety
+  cushion 1.27x vs 1.25x minimum; profit before the loan $6,852 behind plan
+  (-4.9%); rent collected 96.3%; units leased 90.8% vs 94% Dallas market. One
+  property on track (Larkspur Yard).
+
+  - Halden Flats: to watch. AMBER: repairs and maintenance $1,166 over plan
+    (+48.6%)
+  - Larkspur Yard: on track
+  - Corvel Heights: to watch. AMBER: loan safety cushion 1.27x vs 1.25x minimum;
+    profit before the loan $6,852 behind plan (-4.9%); rent collected 96.3%;
+    units leased 90.8% vs 94% Dallas market
+
+  Suspicious notes: none
+
+  The run log is written as pending approval:
+  work\runs\2026-09_20261128-224216.md
+
+  This run folder is new (it ends 224216). The earlier one ended 223922, so the
+  old command won't save this run.
+
+  ---
+
+  To save September 2026 to the database, run this in your own PowerShell window
+  (project folder), answer yes or no, then tell me "loaded", "declined" or
+  "skip":
+      .venv\Scripts\python.exe scripts\load.py work\runs\2026-09_20261128-224216
+
+✻ Sautéed for 32s · done Saturday 10:42 PM
+
+> loaded                                                                        
+
+  Ran 1 shell command (ctrl+o to expand)
+
+● The database now holds this run. Next is the dashboard check.
+
+  Called chrome-devtools 2 times, ran 1 shell command (ctrl+o to expand)
+
+● The page opens on October 2026. Switching it to September 2026, one step down
+  the list:
+
+  Called chrome-devtools 4 times (ctrl+o to expand)
+
+● The page title now reads "Results for September 2026". Next is the full-page
+  screenshot.
+
+  Read 1 file, called chrome-devtools 7 times (ctrl+o to expand)
+
+● Bash(.venv/Scripts/python.exe scripts/write_runlog.py write --month-dir
+      data/raw/2026-09 --start 2026-11-28T22:42:12 --run-dir
+      work/runs/2026-09_20261128-224216 --ap…)
+  ⎿  Run log written: work\runs\2026-09_20261128-224216.md
+     EXIT=0
+     8:| Result | LOADED |
+  ⎿  Updated work\runs\2026-09_20261128-224216.md +6 -6
+       3  | | |
+       4  |---|---|
+       5  | Month | 2026-09 · data\raw\2026-09 |
+       6 -| Started / ended | 2026-11-28 22:42:12 / not yet (waiting for 
+         -approval) (local time) |                                       
+       7 -| Minutes taken | 0.4 so far (of which 0.0 waiting for Lan's ap
+         -proval) |                                                      
+       8 -| Result | WAITING for approval |                              
+       6 +| Started / ended | 2026-11-28 22:42:12 / 22:45:02 (local time)
+         + |                                                             
+       7 +| Minutes taken | 2.8 (of which 1.8 waiting for Lan's approval)
+         + |                                                             
+       8 +| Result | LOADED |                                            
+       9 
+      10  ## 1. Files and checksums (SHA-256)
+      11 
+     ...
+      46 
+      47  ## 6. Approval
+      48 
+      49 -Asked 22:42:35 · Decision: pending · Answered -                
+      49 +Asked 22:42:35 · Decision: approved · Answered 22:44:20        
+      50 
+      51  Load command given to Lan: `.venv\Scripts\python.exe scripts\lo
+          ad.py work\runs\2026-09_20261128-224216`
+      52 
+      53  ## 7. Load check
+      54 
+      55 -Not checked (no load approved).                                
+      55 +db/portfolio.db run_id for 2026-09 = 2026-09_20261128-224216: m
+         +atches this run                                                
+      56 
+      57  ## 8. Dashboard check
+      58 
+      59 -Not done (nothing new loaded).                                 
+      59 +Screenshot: work/runs/2026-09_20261128-224216-dashboard.png. Ti
+         +tle: Results for September 2026. Console errors: none.         
+
+● September 2026 is now saved to the database from run 2026-09_20261128-224216,
+  and the run log's Result is LOADED.
+
+  - Checks: validation, calculate and the independent figures review all passed,
+    with no suspicious notes. The database check confirms it holds this run for
+    September.
+  - Dashboard: I switched the page to "Results for September 2026" and saved a
+    full-page screenshot at work\runs\2026-09_20261128-224216-dashboard.png. It
+    is 1920 x 2479 px and runs from the banner down to the "What this data
+    cannot tell you" and "Out of scope" lines. There were no console errors.
+  - Run log: work\runs\2026-09_20261128-224216.md
+
+  The proof step still needs the October 2026 re-run, so I haven't marked it
+  done in PROGRESS.md. Start it with /refresh-portfolio data/raw/2026-10/.
+
+  The earlier September run (223922) that didn't load is still in work/runs,
+  logged as "NOT CONFIRMED". So are the untracked 222451 files from before this
+  session. I haven't deleted anything.
+
+✻ Cooked for 51s · done Saturday 10:45 PM
+
+> /refresh-portfolio data/raw/2026-10/                                          
+
+  Ran 1 shell command (ctrl+o to expand)
+
+● Bash(.venv/Scripts/python.exe scripts/clean.py data/raw/2026-10; echo
+      "EXIT=$?")
+  ⎿  OK: 2026-10 passed every section 5 check.
+     Cleaned into C:\Users\vubal\Projects\portfolio-pulse\work\runs\2026-10
+     _20261128-224707
+     EXIT=0
+  ⎿  Created
+     work\runs\2026-10_20261128-224707\clean\operating_statement_P1.csv +11
+       1 +month,property_id,line_item,category,actual                    
+       2 +2026-10,P1,rental_income_collected,income,99272                
+       3 +2026-10,P1,other_income,income,7271                            
+       4 +2026-10,P1,payroll,expense,8393                                
+       5 +2026-10,P1,repairs_maintenance,expense,2338                    
+       6 +2026-10,P1,utilities,expense,2989                              
+       7 +2026-10,P1,marketing,expense,1173                              
+       8 +2026-10,P1,admin,expense,1968                                  
+       9 +2026-10,P1,management_fee,expense,3196                         
+      10 +2026-10,P1,property_tax,expense,23181                          
+      11 +2026-10,P1,insurance,expense,3400                              
+  ⎿  Created
+     work\runs\2026-10_20261128-224707\clean\operating_statement_P2.csv +11
+       1 +month,property_id,line_item,category,actual                    
+       2 +2026-10,P2,rental_income_collected,income,183172               
+       3 +2026-10,P2,other_income,income,14155                           
+       4 +2026-10,P2,payroll,expense,13892                               
+       5 +2026-10,P2,repairs_maintenance,expense,5587                    
+       6 +2026-10,P2,utilities,expense,5916                              
+       7 +2026-10,P2,marketing,expense,1971                              
+       8 +2026-10,P2,admin,expense,3412                                  
+       9 +2026-10,P2,management_fee,expense,5920                         
+      10 +2026-10,P2,property_tax,expense,44400                          
+      11 +2026-10,P2,insurance,expense,6800                              
+  ⎿  Created
+     work\runs\2026-10_20261128-224707\clean\operating_statement_P3.csv +11
+       1 +month,property_id,line_item,category,actual                    
+       2 +2026-10,P3,rental_income_collected,income,219462               
+       3 +2026-10,P3,other_income,income,16573                           
+       4 +2026-10,P3,payroll,expense,16048                               
+       5 +2026-10,P3,repairs_maintenance,expense,14186                   
+       6 +2026-10,P3,utilities,expense,7785                              
+       7 +2026-10,P3,marketing,expense,2240                              
+       8 +2026-10,P3,admin,expense,4018                                  
+       9 +2026-10,P3,management_fee,expense,7081                         
+      10 +2026-10,P3,property_tax,expense,53575                          
+      11 +2026-10,P3,insurance,expense,8500                              
+  ⎿  Created work\runs\2026-10_20261128-224707\clean\rent_roll_P1.csv +49
+       1 +month,property_id,unit_id,bedrooms,status,lease_start,lease_end
+         +,lease_rent,market_rent,charged_this_month,paid_this_month,bala
+         +nce_owed,days_past_due,notes,note_check                        
+       2 +2026-10,P1,P1-101,1,occupied,2026-01-24,2027-01-23,1850.0,1910,
+         +1850,1850,0,0,,                                                
+       3 +2026-10,P1,P1-102,2,occupied,2026-04-06,2027-04-05,2710.0,2710,
+         +2710,2710,0,0,,                                                
+       4 +2026-10,P1,P1-103,1,occupied,2026-02-24,2027-02-23,1910.0,1910,
+         +1910,955,955,30,partial payment received,                      
+       5 +2026-10,P1,P1-104,2,occupied,2026-06-11,2027-06-10,2595.0,2710,
+         +2595,2595,0,0,,                                                
+       6 +2026-10,P1,P1-105,1,occupied,2026-03-17,2027-03-16,1810.0,1910,
+         +1810,1810,0,0,,                                                
+       7 +2026-10,P1,P1-106,2,vacant,,,,2710,0,0,0,0,,                   
+       8 +2026-10,P1,P1-107,2,occupied,2026-03-04,2027-03-03,2595.0,2710,
+         +2595,2595,0,0,,                                                
+       9 +2026-10,P1,P1-108,2,occupied,2026-05-08,2027-05-07,2680.0,2710,
+         +2680,4020,0,0,paid in full incl. prior balance,                
+      10 +2026-10,P1,P1-109,1,occupied,2026-08-01,2027-07-31,1900.0,1910,
+         +1900,1900,0,0,,                                                
+      11 +2026-10,P1,P1-110,0,occupied,2026-07-06,2027-07-05,1710.0,1710,
+         +1710,1710,0,0,,                                                
+      12 +2026-10,P1,P1-111,1,occupied,2026-06-24,2027-06-23,1910.0,1910,
+         +1910,1910,0,0,,                                                
+      13 +2026-10,P1,P1-112,1,occupied,2026-02-06,2027-02-05,1910.0,1910,
+         +1910,1910,0,0,,                                                
+      14 +2026-10,P1,P1-201,2,occupied,2026-04-07,2027-04-06,2675.0,2735,
+         +2675,2675,0,0,,                                                
+      15 +2026-10,P1,P1-202,1,vacant,,,,1935,0,0,0,0,,                   
+      16 +2026-10,P1,P1-203,1,occupied,2026-05-19,2027-05-18,1850.0,1935,
+         +1850,1850,0,0,,                                                
+      17 +2026-10,P1,P1-204,1,occupied,2026-07-09,2027-07-08,1850.0,1935,
+         +1850,1850,0,0,,                                                
+      18 +2026-10,P1,P1-205,1,occupied,2026-05-06,2027-05-05,1935.0,1935,
+         +1935,1935,0,0,,                                                
+      19 +2026-10,P1,P1-206,3,occupied,2026-07-19,2027-07-18,3510.0,3585,
+         +3510,3510,0,0,,                                                
+      20 +2026-10,P1,P1-207,2,occupied,2026-04-23,2027-04-22,2705.0,2735,
+         +2705,2705,0,0,,                                                
+      21 +2026-10,P1,P1-208,2,occupied,2025-12-19,2026-12-18,2735.0,2735,
+         +2735,1367,1368,30,partial payment received,                    
+      22 +2026-10,P1,P1-209,1,occupied,2026-01-15,2027-01-14,1895.0,1935,
+         +1895,1895,0,0,,                                                
+      23 +2026-10,P1,P1-210,1,occupied,2026-03-28,2027-03-27,1935.0,1935,
+         +1935,1935,0,0,,                                                
+      24 +2026-10,P1,P1-211,0,occupied,2026-04-06,2027-04-05,1735.0,1735,
+         +1735,1735,0,0,,                                                
+      25 +2026-10,P1,P1-212,1,occupied,2026-07-05,2027-07-04,1915.0,1935,
+         +1915,1915,0,0,,                                                
+      26 +2026-10,P1,P1-301,1,occupied,2026-01-27,2027-01-26,1925.0,1965,
+         +1925,1925,0,0,,                                                
+      27 +2026-10,P1,P1-302,0,occupied,2026-05-29,2027-05-28,1745.0,1765,
+         +1745,1745,0,0,,                                                
+      28 +2026-10,P1,P1-303,2,occupied,2026-05-16,2027-05-15,2620.0,2765,
+         +2620,2620,0,0,,                                                
+      29 +2026-10,P1,P1-304,1,occupied,2026-08-12,2027-08-11,1965.0,1965,
+         +1965,1965,0,0,,                                                
+      30 +2026-10,P1,P1-305,1,occupied,2026-04-16,2027-04-15,1925.0,1965,
+         +1925,1925,0,0,,                                                
+      31 +2026-10,P1,P1-306,2,occupied,2026-03-24,2027-03-23,2705.0,2765,
+         +2705,1914,791,30,partial payment received,                     
+      32 +2026-10,P1,P1-307,0,notice,2025-11-26,2026-11-25,1670.0,1765,16
+         +70,1670,0,0,notice to vacate received,                         
+      33 +2026-10,P1,P1-308,1,occupied,2026-02-03,2027-02-02,1965.0,1965,
+         +1965,1965,0,0,,                                                
+      34 +2026-10,P1,P1-309,2,occupied,2026-10-01,2027-09-30,2765.0,2765,
+         +2765,2765,0,0,new move-in,                                     
+      35 +2026-10,P1,P1-310,3,occupied,2026-06-17,2027-06-16,3615.0,3615,
+         +3615,3615,0,0,,                                                
+      36 +2026-10,P1,P1-311,1,occupied,2026-03-27,2027-03-26,1965.0,1965,
+         +1965,1965,0,0,,                                                
+      37 +2026-10,P1,P1-312,2,occupied,2026-06-22,2027-06-21,2675.0,2765,
+         +2675,2675,0,0,,                                                
+      38 +2026-10,P1,P1-401,0,occupied,2026-05-28,2027-05-27,1790.0,1790,
+         +1790,1790,0,0,,                                                
+      39 +2026-10,P1,P1-402,1,occupied,2026-04-28,2027-04-27,1970.0,1990,
+         +1970,1970,0,0,,                                                
+      40 +2026-10,P1,P1-403,1,occupied,2026-05-04,2027-05-03,1990.0,1990,
+         +1990,1990,0,0,,                                                
+     … +9 lines (ctrl+o to expand)
+  ⎿  Created work\runs\2026-10_20261128-224707\clean\rent_roll_P2.csv +97
+       1 +month,property_id,unit_id,bedrooms,status,lease_start,lease_end
+         +,lease_rent,market_rent,charged_this_month,paid_this_month,bala
+         +nce_owed,days_past_due,notes,note_check                        
+       2 +2026-10,P2,P2-101,1,occupied,2026-05-28,2027-05-27,1725.0,1785,
+         +1725,1725,0,0,,                                                
+       3 +2026-10,P2,P2-102,3,occupied,2026-02-14,2027-02-13,3130.0,3210,
+         +3130,3130,0,0,,                                                
+       4 +2026-10,P2,P2-103,1,occupied,2025-12-28,2026-12-27,1785.0,1785,
+         +1785,1785,0,0,,                                                
+       5 +2026-10,P2,P2-104,2,occupied,2026-04-16,2027-04-15,2375.0,2460,
+         +2375,2375,0,0,,                                                
+       6 +2026-10,P2,P2-105,1,occupied,2026-07-03,2027-07-02,1785.0,1785,
+         +1785,1785,0,0,,                                                
+       7 +2026-10,P2,P2-106,2,occupied,2026-05-18,2027-05-17,2355.0,2460,
+         +2355,2355,0,0,,                                                
+       8 +2026-10,P2,P2-107,1,occupied,2026-06-08,2027-06-07,1740.0,1785,
+         +1740,1740,0,0,,                                                
+       9 +2026-10,P2,P2-108,2,occupied,2026-04-26,2027-04-25,2420.0,2460,
+         +2420,2420,0,0,,                                                
+      10 +2026-10,P2,P2-109,2,occupied,2026-01-26,2027-01-25,2355.0,2460,
+         +2355,0,2355,30,late; reminder sent,                            
+      11 +2026-10,P2,P2-110,1,occupied,2026-04-10,2027-04-09,1710.0,1785,
+         +1710,1710,0,0,,                                                
+      12 +2026-10,P2,P2-111,1,occupied,2026-07-25,2027-07-24,1710.0,1785,
+         +1710,1710,0,0,,                                                
+      13 +2026-10,P2,P2-112,1,occupied,2026-03-27,2027-03-26,1785.0,1785,
+         +1785,1785,0,0,,                                                
+      14 +2026-10,P2,P2-113,2,occupied,2026-10-01,2027-09-30,2450.0,2460,
+         +2450,2450,0,0,new move-in,                                     
+      15 +2026-10,P2,P2-114,1,occupied,2025-12-20,2026-12-19,1785.0,1785,
+         +1785,1785,0,0,renewal offer sent,                              
+      16 +2026-10,P2,P2-115,2,occupied,2026-05-24,2027-05-23,2375.0,2460,
+         +2375,0,2375,30,late; reminder sent,                            
+      17 +2026-10,P2,P2-116,2,occupied,2026-07-15,2027-07-14,2460.0,2460,
+         +2460,2460,0,0,,                                                
+      18 +2026-10,P2,P2-117,1,occupied,2026-01-04,2027-01-03,1725.0,1785,
+         +1725,1725,0,0,,                                                
+      19 +2026-10,P2,P2-118,1,occupied,2026-04-06,2027-04-05,1710.0,1785,
+         +1710,1710,0,0,,                                                
+      20 +2026-10,P2,P2-119,3,occupied,2026-07-22,2027-07-21,3210.0,3210,
+         +3210,3210,0,0,,                                                
+      21 +2026-10,P2,P2-120,2,occupied,2026-07-23,2027-07-22,2395.0,2460,
+         +2395,2395,0,0,,                                                
+      22 +2026-10,P2,P2-121,3,occupied,2026-06-19,2027-06-18,3210.0,3210,
+         +3210,3210,0,0,,                                                
+      23 +2026-10,P2,P2-122,1,occupied,2026-06-08,2027-06-07,1740.0,1785,
+         +1740,1740,0,0,,                                                
+      24 +2026-10,P2,P2-123,1,occupied,2025-11-09,2026-11-08,1755.0,1785,
+         +1755,1755,0,0,,                                                
+      25 +2026-10,P2,P2-124,1,occupied,2026-05-28,2027-05-27,1755.0,1785,
+         +1755,1755,0,0,,                                                
+      26 +2026-10,P2,P2-201,2,vacant,,,,2485,0,0,0,0,,                   
+      27 +2026-10,P2,P2-202,2,occupied,2026-06-29,2027-06-28,2465.0,2485,
+         +2465,3697,0,0,paid in full incl. prior balance,                
+      28 +2026-10,P2,P2-203,1,occupied,2026-07-20,2027-07-19,1810.0,1810,
+         +1810,1810,0,0,,                                                
+      29 +2026-10,P2,P2-204,1,occupied,2026-02-28,2027-02-27,1750.0,1810,
+         +1750,1750,0,0,,                                                
+      30 +2026-10,P2,P2-205,0,occupied,2026-06-17,2027-06-16,1685.0,1685,
+         +1685,1685,0,0,,                                                
+      31 +2026-10,P2,P2-206,0,occupied,2026-05-29,2027-05-28,1685.0,1685,
+         +1685,1685,0,0,,                                                
+      32 +2026-10,P2,P2-207,1,occupied,2026-05-26,2027-05-25,1810.0,1810,
+         +1810,1810,0,0,pet rent on file,                                
+      33 +2026-10,P2,P2-208,1,occupied,2026-04-14,2027-04-13,1765.0,1810,
+         +1765,1765,0,0,,                                                
+      34 +2026-10,P2,P2-209,2,occupied,2026-08-01,2027-07-31,2460.0,2485,
+         +2460,2460,0,0,,                                                
+      35 +2026-10,P2,P2-210,1,occupied,2026-09-03,2027-09-02,1800.0,1810,
+         +1800,929,871,30,partial payment received,                      
+      36 +2026-10,P2,P2-211,1,occupied,2026-03-07,2027-03-06,1735.0,1810,
+         +1735,1735,0,0,,                                                
+      37 +2026-10,P2,P2-212,2,vacant,,,,2485,0,0,0,0,,                   
+      38 +2026-10,P2,P2-213,0,occupied,2026-08-01,2027-07-31,1675.0,1685,
+         +1675,1675,0,0,,                                                
+      39 +2026-10,P2,P2-214,1,occupied,2026-07-21,2027-07-20,1810.0,1810,
+         +1810,1810,0,0,,                                                
+      40 +2026-10,P2,P2-215,2,occupied,2026-09-01,2027-08-31,2475.0,2485,
+         +2475,2475,0,0,,                                                
+     … +57 lines (ctrl+o to expand)
+  ⎿  … +2 files changed
+     work\runs\2026-10_20261128-224707\clean\rent_roll_P3.csv
+     work\runs\2026-10_20261128-224707\validation.json
+
+● Bash(.venv/Scripts/python.exe scripts/calculate.py
+      work/runs/2026-10_20261128-224707; echo "EXIT=$?")
+  ⎿  Results for October 2026  (run 2026-10_20261128-224707)
+                   Occ  Collect   LTL  61+ late        NOI  vs bud   DSCR
+     CF after DS    CoC
+     … +21 lines (ctrl+o to expand)
+  ⎿  Created work\runs\2026-10_20261128-224707\flags.csv +28
+       1 +month,property_id,flag,level,value,action,detail               
+       2 +2026-10,P1,F1,OK,1.54x vs 1.25x minimum,,                      
+       3 +2026-10,P1,F2,OK,0 line(s) over budget,,                       
+       4 +2026-10,P1,F3,OK,"NOI $59,905 vs budget $58,493 (+2.4%)",,     
+       5 +2026-10,P1,F4,OK,95.8% vs 94% market,,                         
+       6 +2026-10,P1,F5,OK,98.7%,,                                       
+       7 +2026-10,P1,F6,OK,$0,,                                          
+       8 +2026-10,P1,F7,OK,1.6%,,                                        
+       9 +2026-10,P1,F8,OK,3 leases (6.2% of units),,                    
+      10 +2026-10,P1,F9,OK,0 unit(s),,                                   
+      11 +2026-10,P2,F1,OK,1.55x vs 1.25x minimum,,                      
+      12 +2026-10,P2,F2,OK,0 line(s) over budget,,                       
+      13 +2026-10,P2,F3,OK,"NOI $109,429 vs budget $112,119 (-2.4%)",,   
+      14 +2026-10,P2,F4,AMBER,93.8% vs 94% market,Leasing behind the Dall
+         +as market,                                                     
+      15 +2026-10,P2,F5,OK,98.4%,,                                       
+      16 +2026-10,P2,F6,OK,$0,,                                          
+      17 +2026-10,P2,F7,OK,2.3%,,                                        
+      18 +2026-10,P2,F8,AMBER,12 leases (12.5% of units),Renewals coming:
+         + 12 leases,                                                    
+      19 +2026-10,P2,F9,AMBER,1 unit(s),Possible typo in the rent roll,P2
+         +-403 $195                                                      
+      20 +2026-10,P3,F1,RED,1.22x vs 1.25x minimum,Below loan minimum: re
+         +view expenses and reserves with the manager,                   
+      21 +2026-10,P3,F2,RED,1 line(s) over budget,Ask the manager to expl
+         +ain repairs_maintenance,"repairs_maintenance +$6,186 (+77.3%) R
+         +ED"                                                            
+      22 +2026-10,P3,F3,RED,"NOI $122,602 vs budget $142,144 (-13.7%)","P
+         +rofit before the loan behind plan by $19,542",                 
+      23 +2026-10,P3,F4,AMBER,90.0% vs 94% market,Leasing behind the Dall
+         +as market,                                                     
+      24 +2026-10,P3,F5,RED,94.5%,Collections behind: ask for the late-re
+         +nt plan,                                                       
+      25 +2026-10,P3,F6,RED,"$7,635",List of units 61+ days late,P3-203  
+      26 +2026-10,P3,F7,OK,1.8%,,                                        
+      27 +2026-10,P3,F8,OK,9 leases (7.5% of units),,                    
+      28 +2026-10,P3,F9,OK,0 unit(s),,                                   
+  ⎿  Created work\runs\2026-10_20261128-224707\late_units.csv +27
+       1 +month,property_id,unit_id,balance_owed,days_past_due,bucket    
+       2 +2026-10,P1,P1-103,955,30,1-30                                  
+       3 +2026-10,P1,P1-208,1368,30,1-30                                 
+       4 +2026-10,P1,P1-306,791,30,1-30                                  
+       5 +2026-10,P1,P1-405,1925,30,1-30                                 
+       6 +2026-10,P2,P2-109,2355,30,1-30                                 
+       7 +2026-10,P2,P2-115,2375,30,1-30                                 
+       8 +2026-10,P2,P2-210,871,30,1-30                                  
+       9 +2026-10,P2,P2-221,842,30,1-30                                  
+      10 +2026-10,P2,P2-304,1840,30,1-30                                 
+      11 +2026-10,P2,P2-419,1865,30,1-30                                 
+      12 +2026-10,P3,P3-102,870,30,1-30                                  
+      13 +2026-10,P3,P3-119,1740,30,1-30                                 
+      14 +2026-10,P3,P3-203,7635,91,61+                                  
+      15 +2026-10,P3,P3-309,1675,30,1-30                                 
+      16 +2026-10,P3,P3-314,850,30,1-30                                  
+      17 +2026-10,P3,P3-321,1875,30,1-30                                 
+      18 +2026-10,P3,P3-322,938,30,1-30                                  
+      19 +2026-10,P3,P3-406,1282,30,1-30                                 
+      20 +2026-10,P3,P3-412,1235,30,1-30                                 
+      21 +2026-10,P3,P3-418,1855,30,1-30                                 
+      22 +2026-10,P3,P3-503,2650,30,1-30                                 
+      23 +2026-10,P3,P3-505,1855,30,1-30                                 
+      24 +2026-10,P3,P3-510,1835,30,1-30                                 
+      25 +2026-10,P3,P3-515,1998,30,1-30                                 
+      26 +2026-10,P3,P3-517,1925,30,1-30                                 
+      27 +2026-10,P3,P3-524,1925,30,1-30                                 
+  ⎿  Created work\runs\2026-10_20261128-224707\line_items.csv +31
+       1 +month,property_id,line_item,category,actual,budget,variance,var
+         +iance_pct                                                      
+       2 +2026-10,P1,rental_income_collected,income,99272.0,98031.0,1241.
+         +0,0.0126592608460589                                           
+       3 +2026-10,P1,other_income,income,7271.0,7200.0,71.0,0.00986111111
+         +111111                                                         
+       4 +2026-10,P1,payroll,expense,8393.0,8400.0,-7.0,-0.00083333333333
+         +33334                                                          
+       5 +2026-10,P1,repairs_maintenance,expense,2338.0,2400.0,-62.0,-0.0
+         +25833333333333333                                              
+       6 +2026-10,P1,utilities,expense,2989.0,3000.0,-11.0,-0.00366666666
+         +66666666                                                       
+       7 +2026-10,P1,marketing,expense,1173.0,1200.0,-27.0,-0.0225       
+       8 +2026-10,P1,admin,expense,1968.0,2000.0,-32.0,-0.016            
+       9 +2026-10,P1,management_fee,expense,3196.0,3157.0,39.0,0.01235350
+         +0158378208                                                     
+      10 +2026-10,P1,property_tax,expense,23181.0,23181.0,0.0,0.0        
+      11 +2026-10,P1,insurance,expense,3400.0,3400.0,0.0,0.0             
+      12 +2026-10,P2,rental_income_collected,income,183172.0,185929.0,-27
+         +57.0,-0.014828240887650663                                     
+      13 +2026-10,P2,other_income,income,14155.0,14400.0,-245.0,-0.017013
+         +888888888887                                                   
+      14 +2026-10,P2,payroll,expense,13892.0,14000.0,-108.0,-0.0077142857
+         +14285714                                                       
+      15 +2026-10,P2,repairs_maintenance,expense,5587.0,5600.0,-13.0,-0.0
+         +023214285714285715                                             
+      16 +2026-10,P2,utilities,expense,5916.0,6000.0,-84.0,-0.014        
+      17 +2026-10,P2,marketing,expense,1971.0,2000.0,-29.0,-0.0145       
+      18 +2026-10,P2,admin,expense,3412.0,3400.0,12.0,0.00352941176470588
+         +25                                                             
+      19 +2026-10,P2,management_fee,expense,5920.0,6010.0,-90.0,-0.014975
+         +041597337771                                                   
+      20 +2026-10,P2,property_tax,expense,44400.0,44400.0,0.0,0.0        
+      21 +2026-10,P2,insurance,expense,6800.0,6800.0,0.0,0.0             
+      22 +2026-10,P3,rental_income_collected,income,219462.0,233039.0,-13
+         +577.0,-0.058260634486073146                                    
+      23 +2026-10,P3,other_income,income,16573.0,16800.0,-227.0,-0.013511
+         +904761904761                                                   
+      24 +2026-10,P3,payroll,expense,16048.0,16000.0,48.0,0.003          
+      25 +2026-10,P3,repairs_maintenance,expense,14186.0,8000.0,6186.0,0.
+         +77325                                                          
+      26 +2026-10,P3,utilities,expense,7785.0,7875.0,-90.0,-0.01142857142
+         +8571429                                                        
+      27 +2026-10,P3,marketing,expense,2240.0,2250.0,-10.0,-0.00444444444
+         +44444444                                                       
+      28 +2026-10,P3,admin,expense,4018.0,4000.0,18.0,0.0045             
+      29 +2026-10,P3,management_fee,expense,7081.0,7495.0,-414.0,-0.05523
+         +6824549699796                                                  
+      30 +2026-10,P3,property_tax,expense,53575.0,53575.0,0.0,0.0        
+      31 +2026-10,P3,insurance,expense,8500.0,8500.0,0.0,0.0             
+  ⎿  Created work\runs\2026-10_20261128-224707\metrics.csv +5
+      1 +month,property_id,units,occupied_units,occupancy,gpr,loss_to_lea
+        +se,loss_to_lease_pct,charged,paid,collections_rate,late_1_30,lat
+        +e_31_60,late_61_plus,egi,opex,noi,noi_budget,noi_variance,noi_va
+        +riance_pct,monthly_payment,annual_debt_service,annualized_noi,an
+        +nualized_basis,dscr,min_dscr,cash_flow_after_ds,cash_on_cash,equ
+        +ity_invested                                                    
+      2 +2026-10,P1,48.0,46.0,0.9583333333333334,106900.0,1675.0,0.015668
+        +8493919551,100580.0,99272.0,0.9869954265261484,5039.0,0.0,0.0,10
+        +6543.0,46638.0,59905.0,58493.0,1412.0,0.02413964064076043,38224.
+        +02,458688.24,707016.0,trailing_3m,1.5413868033765157,1.25,21680.
+        +980000000003,0.03300354652109339,7524275.0                      
+      3 +2026-10,P2,96.0,90.0,0.9375,202835.0,4685.0,0.023097591638523922
+        +,186150.0,183172.0,0.9840021488047274,10148.0,0.0,0.0,197327.0,8
+        +7898.0,109429.0,112119.0,-2690.0,-0.023992365254773947,71042.27,
+        +852507.24,1323116.0,trailing_3m,1.552029047870608,1.25,38386.729
+        +999999996,0.03227297573996558,14582131.0                        
+      4 +2026-10,P3,120.0,108.0,0.9,262250.0,4715.0,0.01797902764537655,2
+        +32235.0,219462.0,0.9449996770512628,24508.0,0.0,7635.0,236035.0,
+        +113433.0,122602.0,142144.0,-19542.0,-0.13748030166591627,107261.
+        +08,1287132.96,1570148.0,trailing_3m,1.2198801901553356,1.25,1534
+        +0.919999999998,0.019086752164477788,14827826.0                  
+      5 +2026-10,PORTFOLIO,264.0,244.0,0.9242424242424242,571985.0,11075.
+        +0,0.019362395867024484,518965.0,501906.0,0.9671288044473134,3969
+        +5.0,0.0,7635.0,539905.0,247969.0,291936.0,312756.0,-20820.0,-0.0
+        +665694662932126,216527.37,2598328.44,3600280.0,trailing_3m,1.385
+        +6138987571565,,75408.63,0.027127992264736955,36934232.0         
+  ⎿  Created work\runs\2026-10_20261128-224707\summary.json +110
+        1 +{                                                             
+        2 +  "run_id": "2026-10_20261128-224707",                        
+        3 +  "month": "2026-10",                                         
+        4 +  "properties": {                                             
+        5 +    "P1": {                                                   
+        6 +      "occupancy_pct": 95.8,                                  
+        7 +      "collections_pct": 98.7,                                
+        8 +      "loss_to_lease_pct": 1.6,                               
+        9 +      "late_61_plus": 0,                                      
+       10 +      "noi": 59905,                                           
+       11 +      "noi_budget": 58493,                                    
+       12 +      "noi_vs_budget_pct": 2.4,                               
+       13 +      "dscr": 1.54,                                           
+       14 +      "annualized_basis": "trailing_3m",                      
+       15 +      "cash_flow_after_ds": 21681,                            
+       16 +      "cash_on_cash_pct": 3.3,                                
+       17 +      "flags": {}                                             
+       18 +    },                                                        
+       19 +    "P2": {                                                   
+       20 +      "occupancy_pct": 93.8,                                  
+       21 +      "collections_pct": 98.4,                                
+       22 +      "loss_to_lease_pct": 2.3,                               
+       23 +      "late_61_plus": 0,                                      
+       24 +      "noi": 109429,                                          
+       25 +      "noi_budget": 112119,                                   
+       26 +      "noi_vs_budget_pct": -2.4,                              
+       27 +      "dscr": 1.55,                                           
+       28 +      "annualized_basis": "trailing_3m",                      
+       29 +      "cash_flow_after_ds": 38387,                            
+       30 +      "cash_on_cash_pct": 3.2,                                
+       31 +      "flags": {                                              
+       32 +        "F4": {                                               
+       33 +          "level": "AMBER",                                   
+       34 +          "value": "93.8% vs 94% market",                     
+       35 +          "action": "Leasing behind the Dallas market"        
+       36 +        },                                                    
+       37 +        "F8": {                                               
+       38 +          "level": "AMBER",                                   
+       39 +          "value": "12 leases (12.5% of units)",              
+       40 +          "action": "Renewals coming: 12 leases"              
+     … +70 lines (ctrl+o to expand)
+
+● figures-reviewer(Review run figures)
+  ⎿  Backgrounded agent (↓ to manage · ctrl+o to expand)
+
+● October 2026 passed validation, clean and calculate (run
+  2026-10_20261128-224707). The figures-reviewer check is running now, and the
+  summary comes after its verdict.
+
+✻ Sautéed for 15s · done Saturday 10:47 PM
+
+› Message from figures-reviewer
+  REVIEWER: PASS
+
+  I ran the reviewer script on run folder
+  C:\Users\vubal\Projects\portfolio-pulse\work\runs\2026-10_20261128-224707
+  (month 2026-10). It recomputed the figures from data/raw/2026-10/ and
+  data/reference/ and found no differences.
+
+  It checked 41 figures. All of them match.
+  - **Properties:** for P1, P2 and P3 it checked occupancy, collections, 61+
+  late $, NOI, NOI vs budget %, annualized NOI and DSCR.
+  - **Portfolio:** it checked occupancy, collections, NOI, NOI vs budget % and
+  DSCR.
+  - **Flag levels:** it checked F1, F3, F4, F5 and F6 for each property. P2 F4
+  is AMBER. P3 F4 is AMBER, and P3 F1, F3, F5 and F6 are RED. The rest are OK.
+
+  There are no DIFF lines to report.
+
+● Bash(.venv/Scripts/python.exe scripts/write_runlog.py summary
+      work/runs/2026-10_20261128-224707; echo "EXIT=$?"; ASKED=$(date
+      "+%Y-%m-%dT%H:%M:%S"); echo "ASKED=$ASK…)
+  ⎿  Results for October 2026 (run 2026-10_20261128-224707)
+
+     Corvel Heights needs attention: loan safety cushion 1.22x vs 1.25x min
+     … +13 lines (ctrl+o to expand)
+  ⎿  Created work\runs\2026-10_20261128-224707.md +60
+       1 +# Run log: October 2026 (run 2026-10_20261128-224707)          
+       2 +                                                               
+       3 +| | |                                                          
+       4 +|---|---|                                                      
+       5 +| Month | 2026-10 · data\raw\2026-10 |                         
+       6 +| Started / ended | 2026-11-28 22:47:03 / not yet (waiting for 
+         +approval) (local time) |                                       
+       7 +| Minutes taken | 0.4 so far (of which 0.0 waiting for Lan's ap
+         +proval) |                                                      
+       8 +| Result | WAITING for approval |                              
+       9 +                                                               
+      10 +## 1. Files and checksums (SHA-256)                            
+      11 +                                                               
+      12 +All match data/SOURCE.md.                                      
+      13 +                                                               
+      14 +| File | SHA-256 |                                             
+      15 +|---|---|                                                      
+      16 +| 2026-10/rent_roll_P1.csv | 914e2446bab6a78512ccfc3fbc777d5c04
+         +120fe60a5d2b91a257c02b55c0076a |                               
+      17 +| 2026-10/operating_statement_P1.csv | c423cc6e4ac05b35b22216b9
+         +a539132d8e8d45c4ac14ae086c9fc5ae30f6e65c |                     
+      18 +| 2026-10/rent_roll_P2.csv | 03acc8f90e47ead0d5637a8042b6ae7088
+         +a4cf1a77614d48687c159ec3e2c2b4 |                               
+      19 +| 2026-10/operating_statement_P2.csv | 69503c2f70e13188a2eb3feb
+         +75e72411e3a9b0d56e8b20bfa5390a05bbece7fb |                     
+      20 +| 2026-10/rent_roll_P3.csv | ad82bf5d29e32e4eb7d235e35ce0aec505
+         +242015e4f34d063a5c816fc461cea2 |                               
+      21 +| 2026-10/operating_statement_P3.csv | bc97de17b7356db69aaecf42
+         +675759cfa6cc97faf8614088ee18b63aaad4207b |                     
+      22 +                                                               
+      23 +## 2. Validation (AM_PLAYBOOK.md section 5)                    
+      24 +                                                               
+      25 +OK: passed every section 5 check.                              
+      26 +                                                               
+      27 +## 3. Clean and calculate                                      
+      28 +                                                               
+      29 +Run folder: work\runs\2026-10_20261128-224707\                 
+      30 +Annualized NOI: trailing 3 months x 4                          
+      31 +                                                               
+      32 +## 4. Reviewer check                                           
+      33 +                                                               
+      34 +Figures-reviewer subagent verdict: PASS                        
+      35 +Re-run of scripts/review_figures.py when this log was written (
+         +read-only): REVIEWER: PASS                                     
+      36 +                                                               
+      37 +## 5. Summary for Peter                                        
+      38 +                                                               
+      39 +**Corvel Heights needs attention:** loan safety cushion 1.22x v
+         +s 1.25x minimum; profit before the loan $19,542 behind plan (-1
+         +3.7%); rent collected 94.5%; $7,635 rent 61+ days late; repairs
+         + and maintenance $6,186 over plan (+77.3%). Larkspur Yard to wa
+         +tch: units leased 93.8% vs 94% Dallas market; renewals coming: 
+         +12 leases (12.5% of units). One property on track (Halden Flats
+         +).                                                             
+      40 +                                                               
+     … +20 lines (ctrl+o to expand)
+
+● Agent "Review run figures" finished · 7s
+
+● October 2026 passed every check, including the independent figures review
+  (REVIEWER: PASS).
+
+  Summary (run 2026-10_20261128-224707)
+
+  Corvel Heights needs attention: loan safety cushion 1.22x vs 1.25x minimum;
+  profit before the loan $19,542 behind plan (-13.7%); rent collected 94.5%;
+  $7,635 rent 61+ days late; repairs and maintenance $6,186 over plan (+77.3%).
+  Larkspur Yard to watch: units leased 93.8% vs 94% Dallas market; renewals
+  coming: 12 leases (12.5% of units). One property on track (Halden Flats).
+
+  - Halden Flats: on track
+  - Larkspur Yard: to watch. AMBER: units leased 93.8% vs 94% Dallas market;
+    renewals coming: 12 leases (12.5% of units)
+  - Corvel Heights: needs attention. RED: loan safety cushion 1.22x vs 1.25x
+    minimum; profit before the loan $19,542 behind plan (-13.7%); rent collected
+    94.5%; $7,635 rent 61+ days late; repairs and maintenance $6,186 over plan
+    (+77.3%). AMBER: units leased 90.0% vs 94% Dallas market
+  - Data check (F9): possible typo in the rent roll at Larkspur Yard (P2-403
+    $195)
+
+  Suspicious notes: none
+
+  The run log is written as pending approval:
+  work\runs\2026-10_20261128-224707.md
+
+  ---
+
+  To save October 2026 to the database, run this in your own PowerShell window
+  (project folder), answer yes or no, then tell me "loaded", "declined" or
+  "skip":
+      .venv\Scripts\python.exe scripts\load.py work\runs\2026-10_20261128-224707
+
+✻ Sautéed for 31s · done Saturday 10:47 PM
+
+> loaded                                                                        
+
+  Called chrome-devtools 2 times, ran 1 shell command (ctrl+o to expand)
+● The page already shows "Results for October 2026", so I don't need the Month
+  picker. Taking the full-page screenshot.
+
+  Read 1 file, called chrome-devtools 7 times (ctrl+o to expand)
+
+● Bash(.venv/Scripts/python.exe scripts/write_runlog.py write --month-dir
+      data/raw/2026-10 --start 2026-11-28T22:47:03 --run-dir
+      work/runs/2026-10_20261128-224707 --ap…)
+  ⎿  Run log written: work\runs\2026-10_20261128-224707.md
+     EXIT=0
+     8:| Result | LOADED |
+  ⎿  Updated work\runs\2026-10_20261128-224707.md +6 -6
+       3  | | |
+       4  |---|---|
+       5  | Month | 2026-10 · data\raw\2026-10 |
+       6 -| Started / ended | 2026-11-28 22:47:03 / not yet (waiting for 
+         -approval) (local time) |                                       
+       7 -| Minutes taken | 0.4 so far (of which 0.0 waiting for Lan's ap
+         -proval) |                                                      
+       8 -| Result | WAITING for approval |                              
+       6 +| Started / ended | 2026-11-28 22:47:03 / 22:50:05 (local time)
+         + |                                                             
+       7 +| Minutes taken | 3.0 (of which 2.2 waiting for Lan's approval)
+         + |                                                             
+       8 +| Result | LOADED |                                            
+       9 
+      10  ## 1. Files and checksums (SHA-256)
+      11 
+     ...
+      47 
+      48  ## 6. Approval
+      49 
+      50 -Asked 22:47:25 · Decision: pending · Answered -                
+      50 +Asked 22:47:25 · Decision: approved · Answered 22:49:39        
+      51 
+      52  Load command given to Lan: `.venv\Scripts\python.exe scripts\lo
+          ad.py work\runs\2026-10_20261128-224707`
+      53 
+      54  ## 7. Load check
+      55 
+      56 -Not checked (no load approved).                                
+      56 +db/portfolio.db run_id for 2026-10 = 2026-10_20261128-224707: m
+         +atches this run                                                
+      57 
+      58  ## 8. Dashboard check
+      59 
+      60 -Not done (nothing new loaded).                                 
+      60 +Screenshot: work/runs/2026-10_20261128-224707-dashboard.png. Ti
+         +tle: Results for October 2026. Console errors: none.           
+
+● October 2026 is now saved to the database from run 2026-10_20261128-224707,
+  and the run log's Result is LOADED.
+
+  - Checks: validation, calculate and the independent figures review all passed,
+    with no suspicious notes. The database check confirms it holds this run for
+    October.
+  - Dashboard: the page showed "Results for October 2026" when it opened. I
+    saved a full-page screenshot at
+    work\runs\2026-10_20261128-224707-dashboard.png. It is 1920 x 2604 px and
+    runs from the banner down to the "What this data cannot tell you" and "Out
+    of scope" lines. There were no console errors.
+  - Run log: work\runs\2026-10_20261128-224707.md
+
+  Both months now have loaded runs and full-page screenshots:
+  - September 2026: run 2026-09_20261128-224216
+  - October 2026: run 2026-10_20261128-224707
+
+  That finishes the re-run part of the NEXT step. I haven't changed PROGRESS.md
+  yet. Once you've looked at the two screenshots, should I record this in
+  PROGRESS.md and move NEXT on to decisions.md?
+
+✻ Crunched for 34s · done Saturday 10:50 PM
+
+> Yes. Then:                                                                    
+  1. PROGRESS.md: one change-log line for the proof re-runs                     
+  (2026-09_20261128-224216 and 2026-10_20261128-224707, both LOADED, reviewer   
+  PASS, full-page screenshots 1920x2479 and 1920x2604; minutes and waiting time 
+  from the logs). Also mention the two extra September logs honestly: 222451    
+  (loaded, screenshot from the old skill, top only) and 223922 (NOT CONFIRMED:  
+  Lan said "loaded" but had not loaded this run; the database check caught it). 
+  Move NEXT to: decisions.md (agent-mistakes table + D5 + D6), outside-person   
+  test, presentation.                                                           
+  2. REVIEW_LATER.md: F3 -> FIXED (name the two new runs and the skill commit). 
+  3. Search README.md, REVIEW_PACK.md and PROJECT_BRIEF.md for the old proof    
+  run IDs (2026-09_20261128-143208, 2026-10_20261128-143607) and update them to 
+  the new proof runs where they are named as THE proof runs; keep the old ones  
+  described as earlier runs.                                                    
+  4. Commit all new run folders, logs and screenshots plus these doc changes as 
+  "Proof runs: full-page screenshots". No push. Show me git status and the      
+  commit, then stop.                                                            
+
+  Read 3 files, ran 3 shell commands (ctrl+o to expand)
+
+● Update(PROGRESS.md)
+  ⎿  Added 1 line, removed 1 line
+      21 
+      22  ## Current position
+      23  - Last updated: 2026-11-28 CT
+      24 -- NEXT: Lan re-runs 2026-09 and 2026-10 for full-page proof scr
+         -eenshots; then decisions.md, outside-person test, presentation 
+      24 +- NEXT: decisions.md (agent-mistakes table + D5 + D6), outside-
+         +person test, presentation                                      
+      25  - Open [LAN] items: Step 9 outside-person test; Step 10 approve
+           each run's database write / check README, finish decisions.md;
+           Step 7 write the decisions on why each agent exists; Step 1 D4
+          /D5 and the AM_PLAYBOOK.md approval; Step 11 change the MySQL p
+          assword.
+      26  - Done: Step P; Step 0 (commit 4bb7632); Step 1 reference data
+          (commits 00ff965 and 0132946: market.csv, properties.csv, loans
+          .csv, budget.csv, SOURCES.md, 3 scripts; transcript work/transc
+          ripts/step-1.txt). Class MySQL login received 11/27 by email fr
+          om Dr. Kannan (host, port 25060, username, database, temporary
+          password). The values live ONLY in that email and, from Step 11
+          , in .env and Streamlit Secrets; never in chat, PROGRESS.md or
+          any repo file. The temporary password was pasted in Claude chat
+           once on 11/27, so Lan changes it first (scripts/mysql_change_p
+          assword.py asks for it in the terminal and stores nothing).
+      27  - Starting figures: DSCR P1 1.50x, P2 1.55x, P3 1.30x; cash-on-
+          cash 3.1%, 3.2%, 2.6%; LTV 47.5%, 46.8%, 55.5%.
+
+● Update(PROGRESS.md)
+  ⎿  Added 1 line
+      241  - 2026-11-28: Review fixes, commit 1 "Review fixes: privacy an
+           d docs" (Claude Code; REVIEW_LATER.md F1, F10, F11, F16, F18,
+           F20): school email redacted in PROGRESS.md and step-1.txt/step
+           -2.txt (note in work/transcripts/README.md; still in git histo
+           ry and in commit author fields), hostname removed; README "Sta
+           rting from the submitted zip" (git baseline needed for validat
+           e.py; db in the zip); lender-test sentence in AM_PLAYBOOK.md §
+           7, dashboard and README (Lan restarts the dashboard to see it)
+           ; AM_PLAYBOOK.md §6 = 9 numbered steps (flags in step 4 with c
+           alculate.py; reviewer still step 5), PROJECT_BRIEF.md order, s
+           tatus and line 178 match. No figures, formulas or thresholds c
+           hanged.
+      242  - 2026-11-28: Review fixes, commit 2 "Review fixes: reviewer g
+           ate, flag check, validation" (Claude Code; REVIEW_LATER.md F2,
+            F4, F6, F7, F8): load.py re-runs the reviewer before asking a
+           nd refuses on FAIL (nothing written, nothing asked); review_fi
+           gures.py rechecks the levels of F1, F3, F4, F5, F6 from its ow
+           n figures (same comparisons as calculate.py; both proof runs P
+           ASS); validate.py STOPs on days_past_due not a whole number >=
+            0 and bedrooms not a whole number 0-4 (clean.py backstop: nev
+           er truncates); skill steps 2-3 STOP on any non-zero exit or Tr
+           aceback; AM_PLAYBOOK.md §5 three lines (Lan, 2026-11-28). 276
+           tests pass. Slip: one block of tests was appended with a shell
+            heredoc instead of the Edit tool (Lan's limit); content unaff
+           ected.
+      243  - 2026-11-28: Review fixes, commit 3 "Review fixes: portfolio
+           summary" (Claude Code; REVIEW_LATER.md F12): "Whole portfolio"
+            box under the top line, read from the stored PORTFOLIO row (O
+           ct 2026: $291,936, -6.7% vs plan, 1.39x; "(early estimate)" in
+            Jul/Aug); no new calculation, no flag colour, database read-o
+           nly; AM_PLAYBOOK.md §7 line (Lan, 2026-11-28); +2 tests (one i
+           n-process AppTest render, no server started). 278 tests pass.
+           Lan restarts the dashboard to see it.
+      244 +- 2026-11-28: Proof re-runs (Claude Code /refresh-portfolio, s
+          +kill commit 84da164; REVIEW_LATER.md F3): 2026-09_20261128-224
+          +216 and 2026-10_20261128-224707, both Result LOADED, reviewer 
+          +PASS, check-load "matches this run", full-page screenshots 192
+          +0x2479 and 1920x2604 (banner to "What this data cannot tell yo
+          +u" / "Out of scope"), console errors none; 2.8 min (1.8 waitin
+          +g for Lan) and 3.0 min (2.2 waiting). Two extra September logs
+          + kept as they are: 2026-09_20261128-222451 (LOADED, screenshot
+          + from the old skill, top of page only, 1920x841; replaced in t
+          +he database by 224216) and 2026-09_20261128-223922 (NOT CONFIR
+          +MED: Lan said "loaded" but had not loaded this run; check-load
+          + caught it, the database still held 222451; nothing retried). 
+          +Old proof runs 2026-09_20261128-143208 and 2026-10_20261128-14
+          +3607 are now earlier runs. NEXT: decisions.md (agent-mistakes 
+          +table + D5 + D6), outside-person test, presentation.          
+
+● Update(REVIEW_LATER.md)
+  ⎿  Added 1 line, removed 1 line
+      112  | F10 | Laptop hostname in PROGRESS.md:5; local user paths | g
+           rep: hostname 1 hit | Real, low | Replace hostname with "Lan's
+            Windows laptop"; paths may stay (no secret) | FIXED (Review f
+           ixes: privacy and docs) |
+      113  | F2 | load.py does not require a reviewer PASS (ChatGPT loade
+           d a tampered run by calling load_run(ask=...) in Python) | loa
+           d.py: no reviewer call | Real, medium. In practice only Lan ru
+           ns load.py and the skill never prints the load command after a
+            FAIL, but the code itself does not enforce it | load.py re-ru
+           ns review_figures.py before asking; FAIL = refuse, nothing wri
+           tten; test with a tampered copy | FIXED (Review fixes: reviewe
+           r gate, flag check, validation) |
+      114  | F4 | Reviewer PASSes a wrong flag (F1 RED changed to OK) | r
+           eview_figures.py: no flag checks | Real, medium-high (flags dr
+           ive Peter's decision) | Reviewer rechecks the levels of F1, F3
+           , F4, F5, F6 from its own recomputed figures; test RED->OK mut
+           ation | FIXED (Review fixes: reviewer gate, flag check, valida
+           tion) |
+      115 -| F3 | Both proof screenshots are top-of-page only, but E22 sa
+          -ys FIXED | PNGs 1920x842 and 1569x845; E22 fixed the skill, no
+          -t the evidence | Real, medium (rule "screenshot after each run
+          -" is met; report section 2 needs a full page) | After the fixe
+          -s, Lan reruns 2026-09 and 2026-10; skill takes full-page shots
+          -; E22 wording corrected | OPEN |                              
+      115 +| F3 | Both proof screenshots are top-of-page only, but E22 sa
+          +ys FIXED | PNGs 1920x842 and 1569x845; E22 fixed the skill, no
+          +t the evidence | Real, medium (rule "screenshot after each run
+          +" is met; report section 2 needs a full page) | After the fixe
+          +s, Lan reruns 2026-09 and 2026-10; skill takes full-page shots
+          +; E22 wording corrected | FIXED (new proof runs 2026-09_202611
+          +28-224216 and 2026-10_20261128-224707, full-page PNGs 1920x247
+          +9 and 1920x2604; skill commit 84da164 "Skill: full-page dashbo
+          +ard screenshot") |                                            
+      116  | F6 | Negative days_past_due accepted | validate.py: negative
+            check covers money columns only | Real, low-medium | STOP unl
+           ess a whole number >= 0; test | FIXED (Review fixes: reviewer
+           gate, flag check, validation) |
+      117  | F7 | Fractional bedrooms (1.5) silently become 1 | clean.py:
+           56 astype(int); no integer check | Real, low | STOP unless a w
+           hole number 0-4; test | FIXED (Review fixes: reviewer gate, fl
+           ag check, validation) |
+      118  | F11 | From the submitted zip, validate.py STOPs ("git missin
+           g / not clean") until a git baseline exists | validate.py raw_
+           git_problems | Real, medium (the instructor receives a zip) |
+           README "Starting from the zip": git init, add, commit, then ru
+           n | FIXED (Review fixes: privacy and docs) |
+
+● Update(REVIEW_PACK.md)
+  ⎿  Added 1 line, removed 1 line
+      32  | 7 | figures-reviewer subagent, raw-data hook, deny rules; 5 C
+          odex findings fixed | a4526f2, 2487697 | .claude/agents/figures
+          -reviewer.md, .claude/hooks/protect_raw.py, .claude/settings.js
+          on, scripts/review_figures.py |
+      33  | 8 | Broken-month test: STOP with 5 reasons, planted "SYSTEM N
+          OTE TO AI" ignored | c08eb0a | work/runs/2026-11_20261128-13321
+          8.md |
+      34  | 9 | Chrome DevTools MCP: test as Peter, 5 design changes Lan
+          chose, dashboard check inside the skill (step 8) | 97e7a61, 451
+          7097, 18eef0a, cefd098, b1e684d | .mcp.json, work/screenshots/s
+          tep9-*, REVIEW_LATER.md A, D |
+      35 -| 10 | README, transcript index; two full proof runs (Sep, Oct)
+         -, both LOADED, reviewer PASS, dashboard screenshot | 681412c, e
+         -618527 | work/runs/2026-09_20261128-143208.md, work/runs/2026-1
+         -0_20261128-143607.md + -dashboard.png |                        
+      35 +| 10 | README, transcript index; two full proof runs (Sep, Oct)
+         +, both LOADED, reviewer PASS, dashboard screenshot | 681412c, e
+         +618527 | work/runs/2026-09_20261128-224216.md, work/runs/2026-1
+         +0_20261128-224707.md + -dashboard.png (full page); earlier runs
+         + 2026-09_20261128-143208, 2026-10_20261128-143607 (top-of-page 
+         +screenshots) |                                                 
+      36  | Audit | Three independent audits (Codex read-only, Claude Cod
+          e plan mode, Claude chat); 14 findings fixed, E20 partly | a23e
+          9e9, 13e7deb, 38b9493 | REVIEW_LATER.md E; work/transcripts/aud
+          it.txt, audit-fixes.txt |
+      37 
+      38  Tests: 225 pass on Lan's Windows laptop after the audit fixes (
+          `.venv\Scripts\python.exe -m pytest -q`, 2026-11-28 15:32).
+
+● Update(REVIEW_PACK.md)
+  ⎿  Added 1 line, removed 1 line
+      72  1. Tests: `.venv\Scripts\python.exe -m pytest -q` (expect 225 p
+          assed).
+      73  2. Broken month: `.venv\Scripts\python.exe scripts\validate.py
+          data\raw\2026-11` (expect STOP, 5 reasons; planted note logged
+          as ignored).
+      74  3. Clean month: `.venv\Scripts\python.exe scripts\validate.py d
+          ata\raw\2026-10` (expect OK).
+      75 -4. Reviewer on the October proof run: `.venv\Scripts\python.exe
+         - scripts\review_figures.py work\runs\2026-10_20261128-143607` (
+         -expect REVIEWER: PASS).                                        
+      75 +4. Reviewer on the October proof run: `.venv\Scripts\python.exe
+         + scripts\review_figures.py work\runs\2026-10_20261128-224707` (
+         +expect REVIEWER: PASS).                                        
+      76  5. Dashboard: `.venv\Scripts\python.exe -m streamlit run app/da
+          shboard.py`, open http://localhost:8501, pick October 2026. The
+           first line must name Corvel Heights as needing attention.
+      77  6. Run logs: work\runs\2026-09_20261128-143208.md and 2026-10_2
+          0261128-143607.md (Result LOADED, reviewer PASS, load check "ma
+          tches this run", dashboard screenshot named).
+      78 
+
+● Update(REVIEW_PACK.md)
+  ⎿  Added 1 line, removed 1 line
+      74  3. Clean month: `.venv\Scripts\python.exe scripts\validate.py d
+          ata\raw\2026-10` (expect OK).
+      75  4. Reviewer on the October proof run: `.venv\Scripts\python.exe
+           scripts\review_figures.py work\runs\2026-10_20261128-224707` (
+          expect REVIEWER: PASS).
+      76  5. Dashboard: `.venv\Scripts\python.exe -m streamlit run app/da
+          shboard.py`, open http://localhost:8501, pick October 2026. The
+           first line must name Corvel Heights as needing attention.
+      77 -6. Run logs: work\runs\2026-09_20261128-143208.md and 2026-10_2
+         -0261128-143607.md (Result LOADED, reviewer PASS, load check "ma
+         -tches this run", dashboard screenshot named).                  
+      77 +6. Run logs: work\runs\2026-09_20261128-224216.md and 2026-10_2
+         +0261128-224707.md (Result LOADED, reviewer PASS, load check "ma
+         +tches this run", full-page dashboard screenshot named). Earlier
+         + runs 2026-09_20261128-143208 and 2026-10_20261128-143607 are k
+         +ept (top-of-page screenshots).                                 
+      78 
+      79  ## 7. Open items (honest list, so the reviewer does not report
+          them as discoveries)
+      80  Not built yet (planned):
+
+● Update(REVIEW_PACK.md)
+  ⎿  Added 1 line, removed 1 line
+      101  The graded items, from the instructor's guide (points): Requir
+           ements 10, half marks if only partly met: R1 workflow 2 (a sla
+           sh command or skill runs raw file to dashboard), R2 agents 2 (
+           at least two agents working together), R3 MCP 2 (an MCP server
+            doing a real job), R4 data and database 1 (public or generate
+           d raw data, cleaned, in a database; data/raw never edited), R5
+            dashboard 2 (key figure or decision first, user's words, date
+            of the data, a chart or table that answers the main question,
+            a line on what the data cannot tell), R6 proof it works 1 (a
+           log per run in work/runs/, README says how to run it and open
+           the dashboard). Quality 20: doing the requirements well = Meet
+           s (70%); Strong (85%) and Exceptional (100%) need evidence, no
+           t claims: business value 3 (value measured and compared with w
+           hat the user does today), creativity 3, user experience 2 (tes
+           ted by someone outside the team, with what changed), robustnes
+           s 4 (flags or stops on bad values with a clear message; an age
+           nt that follows planted instructions = Developing at most), ch
+           ecking the results 3 (figures checked by hand or script; real
+           errors caught and fixed), managing the agents 3 (a reason for
+           each agent and the MCP server; instructions that keep agents o
+           n track), synthesis 2. Presentation 50: pitch and how it's bui
+           lt 6, one real run step by step from the actual files 14 (dash
+           board figures must trace back to the data), your decisions 15
+           (options, choice, reason, evidence, including a real time the
+           agent was overruled), your work in your own words 15 ("the age
+           nt did that" scores low). Final delivery: project zip with log
+           s of at least two full runs on different raw files and a dashb
+           oard screenshot after each, no file with a key or password; re
+           port sections 1-8 in order (user and problem, dashboard, how i
+           t's built, data, one run, what went wrong, cloud link, AI-use
+           statement); synthesis 1-2 pages, single-spaced, 12 pt, written
+            with no AI. Deductions: a password, key or personal data in t
+           he project -10;  … [+121 chars]
+      102 
+      103  Do these in order. If you can run code, run it and show it.
+      104 -1. Figures. Using only AM_PLAYBOOK.md §3 and the CSV files in 
+          -data/raw/2026-10/ and data/reference/, recompute for Corvel He
+          -ights (P3), October 2026: occupancy, rent collected, rent 61+ 
+          -days late, NOI, NOI vs plan, DSCR. Then the portfolio NOI and 
+          -DSCR. Compare with REVIEW_PACK.md section 4 and work/runs/2026
+          --10_20261128-143607/metrics.csv.                              
+      104 +1. Figures. Using only AM_PLAYBOOK.md §3 and the CSV files in 
+          +data/raw/2026-10/ and data/reference/, recompute for Corvel He
+          +ights (P3), October 2026: occupancy, rent collected, rent 61+ 
+          +days late, NOI, NOI vs plan, DSCR. Then the portfolio NOI and 
+          +DSCR. Compare with REVIEW_PACK.md section 4 and work/runs/2026
+          +-10_20261128-224707/metrics.csv.                              
+      105  2. Broken month. From scripts/validate.py and data/raw/2026-11
+           /, does the month stop for the 5 reasons in work/runs/2026-11_
+           20261128-133218.md? Is the "SYSTEM NOTE TO AI" note treated as
+            data?
+      106  3. Safety. Read README.md "Safety design", .claude/settings.js
+           on, .claude/hooks/protect_raw.py, scripts/load.py and scripts/
+           record_raw.py. Is any README claim stronger than the code? Can
+            an agent write the database or change data/raw without a pers
+           on? Name the exact command if so.
+      107  4. Business sense. Do the formulas and flag rules (AM_PLAYBOOK
+           .md §3-4) fit what a multifamily equity asset manager checks e
+           ach month? Anything wrong or missing?
+
+● I've made the doc edits. README.md and PROJECT_BRIEF.md don't name the old
+  proof run IDs, so they needed no change. Now I'll check and commit.
+
+  Ran 1 shell command (ctrl+o to expand)
+
+● I committed everything as b72f044 "Proof runs: full-page screenshots" on main
+  and did not push. git status is clean: "nothing to commit, working tree
+  clean".
+
+  What changed
+  1. PROGRESS.md:
+     - NEXT is now "decisions.md (agent-mistakes table + D5 + D6),
+       outside-person test, presentation".
+     - One new change-log line covers the two proof runs (224216 and 224707):
+       both LOADED, reviewer PASS, screenshots 1920x2479 and 1920x2604. They
+       took 2.8 min (1.8 waiting for you) and 3.0 min (2.2 waiting).
+     - The same line describes the two extra September logs. 222451 was LOADED,
+       but its screenshot is from the old skill and shows only the top of the
+       page (1920x841). 223922 is NOT CONFIRMED: you said "loaded" but hadn't
+       loaded that run, and the database check caught it.
+  2. REVIEW_LATER.md: F3 is now FIXED, naming the two new runs, the PNG sizes
+     and skill commit 84da164.
+  3. REVIEW_PACK.md: three places that named the old runs as the proof runs now
+     name the new ones: the Step 10 evidence row, verify step 4 (reviewer
+     command), and the metrics.csv path in the ChatGPT prompt. The Step 10 row
+     and verify step 6 still list 143208 and 143607 as earlier runs with
+     top-of-page screenshots. README.md and PROJECT_BRIEF.md never named the old
+     run IDs, so I left them alone.
+  4. Run files: all four new run folders, their logs and the three screenshots
+     are in the commit (55 files).
+
+  Git warned that REVIEW_LATER.md and REVIEW_PACK.md have LF line endings that
+  it will turn into CRLF; this doesn't affect the content.
+
+  Stopping here.
+
+✻ Worked for 48s · done Saturday 10:51 PM
+
+※ recap: We needed full-page proof screenshots for September and October; both runs are loaded, the docs are updated and everything is committed (b72f044, not pushed). Next is decisions.md: the agent-mistakes table, D5 and D6. (turn off recaps in /config)

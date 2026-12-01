@@ -1,0 +1,11 @@
+month,property_id,line_item,category,actual
+2026-09,P1,rental_income_collected,income,98460
+2026-09,P1,other_income,income,7263
+2026-09,P1,payroll,expense,8494
+2026-09,P1,repairs_maintenance,expense,3566
+2026-09,P1,utilities,expense,3793
+2026-09,P1,marketing,expense,1180
+2026-09,P1,admin,expense,1959
+2026-09,P1,management_fee,expense,3172
+2026-09,P1,property_tax,expense,23181
+2026-09,P1,insurance,expense,3400

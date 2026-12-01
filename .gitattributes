@@ -1,0 +1,2 @@
+# Raw packages are checksummed in data/SOURCE.md: store them byte-for-byte (no line-ending conversion)
+data/raw/** -text

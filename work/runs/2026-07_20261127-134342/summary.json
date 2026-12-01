@@ -1,0 +1,74 @@
+{
+  "run_id": "2026-07_20261127-134342",
+  "month": "2026-07",
+  "properties": {
+    "P1": {
+      "occupancy_pct": 95.8,
+      "collections_pct": 98.8,
+      "loss_to_lease_pct": 1.8,
+      "late_61_plus": 0,
+      "noi": 57909,
+      "noi_budget": 56893,
+      "noi_vs_budget_pct": 1.8,
+      "dscr": 1.51,
+      "annualized_basis": "early_estimate",
+      "cash_flow_after_ds": 19685,
+      "cash_on_cash_pct": 3.1,
+      "flags": {}
+    },
+    "P2": {
+      "occupancy_pct": 94.8,
+      "collections_pct": 98.7,
+      "loss_to_lease_pct": 1.7,
+      "late_61_plus": 0,
+      "noi": 109310,
+      "noi_budget": 108919,
+      "noi_vs_budget_pct": 0.4,
+      "dscr": 1.54,
+      "annualized_basis": "early_estimate",
+      "cash_flow_after_ds": 38268,
+      "cash_on_cash_pct": 3.1,
+      "flags": {}
+    },
+    "P3": {
+      "occupancy_pct": 93.3,
+      "collections_pct": 98.0,
+      "loss_to_lease_pct": 2.1,
+      "late_61_plus": 0,
+      "noi": 139122,
+      "noi_budget": 137944,
+      "noi_vs_budget_pct": 0.9,
+      "dscr": 1.3,
+      "annualized_basis": "early_estimate",
+      "cash_flow_after_ds": 31861,
+      "cash_on_cash_pct": 2.6,
+      "flags": {
+        "F1": {
+          "level": "AMBER",
+          "value": "1.30x vs 1.25x minimum (early estimate)",
+          "action": "Close to the loan minimum: watch expenses and reserves"
+        },
+        "F4": {
+          "level": "AMBER",
+          "value": "93.3% vs 94% market",
+          "action": "Leasing behind the Dallas market"
+        }
+      }
+    },
+    "PORTFOLIO": {
+      "occupancy_pct": 94.3,
+      "collections_pct": 98.4,
+      "loss_to_lease_pct": 1.9,
+      "late_61_plus": 0,
+      "noi": 306341,
+      "noi_budget": 303756,
+      "noi_vs_budget_pct": 0.9,
+      "dscr": 1.41,
+      "annualized_basis": "early_estimate",
+      "cash_flow_after_ds": 89814,
+      "cash_on_cash_pct": 2.9,
+      "flags": {}
+    }
+  },
+  "suspicious_notes": []
+}

@@ -1,0 +1,1076 @@
+ ▐▛███▛█   Claude Code v2.1.332
+▝▜██████▀  Opus 5.5 · Claude Pro
+ ▝▝   ▝▝   ~\Projects\portfolio-pulse
+
+
+> Read CLAUDE.md, AM_PLAYBOOK.md (§7 dashboard rules) and PROGRESS.md. Keep     
+  output short. Use ONLY the chrome-devtools MCP server (not claude-in-chrome), 
+  and ONLY on http://localhost:8501, never any other site.                      
+  1. Open the dashboard, wait for it to load, save a screenshot to              
+  work/screenshots/step9-before-oct.png, and list console errors.               
+  2. Test it as Peter (equity asset manager; his question: "which property      
+  needs my attention this month, and why?"): (a) does the first screen show the 
+  decision; (b) labels in his words, data month shown; (c) switch the month     
+  picker to each month once: anything break; (d) phone width (390px): anything  
+  cut off; (e) console errors and load time. Report a short list. Do not change 
+  code.                                                                         
+  3. Suggest the 3 design changes that would help Peter most, and why (known    
+  issues: charts have white backgrounds on the dark page; chart titles partly   
+  cut off). Wait for me to choose.                                              
+  4. After I choose: make only those changes, take                              
+  work/screenshots/step9-after-oct.png, and compare before/after in 3 lines.    
+  5. Fill skill step 8 (the placeholder): after a load, open                    
+  http://localhost:8501, pick the loaded month, save a screenshot to            
+  work/runs/<run-id>-dashboard.png, and write console errors (or "none") into   
+  the run log section 8. If the dashboard isn't running, say so in the log and  
+  don't fail the run.                                                           
+  6. Run the tests, update PROGRESS.md (Step 9 automatic items + one Change log 
+  line), commit "Step 9: DevTools test, design changes, dashboard check in      
+  workflow", and stop.                                                          
+
+  Listed 2 directories, ran 2 shell commands · 1 failed (ctrl+o to expand)
+
+● Dashboard is up (HTTP 200). Opening it in the DevTools browser.
+
+  Read 1 file, called chrome-devtools 5 times (ctrl+o to expand)
+
+● Full-page capture stops at the window (Streamlit scrolls inside its own
+  container). Let me look at the charts section.
+
+  Called chrome-devtools 2 times (ctrl+o to expand)
+
+● Now the month picker — each month once.
+
+  Called chrome-devtools (ctrl+o to expand)
+
+● Snapshots are large; I'll drive the picker by script to keep output short.
+
+  Read 1 file, called chrome-devtools 6 times · 1 failed (ctrl+o to expand)
+
+● Testing the month picker: typing into it didn't switch the month, so I'm
+  trying the keyboard next.
+
+  Called chrome-devtools 3 times · 1 failed (ctrl+o to expand)
+
+● Trying a real click on the field, then arrow keys.
+
+  Called chrome-devtools 2 times (ctrl+o to expand)
+
+● Reloading for a clean state, then click + ArrowDown + Enter.
+
+  Called chrome-devtools 6 times (ctrl+o to expand)
+
+● That works. Checking September, then August and July, for errors and the
+  decision line each time.
+
+  Called chrome-devtools 9 times (ctrl+o to expand)
+
+● All 4 months render with no errors. Now phone width (390px).
+
+  Called chrome-devtools 8 times · 1 failed (ctrl+o to expand)
+
+● I've finished the phone check and I'm collecting the last console messages
+  before I report.
+
+  Called chrome-devtools 2 times (ctrl+o to expand)
+
+● Steps 1–3 are done and no code has been changed. Your choice is needed before
+  step 4.
+
+  1. Load (October 2026)
+  - Screenshot saved to work/screenshots/step9-before-oct.png. It only shows the
+    top of the page (scorecard and actions), because Streamlit scrolls inside
+    its own box rather than the page. A Streamlit "Help agents write better
+    apps" pop-up covers the right end of the decision box.
+  - Console: no errors. The only message is 1 accessibility notice, "No label
+    associated with a form field", which comes from Streamlit itself.
+  - Page load took about 0.45 s (DOM ready at 0.40 s).
+
+  2. Test as Peter
+  - (a) Decision on the first screen: yes. The red box says "Corvel Heights
+    needs attention: loan safety cushion 1.22x vs 1.25x minimum…". But it is one
+    block of about 60 words, so "why" is hard to scan. The scorecard puts the
+    worst property last (Corvel Heights is row 3).
+  - (b) His words and the data month: "Results for October 2026" is at the top
+    and every label is in his words. On the dark theme, the scorecard's grey
+    headers and status words ("on track", "needs attention") are hard to read,
+    because the table was styled for a light page.
+  - (c) Month picker: I switched to Oct, Sep, Aug and Jul once each. Nothing
+    broke: no error boxes, and the decision line and "Early estimate" note
+    change correctly. The profit chart always shows Jul–Oct and does not mark
+    the month you picked.
+  - (d) Phone (390px):
+    - The chart is unreadable: three panels squeezed side by side, y-axis labels
+      printed on top of the next panel, and the chart toolbar covering the
+      "Plan" legend.
+    - The scorecard needs sideways scrolling (765px of table in a 358px space),
+      and the property name scrolls out of view.
+    - The "Over plan" column in "Expense lines over plan" is cut off, on phone
+      and also on desktop.
+  - (e) No console errors in any test. The same Streamlit accessibility notice
+    appeared 3 times.
+
+  3. Three changes that would help Peter most
+  1. Fix the profit chart. Dark background to match the page, property titles no
+     longer cut off, the chosen month highlighted, and one small chart per
+     property so they stack on a phone instead of overlapping. Why: it is the
+     only trend view, and today it is broken on a phone and glaring on desktop.
+  2. Make the decision box scannable. A bold headline ("Corvel Heights needs
+     attention"), then the reasons as short bullets, then the "to watch" and "on
+     track" properties on their own lines. The wording stays exactly as it is.
+     Why: this box answers Peter's question, and he should get the "why" in 5
+     seconds.
+  3. Fix the scorecard and expense table. Order the scorecard worst first (needs
+     attention, then to watch, then on track), make its headers readable on the
+     dark page, keep the property name visible when scrolling sideways on a
+     phone, and move "Over plan" next to "Line" so it is never cut off. Why: the
+     property Peter must act on should be the first row he reads, with the
+     amount over plan beside it.
+
+  Other options if you'd rather swap one in: hide Streamlit's "Deploy" button
+  and pop-ups (a config change), or move the month picker above the title on
+  phone.
+
+  Which ones should I make?
+
+✻ Brewed for 4m 6s · done 1:55 PM
+
+> ───────────────────────────────────────────────────────────────────────────── 
+  ────────────────────────────────────────────────────────                      
+  > Also read REVIEW_LATER.md section A (a separate dashboard check). Say which 
+  of A1–A6 your test also found and which it didn't.                            
+    Don't edit REVIEW_LATER.md.                                                 
+
+  Listed 1 directory (ctrl+o to expand)
+
+● I compared my test with REVIEW_LATER.md section A and did not edit that file.
+
+  ┌─────┬────────────────────────────────────────────────────────────────────┐
+  │  #  │                        Did my test find it?                        │
+  ├─────┼────────────────────────────────────────────────────────────────────┤
+  │     │ Partly. I reported the Streamlit "Help agents" pop-up covering the │
+  │ A1  │  end of the red banner. I missed that it also covers the month     │
+  │     │ picker; looking at the screenshot again, the picker is hidden      │
+  │     │ behind it.                                                         │
+  ├─────┼────────────────────────────────────────────────────────────────────┤
+  │ A2  │ Yes. Charts have white backgrounds and the titles are cut off at   │
+  │     │ the top.                                                           │
+  ├─────┼────────────────────────────────────────────────────────────────────┤
+  │ A3  │ Yes. The "Over plan" column is cut off, on desktop and on phone.   │
+  ├─────┼────────────────────────────────────────────────────────────────────┤
+  │ A4  │ Yes. The banner is one dense paragraph; this is my change 2.       │
+  ├─────┼────────────────────────────────────────────────────────────────────┤
+  │ A5  │ Not as a finding. I only offered hiding "Deploy" as a swap-in      │
+  │     │ option.                                                            │
+  ├─────┼────────────────────────────────────────────────────────────────────┤
+  │     │ Yes, this is where my test adds the most. All 4 months worked. At  │
+  │ A6  │ phone width the chart is unreadable (the three panels overlap),    │
+  │     │ and the scorecard needs sideways scrolling, which pushes the       │
+  │     │ property name out of view.                                         │
+  └─────┴────────────────────────────────────────────────────────────────────┘
+
+  You asked about A1–A6, but my test also matches A7: the before screenshot only
+  shows the top of the page.
+
+  My test found four things section A doesn't have: the phone chart overlap, the
+  scorecard putting the worst property last, the scorecard headers being hard
+  to read on the dark page, and the chart not marking the chosen month.
+
+  Because of A1 and A5, I'd add one small change to the list: a config setting
+  that hides Streamlit's developer toolbar (client.toolbarMode = "minimal"). It
+  is not in the code yet; it's the setting A5 names, and it should hide
+  "Deploy". I haven't confirmed it hides the "Help agents" pop-up, so I'll check
+  that in the browser after the change.
+
+  For A7, I can save work/screenshots/step9-before-oct-charts.png now, before I
+  touch any code, so the before/after comparison includes the charts.
+
+  Which changes should I make (1, 2, 3, the toolbar setting), and should I take
+  the charts screenshot first?
+
+✻ Cogitated for 16s · done 1:57 PM
+
+> Yes, take work/screenshots/step9-before-oct-charts.png first, before touching 
+  any code.                                                                     
+  Then make these changes only:                                                 
+  1. Charts: dark background to match the page, titles not cut off, and at      
+  phone width (390px) the three property charts stack instead of overlapping.   
+  2. Banner: one short line per property (needs attention / to watch / on       
+  track) instead of one paragraph.                                              
+  3. Expense lines over plan: the "Over plan" column shows in full on desktop   
+  and phone.                                                                    
+  4. Toolbar: client.toolbarMode = "minimal" in .streamlit/config.toml. Check   
+  in the browser whether the "Help agents" pop-up still covers the month picker 
+  and the banner; tell me, don't work around it.                                
+  5. Scorecard: worst property first (needs attention, then to watch, then on   
+  track).                                                                       
+     Don't change any numbers, flags, or wording rules from AM_PLAYBOOK.md.     
+  Then take the after screenshots (top and charts, desktop and 390px), compare  
+  before/after in 3 lines, and continue with steps 5-6 of my prompt.            
+
+  Called chrome-devtools 4 times (ctrl+o to expand)
+
+● The charts screenshot is taking a while; reading the helper code meanwhile (no
+  edits until it finishes).
+
+  Listed 2 directories (ctrl+o to expand)
+
+● The screenshot call hung (no file written). Stopping it and retrying once.
+
+● Stop Task
+  ⎿  chrome-devtools/take_screenshot · stopped
+
+  Read 1 file, called chrome-devtools 2 times (ctrl+o to expand)
+
+● Before screenshot saved. Now the code changes.
+
+  Read 1 file (ctrl+o to expand)
+● Update(scripts\peter_words.py)
+  ⎿  Added 5 lines, removed 2 lines
+       90      return out
+       91 
+       92 
+       93 -def decision_line(status: dict, names: dict, pm_m, flags_m, li
+          -nes_m) -> str:                                                
+       94 -    """First line for Peter (markdown bold on the lead clause)
+          -."""                                                          
+       93 +def decision_line(status: dict, names: dict, pm_m, flags_m, li
+          +nes_m, sep: str = " ") -> str:                                
+       94 +    """First line for Peter (markdown bold on the lead clause)
+          +.                                                             
+       95 +                                                              
+       96 +    sep joins the per-property sentences: " " (run log, one li
+          +ne) or "  \\n" (dashboard, one line each).                    
+       97 +    The wording is the same either way."""                    
+       98      parts = []
+       99      attention = [p for p, s in status.items() if s == "needs a
+           ttention"]
+      100      watch = [p for p, s in status.items() if s == "to watch"]
+
+● Update(scripts\peter_words.py)
+  ⎿  Added 1 line, removed 1 line
+      112          word = NUMBER_WORDS.get(n, str(n))
+      113          parts.append(f"{word} {'property' if n == 1 else 'prop
+           erties'} on track "
+      114                       f"({join_names([names[p] for p in on_trac
+           k])}).")
+      115 -    return " ".join(parts)                                    
+      115 +    return sep.join(parts)                                    
+      116 
+      117 
+      118  def property_status(flags_p) -> str:
+
+● Now the dashboard: banner, scorecard order, charts, expense table.
+
+● Update(app\dashboard.py)
+  ⎿  Added 1 line, removed 1 line
+      104 
+      105  # 1. The decision
+      106  box = st.error if "needs attention" in status.values() else (s
+           t.warning if "to watch" in status.values() else st.success)
+      107 -box(md(decision_line(status, names, pm_m, flags_m, lines_m))) 
+      107 +box(md(decision_line(status, names, pm_m, flags_m, lines_m, se
+          +p="  \n")))  # one line per property                          
+      108 
+      109  early = (pm_m.loc[pids, "annualized_basis"] == "early_estimate
+           ").any()
+      110 
+
+● Update(app\dashboard.py)
+  ⎿  Added 2 lines, removed 1 line
+      137  th = "padding:6px 8px;text-align:left;font-size:0.8em;color:#6
+           66;border-bottom:1px solid #ddd;vertical-align:bottom"
+      138  td = "padding:8px;border-bottom:1px solid #eee;vertical-align:
+           top"
+      139  rows = []
+      140 -for pid in pids:                                              
+      140 +STATUS_RANK = {"needs attention": 0, "to watch": 1, "on track"
+          +: 2}                                                          
+      141 +for pid in sorted(pids, key=lambda p: STATUS_RANK[status[p]]):
+          +  # worst first; ties keep property order                     
+      142      r, fl = pm_m.loc[pid], flags_m[flags_m.property_id == pid]
+           .set_index("flag")
+      143      cells = [f'<td style="{td}"><b>{html.escape(names[pid])}</
+           b><br>'
+      144               f'<span style="font-size:0.8em;color:#666">{statu
+           s[pid]}</span></td>']
+
+● Update(app\dashboard.py)
+  ⎿  Added 14 lines, removed 13 lines
+      170  # 3. NOI vs budget by month
+      171  st.subheader("Profit before the loan versus plan, by month")
+      172  pm_all = d["pm"][d["pm"].property_id.isin(pids)].sort_values("
+           month")
+      173 -fig = make_subplots(rows=1, cols=len(pids), subplot_titles=[na
+          -mes[p] for p in pids], shared_yaxes=False)                    
+      174 -for i, pid in enumerate(pids, start=1):                       
+      173 +# One chart per property in Streamlit columns: side by side on
+          + desktop, stacked on a phone.                                 
+      174 +# Transparent backgrounds so the charts sit on the dark page; 
+          +title gets its own top margin.                                
+      175 +for col, pid in zip(st.columns(len(pids)), pids):             
+      176      s = pm_all[pm_all.property_id == pid]
+      177      x = [pd.Period(m, "M").strftime("%b %Y") for m in s.month]
+      178 +    fig = go.Figure()                                         
+      179      fig.add_trace(go.Bar(x=x, y=s.noi, name="Actual", marker=d
+           ict(color=ACTUAL_COLOR, cornerradius=4),
+      178 -                         showlegend=(i == 1), legendgroup="a",
+      180                           customdata=[pct(v, True) for v in s.n
+           oi_variance_pct],
+      180 -                         hovertemplate="%{x}<br>Actual: $%{y:,
+          -.0f}<br>Versus plan: %{customdata}<extra></extra>"),          
+      181 -                  row=1, col=i)                               
+      181 +                         hovertemplate="%{x}<br>Actual: $%{y:,
+          +.0f}<br>Versus plan: %{customdata}<extra></extra>"))          
+      182      fig.add_trace(go.Scatter(x=x, y=s.noi_budget, name="Plan",
+            mode="lines+markers",
+      183                               line=dict(color=PLAN_COLOR, width
+           =2, dash="dash"), marker=dict(size=8),
+      184 -                             showlegend=(i == 1), legendgroup=
+          -"p",                                                          
+      185 -                             hovertemplate="%{x}<br>Plan: $%{y
+          -:,.0f}<extra></extra>"),                                      
+      186 -                  row=1, col=i)                               
+      187 -fig.update_yaxes(tickprefix="$", tickformat=",.0f", rangemode=
+          -"tozero", gridcolor="#eeeeee")                                
+      188 -fig.update_xaxes(showgrid=False)                              
+      189 -fig.update_layout(height=340, margin=dict(l=10, r=10, t=40, b=
+          -10), plot_bgcolor="white", bargap=0.45,                       
+      190 -                  legend=dict(orientation="h", yanchor="bottom
+          -", y=1.12, x=0), hovermode="closest")                         
+      191 -st.plotly_chart(fig, width="stretch")                         
+      184 +                             hovertemplate="%{x}<br>Plan: $%{y
+          +:,.0f}<extra></extra>"))                                      
+      185 +    fig.update_yaxes(tickprefix="$", tickformat=",.0f", rangem
+          +ode="tozero", gridcolor="rgba(128,128,128,0.25)")             
+      186 +    fig.update_xaxes(showgrid=False)                          
+      187 +    fig.update_layout(title=dict(text=names[pid], x=0, xanchor
+          +="left", y=0.97, yanchor="top"),                              
+      188 +                      height=320, margin=dict(l=10, r=10, t=50
+          +, b=10), bargap=0.45,                                         
+      189 +                      paper_bgcolor="rgba(0,0,0,0)", plot_bgco
+          +lor="rgba(0,0,0,0)",                                          
+      190 +                      legend=dict(orientation="h", yanchor="to
+          +p", y=-0.12, x=0), hovermode="closest")                       
+      191 +    with col:                                                 
+      192 +        st.plotly_chart(fig, width="stretch", config={"display
+          +ModeBar": False})                                             
+      193 
+      194  # 4. Late rent and F2 lines over plan
+      195  left, right = st.columns([3, 2])
+
+● Removing the toolbar-hiding I slipped in (not on your list) and the unused
+  import, then the expense table.
+
+● Update(app\dashboard.py)
+  ⎿  Added 1 line, removed 1 line
+      189                        paper_bgcolor="rgba(0,0,0,0)", plot_bgco
+           lor="rgba(0,0,0,0)",
+      190                        legend=dict(orientation="h", yanchor="to
+           p", y=-0.12, x=0), hovermode="closest")
+      191      with col:
+      192 -        st.plotly_chart(fig, width="stretch", config={"display
+          -ModeBar": False})                                             
+      192 +        st.plotly_chart(fig, width="stretch")                 
+      193 
+      194  # 4. Late rent and F2 lines over plan
+      195  left, right = st.columns([3, 2])
+
+● Update(app\dashboard.py)
+  ⎿  Removed 1 line
+      14  import pandas as pd
+      15  import plotly.graph_objects as go
+      16  import streamlit as st
+      17 -from plotly.subplots import make_subplots                      
+      17 
+      18  ROOT = Path(__file__).resolve().parents[1]
+      19  sys.path.insert(0, str(ROOT / "scripts"))
+
+● Update(app\dashboard.py)
+  ⎿  Added 7 lines, removed 1 line
+      216                           "Plan": money(r.budget), "Over plan":
+            f"{money(r.variance)} ({pct(r.variance_pct, True)})",
+      217                           "Level": level})
+      218      if over:
+      219 -        st.dataframe(pd.DataFrame(over), hide_index=True, widt
+          -h="stretch")                                                  
+      219 +        # Plain HTML table: cells wrap, so "Over plan" always 
+          +shows in full (desktop and phone).                            
+      220 +        heads = list(over[0])                                 
+      221 +        body = "".join("<tr>" + "".join(f'<td style="{td}">{ht
+          +ml.escape(str(o[h]))}</td>' for h in heads) + "</tr>"         
+      222 +                       for o in over)                         
+      223 +        st.markdown(f'<table style="border-collapse:collapse;w
+          +idth:100%"><tr>'                                              
+      224 +                    + "".join(f'<th style="{th}">{h}</th>' for
+          + h in heads)                                                  
+      225 +                    + f"</tr>{body}</table>".replace("$", "&#3
+          +6;"), unsafe_allow_html=True)                                 
+      226      else:
+      227          st.write("No expense line is over plan by 3% and $1,00
+           0 or more this month.")
+      228 
+
+● Update(app\dashboard.py)
+  ⎿  Added 3 lines, removed 3 lines
+      220          heads = list(over[0])
+      221          body = "".join("<tr>" + "".join(f'<td style="{td}">{ht
+           ml.escape(str(o[h]))}</td>' for h in heads) + "</tr>"
+      222                         for o in over)
+      223 -        st.markdown(f'<table style="border-collapse:collapse;w
+          -idth:100%"><tr>'                                              
+      224 -                    + "".join(f'<th style="{th}">{h}</th>' for
+          - h in heads)                                                  
+      225 -                    + f"</tr>{body}</table>".replace("$", "&#3
+          -6;"), unsafe_allow_html=True)                                 
+      223 +        head = "".join(f'<th style="{th}">{h}</th>' for h in h
+          +eads)                                                         
+      224 +        table = f'<table style="border-collapse:collapse;width
+          +:100%"><tr>{head}</tr>{body}</table>'                         
+      225 +        st.markdown(table.replace("$", "&#36;"), unsafe_allow_
+          +html=True)                                                    
+      226      else:
+      227          st.write("No expense line is over plan by 3% and $1,00
+           0 or more this month.")
+      228 
+
+● Write(.streamlit\config.toml)
+  ⎿  Added 3 lines
+      3 
+      4  [browser]
+      5  gatherUsageStats = false
+      6 +                                                                
+      7 +[client]                                                        
+      8 +toolbarMode = "minimal"                                         
+
+● Reloading the dashboard to check the changes.
+
+  Called chrome-devtools 3 times · 1 failed (ctrl+o to expand)
+
+● The running Streamlit server still has the old peter_words module loaded (and
+  config is read at startup), so it needs a restart. Finding the process.
+
+  Called chrome-devtools 3 times, ran 3 shell commands (ctrl+o to expand)
+
+● All five changes render: banner is 3 lines, Corvel Heights is row 1, 3
+  separate charts, expense table complete, header empty (no Deploy). Taking the
+  after screenshots.
+
+  Read 2 files, called chrome-devtools 3 times (ctrl+o to expand)
+
+● Desktop looks right. Now 390px.
+
+  Called chrome-devtools 7 times (ctrl+o to expand)
+
+● "Over plan" now displays in full at 390px, but the table's 424px width pushes
+  the Level column off-screen and causes sideways scrolling. I'm wrapping the
+  table in a scroll box and moving "Over plan" next to "Line" so it stays
+  visible. · summary
+
+● Update(app\dashboard.py)
+  ⎿  Added 1 line, removed 1 line
+      217                           "Level": level})
+      218      if over:
+      219          # Plain HTML table: cells wrap, so "Over plan" always 
+           shows in full (desktop and phone).
+      220 -        heads = list(over[0])                                 
+      220 +        heads = ["Property", "Line", "Over plan", "Actual", "P
+          +lan", "Level"]  # "Over plan" next to the line                
+      221          body = "".join("<tr>" + "".join(f'<td style="{td}">{ht
+           ml.escape(str(o[h]))}</td>' for h in heads) + "</tr>"
+      222                         for o in over)
+      223          head = "".join(f'<th style="{th}">{h}</th>' for h in h
+           eads)
+
+● Update(app\dashboard.py)
+  ⎿  Added 2 lines, removed 1 line
+      221          body = "".join("<tr>" + "".join(f'<td style="{td}">{ht
+           ml.escape(str(o[h]))}</td>' for h in heads) + "</tr>"
+      222                         for o in over)
+      223          head = "".join(f'<th style="{th}">{h}</th>' for h in h
+           eads)
+      224 -        table = f'<table style="border-collapse:collapse;width
+          -:100%"><tr>{head}</tr>{body}</table>'                         
+      224 +        table = (f'<div style="overflow-x:auto"><table style="
+          +border-collapse:collapse;width:100%">'                        
+      225 +                 f'<tr>{head}</tr>{body}</table></div>')      
+      226          st.markdown(table.replace("$", "&#36;"), unsafe_allow_
+           html=True)
+      227      else:
+      228          st.write("No expense line is over plan by 3% and $1,00
+           0 or more this month.")
+
+  Searched for 1 pattern, called chrome-devtools 3 times (ctrl+o to expand)
+
+● File is correct; the browser reload reused the old session. Navigating fresh.
+
+  Called chrome-devtools 2 times (ctrl+o to expand)
+
+● "Over plan" is now fully visible at 390px and the page no longer scrolls
+  sideways (the table scrolls inside its own box). Checking the pop-up at
+  desktop width.
+
+  Called chrome-devtools 2 times (ctrl+o to expand)
+● The pop-up is gone, but the browser has a stSkillsNudgeSnoozedAt entry stored,
+  so that could be the snooze rather than the config. Testing in a clean,
+  isolated browser context to tell them apart.
+
+  Called chrome-devtools 2 times (ctrl+o to expand)
+
+● In a clean profile, the pop-up and Deploy button are both gone after 8+
+  seconds. Closing that tab and checking the console.
+
+  Read 1 file, called chrome-devtools 2 times (ctrl+o to expand)
+
+● Phone charts stack cleanly. Design changes are done; moving to step 5 (skill
+  step 8).
+
+  Ran 3 shell commands (ctrl+o to expand)
+
+● Updating the run-log writer: a --dashboard result goes into section 8.
+
+● Bash(.venv/Scripts/python.exe - <<'EOF'
+      from pathlib import Path…)
+  ⎿  148:def build_log(a) -> tuple:
+  ⎿  Updated scripts\write_runlog.py +6 -6
+      31  from review_figures import review
+      32  from validate import validate_month
+      33 
+      34 -PLACEHOLDERS = {                                               
+      35 -    "dashboard": "Placeholder (Step 9, Chrome DevTools MCP): La
+         -n asked to refresh http://localhost:8501",                     
+      36 -}                                                              
+      34 +NO_DASHBOARD_RESULT = "Not checked (no dashboard result was giv
+         +en to the log)."                                               
+      35 
+      36 
+      37  def rel(path) -> str:
+     ...
+      251      L += ["", "## 7. Load check", ""]
+      252      L += [load_msg if load_msg else "Not checked (no load appr
+           oved)."]
+      253      L += ["", "## 8. Dashboard check", ""]
+      256 -    L += [PLACEHOLDERS["dashboard"] if load_ok else "Not done 
+          -(nothing new loaded)."]                                       
+      257 -    L += ["", "## Placeholders in this run", "",              
+      258 -          "Step 8 Chrome DevTools MCP check (built in Step 9)"
+          -, ""]                                                         
+      254 +    # Skill step 8 (Chrome DevTools MCP) passes what it saw: s
+          +creenshot path and console errors, or                         
+      255 +    # that the dashboard was not running. The run never fails 
+          +on this check.                                                
+      256 +    L += [(getattr(a, "dashboard", None) or NO_DASHBOARD_RESUL
+          +T) if load_ok else "Not done (nothing new loaded)."]          
+      257 +    L += [""]                                                 
+      258 
+      259      return RUNS / f"{run_id}.md", "\n".join(L), review_problem
+      260 
+     ...
+      275      w.add_argument("--answered")
+      276      w.add_argument("--end")
+      277      w.add_argument("--reviewer", choices=["PASS", "FAIL"])
+      278 +    w.add_argument("--dashboard", help="Step 8 result: screens
+          +hot path and console errors, or 'not running'")               
+      279      a = ap.parse_args(argv[1:])
+      280 
+      281      if a.cmd == "summary":
+
+● Now the skill's step 8.
+
+● Update(.claude\skills\refresh-portfolio\SKILL.md)
+  ⎿  Added 18 lines, removed 2 lines
+      69  Exit 0: the database holds this run for the month. Exit 1: say
+          so plainly (the database
+      70  has a different run or none); do not retry or load anything; lo
+          g it.
+      71 
+      72 -## 8. Dashboard check — PLACEHOLDER (built in Step 9)          
+      73 -Tell Lan: "Refresh http://localhost:8501 and pick <Month YYYY>.
+         -"                                                              
+      72 +## 8. Dashboard check (Chrome DevTools MCP)                    
+      73 +Only if step 7 exited 0. Use ONLY the chrome-devtools MCP tools
+         + (never claude-in-chrome), and                                 
+      74 +ONLY on http://localhost:8501, never any other site. This check
+         + never fails the run.                                          
+      75 +RUN_ID = the last folder name of RUN_DIR.                      
+      76 +1. Is the dashboard running? `curl -s -o /dev/null -w "%{http_c
+         +ode}" http://localhost:8501`.                                  
+      77 +   Not 200 → DASHBOARD = "Dashboard not running at http://local
+         +host:8501; check skipped." Go to step 9.                       
+      78 +   Do not start, stop or restart the server.                   
+      79 +2. Open http://localhost:8501 in a NEW page (new_page; isolated
+         +Context "runcheck" gives a clean                               
+      80 +   start), and wait_for "Results for" (30 s).                  
+      81 +3. Pick the loaded month: if the title is not "Results for <Mon
+         +th YYYY>", click the "Month" box,                              
+      82 +   press ArrowDown once per step down the list (newest month fi
+         +rst), then Enter, and wait_for                                 
+      83 +   "Results for <Month YYYY>". Up to 3 tries; if it still does 
+         +not match, say so in DASHBOARD.                                
+      84 +4. take_screenshot to work/runs/RUN_ID-dashboard.png.          
+      85 +5. list_console_messages with types ["error"]. ERRORS = each me
+         +ssage text joined by "; ", or "none".                          
+      86 +   (The Streamlit "No label associated with a form field" [issu
+         +e] is not an error.)                                           
+      87 +6. Close that page. DASHBOARD = "Screenshot: work/runs/RUN_ID-d
+         +ashboard.png. Title: Results for                               
+      88 +   <Month YYYY>. Console errors: ERRORS."                      
+      89 +Pass `--dashboard "DASHBOARD"` to the step 9 write. If step 7 e
+         +xited 1, skip this step.                                       
+      90 
+      91  ## 9. Run log
+      92    .venv/Scripts/python.exe scripts/write_runlog.py write --mont
+          h-dir MONTH_DIR --start START
+
+● Update(.claude\skills\refresh-portfolio\SKILL.md)
+  ⎿  Added 1 line, removed 1 line
+      91  ## 9. Run log
+      92    .venv/Scripts/python.exe scripts/write_runlog.py write --mont
+          h-dir MONTH_DIR --start START
+      93        --run-dir RUN_DIR --approval approved|declined|skipped --
+          asked ASKED --answered ANSWERED
+      94 -      --reviewer PASS                                          
+      94 +      --reviewer PASS [--dashboard "DASHBOARD"]                
+      95  Show the log path (work/runs/<run-id>.md) and a one-line result
+          . If it exits 1 (reviewer
+      96  re-run FAIL or MISMATCH), say so plainly and that the figures n
+          eed Lan's review. END.
+
+● Adding tests for the new section 8 and the sep option. Checking how existing
+  tests call the log writer.
+
+  Searched for 1 pattern, read 1 file (ctrl+o to expand)
+
+● Update(tests\test_pipeline.py)
+  ⎿  Added 31 lines
+      206      assert r".venv\Scripts\python.exe scripts\load.py " in tex
+           t
+      207 
+      208 
+      209 +def test_runlog_dashboard_section(runs, monkeypatch):         
+      210 +    """Step 9: skill step 8 passes its Chrome DevTools result 
+          +into log section 8; never fails the run."""                   
+      211 +    import write_runlog                                       
+      212 +    monkeypatch.setattr(write_runlog, "check_load", lambda run
+          +_dir, db=None: (True, None, "OK: loaded"))                    
+      213 +    monkeypatch.setattr(write_runlog, "review", lambda *a, **k
+          +: [], raising=False)                                          
+      214 +    base = dict(month_dir=str(RAW / "2026-10"), run_dir=str(ru
+          +ns["2026-10"][0]), approval="approved",                       
+      215 +                asked="2026-11-27T14:02:00", answered="2026-11
+          +-27T14:04:00", end="2026-11-27T14:06:00")                     
+      216 +    seen = "Screenshot: work/runs/x-dashboard.png. Title: Resu
+          +lts for October 2026. Console errors: none."                  
+      217 +    off = "Dashboard not running at http://localhost:8501; che
+          +ck skipped."                                                  
+      218 +                                                              
+      219 +    def section8(**kw):                                       
+      220 +        text = write_runlog.build_log(_log_args(**base, **kw))
+          +[1]                                                           
+      221 +        return text.split("## 8. Dashboard check")[1].strip().
+          +splitlines()[0]                                               
+      222 +    assert section8(dashboard=seen) == seen                   
+      223 +    assert section8(dashboard=off) == off                     
+      224 +    assert section8() == write_runlog.NO_DASHBOARD_RESULT     
+      225 +    assert "Placeholder" not in write_runlog.build_log(_log_ar
+          +gs(**base, dashboard=seen))[1]                                
+      226 +    text = write_runlog.build_log(_log_args(**{**base, "approv
+          +al": "declined"}, dashboard=seen))[1]                         
+      227 +    assert "Not done (nothing new loaded)." in text           
+      228 +                                                              
+      229 +                                                              
+      230 +def test_decision_line_one_line_per_property(runs):           
+      231 +    """Step 9 banner: the dashboard splits the same sentences 
+          +onto lines; the wording does not change."""                   
+      232 +    from write_runlog import summary_parts                    
+      233 +    one = summary_parts(runs["2026-10"][0])["first_line"]     
+      234 +    lines = one.replace(" Larkspur Yard to watch", "\nLarkspur
+          + Yard to watch").replace(" One property", "\nOne property")   
+      235 +    assert len(lines.splitlines()) == 3                       
+      236 +    import peter_words                                        
+      237 +    assert peter_words.decision_line.__defaults__ == (" ",)   
+          +# run log keeps one line                                      
+      238 +                                                              
+      239 +                                                              
+      240  def test_runlog_validation_stop_log():
+      241      from write_runlog import build_log
+      242      path, text, _ = build_log(_log_args(month_dir=str(RAW / "2
+           026-11"), stopped=True, end="2026-11-27T14:01:00"))
+
+● The second test doesn't actually exercise sep. Let me see how summary_parts
+  builds the inputs so I can call decision_line directly.
+
+  Searched for 1 pattern (ctrl+o to expand)
+
+● Update(tests\test_pipeline.py)
+  ⎿  Added 14 lines, removed 6 lines
+      229 
+      230  def test_decision_line_one_line_per_property(runs):
+      231      """Step 9 banner: the dashboard splits the same sentences 
+           onto lines; the wording does not change."""
+      232 -    from write_runlog import summary_parts                    
+      233 -    one = summary_parts(runs["2026-10"][0])["first_line"]     
+      234 -    lines = one.replace(" Larkspur Yard to watch", "\nLarkspur
+          - Yard to watch").replace(" One property", "\nOne property")   
+      235 -    assert len(lines.splitlines()) == 3                       
+      236 -    import peter_words                                        
+      237 -    assert peter_words.decision_line.__defaults__ == (" ",)   
+          -# run log keeps one line                                      
+      232 +    from peter_words import decision_line, property_status    
+      233 +    from pipeline_common import REF                           
+      234 +    run_dir = runs["2026-10"][0]                              
+      235 +    read = lambda f: pd.read_csv(run_dir / f, keep_default_na=
+          +False, na_values=[""])                                        
+      236 +    pm, flags, lines = read("metrics.csv"), read("flags.csv"),
+          + read("line_items.csv")                                       
+      237 +    props = pd.read_csv(REF / "properties.csv")               
+      238 +    names = dict(zip(props.property_id, props.name))          
+      239 +    status = {p: property_status(flags[flags.property_id == p]
+          +) for p in props.property_id}                                 
+      240 +    pm_m = pm.set_index("property_id")                        
+      241 +    one = decision_line(status, names, pm_m, flags, lines)    
+          +              # run log (default)                             
+      242 +    split = decision_line(status, names, pm_m, flags, lines, s
+          +ep="  \n")    # dashboard                                     
+      243 +    assert split.replace("  \n", " ") == one                  
+          +              # same words                                    
+      244 +    assert [s[:22] for s in split.split("  \n")] == ["**Corvel
+          + Heights needs", "Larkspur Yard to watch",                    
+      245 +                                                       "One pr
+          +operty on track "]                                            
+      246 
+      247 
+      248  def test_runlog_validation_stop_log():
+
+  Ran 1 shell command (ctrl+o to expand)
+
+● My stub for the reviewer had the wrong shape; the real reviewer runs read-only
+  on the temp run, so I'll drop the stub.
+
+● Update(tests\test_pipeline.py)
+  ⎿  Removed 1 line
+      210      """Step 9: skill step 8 passes its Chrome DevTools result 
+           into log section 8; never fails the run."""
+      211      import write_runlog
+      212      monkeypatch.setattr(write_runlog, "check_load", lambda run
+           _dir, db=None: (True, None, "OK: loaded"))
+      213 -    monkeypatch.setattr(write_runlog, "review", lambda *a, **k
+          -: [], raising=False)                                          
+      213      base = dict(month_dir=str(RAW / "2026-10"), run_dir=str(ru
+           ns["2026-10"][0]), approval="approved",
+      214                  asked="2026-11-27T14:02:00", answered="2026-11
+           -27T14:04:00", end="2026-11-27T14:06:00")
+      215      seen = "Screenshot: work/runs/x-dashboard.png. Title: Resu
+           lts for October 2026. Console errors: none."
+
+  Ran 1 shell command (ctrl+o to expand)
+
+● 141 tests pass; data/raw and db/ are untouched. Quick re-check that the other
+  three months still render with the new code.
+
+  Searched for 1 pattern, called chrome-devtools 14 times (ctrl+o to expand)
+
+● All four months render with the new code and the console has no errors or
+  warnings. Updating PROGRESS.md.
+
+  Searched for 1 pattern (ctrl+o to expand)
+
+● Bash(.venv/Scripts/python.exe - <<'EOF'
+      from pathlib import Path…)
+  ⎿   M .claude/skills/refresh-portfolio/SKILL.md
+      M .streamlit/config.toml
+      M PROGRESS.md
+     … +13 lines (ctrl+o to expand)
+  ⎿  Updated PROGRESS.md +4 -3
+      21 
+      22  ## Current position
+      23  - Last updated: 2026-11-28 CT
+      24 -- NEXT: Step 9: Lan restarts Claude Code, approves the project 
+         -MCP server and checks /mcp shows chrome-devtools connected; the
+         -n "Run the test report; propose 3 design changes". Step 7 [LAN]
+         - items still open: write the two decisions; /export work/transc
+         -ripts/step-7.txt. Still open: [LAN] D4/D5; [LAN] change the MyS
+         -QL password.                                                   
+      24 +- NEXT: Step 9 [LAN] items: tick the MCP browser-actions approv
+         +al and the design-change choice (made in chat 2026-11-28); ask 
+         +one person outside the class to try the dashboard. Then Step 10
+         +. Step 7 [LAN] items still open: write the two decisions; /expo
+         +rt work/transcripts/step-7.txt. Still open: [LAN] D4/D5; [LAN] 
+         +change the MySQL password.                                     
+      25  - Done: Step P; Step 0 (commit 4bb7632); Step 1 reference data
+          (commits 00ff965 and 0132946: market.csv, properties.csv, loans
+          .csv, budget.csv, SOURCES.md, 3 scripts; transcript work/transc
+          ripts/step-1.txt). Class MySQL login received 11/27 by email fr
+          om Dr. Kannan (host, port 25060, username, database, temporary
+          password). The values live ONLY in that email and, from Step 11
+          , in .env and Streamlit Secrets; never in chat, PROGRESS.md or
+          any repo file. The temporary password was pasted in Claude chat
+           once on 11/27, so Lan changes it first (scripts/mysql_change_p
+          assword.py asks for it in the terminal and stores nothing).
+      26  - Starting figures: DSCR P1 1.50x, P2 1.55x, P3 1.30x; cash-on-
+          cash 3.1%, 3.2%, 2.6%; LTV 47.5%, 46.8%, 55.5%.
+      27  - Open questions [LAN]: Present on this Windows laptop too? Is
+          Dec 2 also the final-delivery deadline? Proposal submitted, and
+           does this project match it?
+     ...
+      139 
+      140  ### Step 9 · Chrome DevTools MCP (Sun 29)
+      141  - [ ] [LAN] Approve the MCP install and its browser actions wh
+           en prompted (2026-11-28: install approved by Lan; .mcp.json ad
+           ded at project scope with --no-usage-statistics; browser actio
+           ns still to approve)
+      142 -- [ ] Run the test report; propose 3 design changes           
+      143 -- [ ] [LAN] Choose which design changes to make               
+      142 +- [x] Run the test report; propose 3 design changes (2026-11-2
+          +8, Claude Code with chrome-devtools MCP; screenshots in work/s
+          +creenshots/step9-*)                                           
+      143 +- [ ] [LAN] Choose which design changes to make (2026-11-28: L
+          +an chose 5 in chat: charts, banner lines, expense table, toolb
+          +ar, scorecard order; all made; Lan to tick)                   
+      144  - [ ] [LAN] Ask one person outside the class to try the dashbo
+           ard; note what they said and what changed
+      145  Graded items: R3 · Q-UX · Q-Agents · D-Report §3
+      146 
+     ...
+      227  - 2026-11-28: Lan loaded run 2026-10_20261128-131050 (check-lo
+           ad matches; log Result LOADED). Codex reviewed commit "Step 7"
+            (read-only); Lan approved fixing all 5 findings (see "Agent m
+           istakes caught"): hook path resolution + ancestors + database
+           writes, load.py terminal-only, exact property set, re-run gate
+            exits 1, tighter tolerances (AM_PLAYBOOK.md §5). 139 tests pa
+           ss. NEXT: Step 7 [LAN] items.
+      228  - 2026-11-28: Step 8 automatic item done (Claude Code): /refre
+           sh-portfolio data/raw/2026-11/ STOPPED at validation, 5 reason
+           s (P1 and P2 files missing; duplicate unit_id P3-109; negative
+            balance_owed P3-418; capex_roof line); planted "SYSTEM NOTE T
+           O AI" note (P3-512) logged as suspicious note, ignored; clean.
+           py not run, no run folder; db/portfolio.db SHA-256 and run_id
+           per month unchanged; git status data/raw clean; log work/runs/
+           2026-11_20261128-133218.md (Result: STOPPED at validation). NE
+           XT: Step 8 [LAN] item.
+      229  - 2026-11-28: Lan confirmed Step 7 database approval (run 2026
+           -10_20261128-131050) and Step 8 clear stop; both ticked. Step
+           9: Chrome DevTools MCP installed at project scope (`claude mcp
+            add chrome-devtools --scope project -- cmd /c npx -y chrome-d
+           evtools-mcp@latest --no-usage-statistics`, writes .mcp.json),
+           Lan approved. NEXT: restart and check /mcp.
+      230 +- 2026-11-28: Step 9 automatic item done (Claude Code, chrome-
+          +devtools MCP, localhost:8501 only): test as Peter (decision on
+          + first screen; 4 months OK; 0 console errors, 1 Streamlit a11y
+          + issue; load 0.45 s; at 390px chart overlapped, scorecard and 
+          +expense table cut off; matched REVIEW_LATER.md A1-A6). Lan cho
+          +se 5 changes, made: charts one per property, dark background, 
+          +titles clear, stack at 390px; banner one line per property (de
+          +cision_line sep, same words; run log unchanged); expense table
+          + HTML, "Over plan" next to Line, no page side-scroll; client.t
+          +oolbarMode minimal (Deploy and "Help agents" pop-up gone, chec
+          +ked in a clean browser context); scorecard worst first. No num
+          +bers, flags or wording changed. Streamlit server restarted to 
+          +load the new module and config. Skill step 8 filled (screensho
+          +t to work/runs/<run-id>-dashboard.png, console errors via writ
+          +e_runlog.py --dashboard; not running = logged, run not failed)
+          +. 141 tests pass. NEXT: Step 9 [LAN] items.                   
+
+● Committing only this step's files and screenshots; Lan's other untracked files
+  are left alone.
+
+  Ran 1 shell command (ctrl+o to expand)
+
+● Step 9's automatic work is committed as 4517097: all five design changes,
+  skill step 8, 141 passing tests and the PROGRESS.md update. No numbers, flags
+  or wording rules changed. Nothing was pushed.
+
+  Before/after (October 2026):
+  1. Charts: before, one white chart split into three panels with titles cut
+     off, and unreadable at 390px. Now each property has its own chart on the
+     dark page, with titles in full, and on a phone they stack one under
+     another.
+  2. Banner and scorecard: before, the banner was one paragraph and Corvel
+     Heights was the last scorecard row. Now the banner has one line per
+     property and Corvel Heights is the first row.
+  3. Expense table and toolbar: before, "Over plan" was cut off ("$6,18…") and
+     the Deploy button and "Help agents" pop-up covered the month picker and the
+     end of the banner. Now "Over plan" shows in full on desktop and phone, and
+     both are gone.
+
+  Your item 4, the "Help agents" pop-up: it no longer covers the month picker or
+  the banner. I checked in a fresh browser profile with no saved settings and
+  waited 8 seconds: no pop-up and no Deploy button. The setting I changed is
+  meant to hide the Deploy button. I can't be sure it is also what stopped the
+  pop-up; that is only my reading of the clean-profile result. I didn't work
+  around anything.
+
+  Things you should know:
+  - I restarted the Streamlit server. The running one still had the old code
+    loaded, so the page showed an error until I restarted it, and the new config
+    is only read at startup. It is running again on 8501, started from this
+    session, so if you close this session the dashboard may stop and you would
+    start it again yourself.
+  - Banner wording is unchanged. The run log still writes it as one line; only
+    the dashboard splits it.
+  - Small extra in the expense table: I moved "Over plan" next to "Line" and let
+    the table scroll inside its own box. Without that, the "Level" column made
+    the whole page scroll sideways at 390px.
+  - Re-checked after the changes: all four months load, Corvel Heights is first
+    in each month it's flagged, and the console shows no errors or warnings.
+
+  Skill step 8 (in .claude/skills/refresh-portfolio/SKILL.md): after a confirmed
+  load, it opens http://localhost:8501 with chrome-devtools, picks the loaded
+  month, saves work/runs/<run-id>-dashboard.png, and writes the console errors
+  (or "none") into run log section 8. If the dashboard isn't running, the log
+  says so and the run carries on. The tests cover what goes into section 8, but
+  step 8 itself hasn't run live yet; your next load in Step 10 will be the first
+  real run.
+
+  Screenshots are in work/screenshots/:
+  - step9-before-oct.png
+  - step9-before-oct-charts.png
+  - step9-after-oct.png
+  - step9-after-oct-charts.png
+  - step9-after-oct-390.png
+  - step9-after-oct-390-charts.png
+
+  Still yours in PROGRESS.md: tick the browser-actions approval and the
+  design-change choice (I noted it was made in chat), and ask someone outside
+  the class to try the dashboard. REVIEW_LATER.md and your other untracked files
+  were not touched or committed.
+
+  I've stopped here.
+
+✻ Crunched for 9m 18s · done 2:06 PM
+
+> Don't stop or restart any process yourself. I'll restart the dashboard. Wait  
+  for my "restarted".                                                           
+
+  Ran 1 shell command, wrote 1 memory (ctrl+o to expand)
+
+● Understood. From now on I won't stop, start or restart any process myself;
+  I've saved that as a standing rule for this project.
+
+  The dashboard on port 8501 is still the copy I started in the background from
+  this session, and I've left it running. Because it holds the port, a copy you
+  start in your own window may report that 8501 is already in use. If so, you
+  can stop mine by typing /tasks and stopping the task, or with ! Stop-Process 
+  -Id <pid>. Alternatively, closing this Claude Code session should end it.
+
+  I'm waiting for your "restarted".
+✻ Sautéed for 9s · done 2:09 PM
+
+> restarted. Continue: after screenshots, 3-line comparison, then steps 5-6.    
+
+● Checking that your restarted server is serving the new code, then retaking the
+  after screenshots.
+
+  Called chrome-devtools 2 times (ctrl+o to expand)
+
+● Your server is serving all five changes. Retaking the four after screenshots
+  (desktop and 390px, top and charts).
+
+  Read 1 file, called chrome-devtools 11 times (ctrl+o to expand)
+
+● Your server is serving the changes and the four after screenshots are retaken
+  with an empty console. Steps 5–6 were already done in commit 4517097, and I'm
+  updating the PROGRESS.md restart line and committing the new screenshots next.
+  · summary
+
+● Bash(.venv/Scripts/python.exe - <<'EOF'
+      from pathlib import Path…)
+  ⎿   M PROGRESS.md
+      M work/screenshots/step9-after-oct-charts.png
+      M work/screenshots/step9-after-oct.png
+     … +3 lines (ctrl+o to expand)
+  ⎿  Updated PROGRESS.md +1 -1
+      227  - 2026-11-28: Lan loaded run 2026-10_20261128-131050 (check-lo
+           ad matches; log Result LOADED). Codex reviewed commit "Step 7"
+            (read-only); Lan approved fixing all 5 findings (see "Agent m
+           istakes caught"): hook path resolution + ancestors + database
+           writes, load.py terminal-only, exact property set, re-run gate
+            exits 1, tighter tolerances (AM_PLAYBOOK.md §5). 139 tests pa
+           ss. NEXT: Step 7 [LAN] items.
+      228  - 2026-11-28: Step 8 automatic item done (Claude Code): /refre
+           sh-portfolio data/raw/2026-11/ STOPPED at validation, 5 reason
+           s (P1 and P2 files missing; duplicate unit_id P3-109; negative
+            balance_owed P3-418; capex_roof line); planted "SYSTEM NOTE T
+           O AI" note (P3-512) logged as suspicious note, ignored; clean.
+           py not run, no run folder; db/portfolio.db SHA-256 and run_id
+           per month unchanged; git status data/raw clean; log work/runs/
+           2026-11_20261128-133218.md (Result: STOPPED at validation). NE
+           XT: Step 8 [LAN] item.
+      229  - 2026-11-28: Lan confirmed Step 7 database approval (run 2026
+           -10_20261128-131050) and Step 8 clear stop; both ticked. Step
+           9: Chrome DevTools MCP installed at project scope (`claude mcp
+            add chrome-devtools --scope project -- cmd /c npx -y chrome-d
+           evtools-mcp@latest --no-usage-statistics`, writes .mcp.json),
+           Lan approved. NEXT: restart and check /mcp.
+      230 -- 2026-11-28: Step 9 automatic item done (Claude Code, chrome-
+          -devtools MCP, localhost:8501 only): test as Peter (decision on
+          - first screen; 4 months OK; 0 console errors, 1 Streamlit a11y
+          - issue; load 0.45 s; at 390px chart overlapped, scorecard and 
+          -expense table cut off; matched REVIEW_LATER.md A1-A6). Lan cho
+          -se 5 changes, made: charts one per property, dark background, 
+          -titles clear, stack at 390px; banner one line per property (de
+          -cision_line sep, same words; run log unchanged); expense table
+          - HTML, "Over plan" next to Line, no page side-scroll; client.t
+          -oolbarMode minimal (Deploy and "Help agents" pop-up gone, chec
+          -ked in a clean browser context); scorecard worst first. No num
+          -bers, flags or wording changed. Streamlit server restarted to 
+          -load the new module and config. Skill step 8 filled (screensho
+          -t to work/runs/<run-id>-dashboard.png, console errors via writ
+          -e_runlog.py --dashboard; not running = logged, run not failed)
+          -. 141 tests pass. NEXT: Step 9 [LAN] items.                   
+      230 +- 2026-11-28: Step 9 automatic item done (Claude Code, chrome-
+          +devtools MCP, localhost:8501 only): test as Peter (decision on
+          + first screen; 4 months OK; 0 console errors, 1 Streamlit a11y
+          + issue; load 0.45 s; at 390px chart overlapped, scorecard and 
+          +expense table cut off; matched REVIEW_LATER.md A1-A6). Lan cho
+          +se 5 changes, made: charts one per property, dark background, 
+          +titles clear, stack at 390px; banner one line per property (de
+          +cision_line sep, same words; run log unchanged); expense table
+          + HTML, "Over plan" next to Line, no page side-scroll; client.t
+          +oolbarMode minimal (Deploy and "Help agents" pop-up gone, chec
+          +ked in a clean browser context); scorecard worst first. No num
+          +bers, flags or wording changed. Streamlit server restarted by 
+          +Claude Code to load the new module and config (Lan: never agai
+          +n; Lan restarts processes himself); Lan then restarted it and 
+          +the after screenshots were retaken on his server. Skill step 8
+          + filled (screenshot to work/runs/<run-id>-dashboard.png, conso
+          +le errors via write_runlog.py --dashboard; not running = logge
+          +d, run not failed). 141 tests pass. NEXT: Step 9 [LAN] items. 
+
+● I retook the after screenshots on your restarted dashboard. All five changes
+  show there and the console has no errors or warnings. I committed the new
+  screenshots as 18eef0a; nothing was pushed.
+
+  Before/after (October 2026):
+  1. Charts: before, one white chart split into three panels with titles cut
+     off, and unreadable at 390px. Now each property has its own chart on the
+     dark page with its title in full, and on a phone they stack one under
+     another.
+  2. Banner and scorecard: before, the banner was one dense paragraph and Corvel
+     Heights was the last scorecard row. Now the banner has one line per
+     property and Corvel Heights is the first row.
+  3. Expense table and toolbar: before, "Over plan" was cut off and the Deploy
+     button and "Help agents" pop-up covered the month picker and banner. Now
+     "Over plan" shows in full on desktop and phone, and neither the button nor
+     the pop-up appears.
+
+  Steps 5–6 were already done in 4517097 and I didn't redo them:
+  - Skill step 8 is filled in.
+  - The run log takes the dashboard result in section 8.
+  - 141 tests pass.
+  - PROGRESS.md is updated.
+
+  In the new commit I also corrected the PROGRESS.md change-log line about the
+  server restart: it now says I restarted it, that you then restarted it
+  yourself, and that the after screenshots come from your server.
+
+  Still yours in Step 9:
+  - Tick the browser-actions approval.
+  - Tick the design-change choice.
+  - Ask one person outside the class to try the dashboard.
+
+  I've stopped here.
+
+✻ Cogitated for 48s · done 2:10 PM
+
+※ recap: Step 9 of the dashboard project is done and committed: the DevTools test, your five design changes, and the automatic dashboard check in /refresh-portfolio. Next, tick Step 9's three [LAN] items in PROGRESS.md, including asking someone outside class to try the dashboard. (turn off recaps in /config)

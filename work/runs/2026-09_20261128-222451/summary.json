@@ -1,0 +1,90 @@
+{
+  "run_id": "2026-09_20261128-222451",
+  "month": "2026-09",
+  "properties": {
+    "P1": {
+      "occupancy_pct": 95.8,
+      "collections_pct": 98.9,
+      "loss_to_lease_pct": 1.7,
+      "late_61_plus": 0,
+      "noi": 56978,
+      "noi_budget": 57693,
+      "noi_vs_budget_pct": -1.2,
+      "dscr": 1.52,
+      "annualized_basis": "trailing_3m",
+      "cash_flow_after_ds": 18754,
+      "cash_on_cash_pct": 3.2,
+      "flags": {
+        "F2": {
+          "level": "AMBER",
+          "value": "1 line(s) over budget",
+          "action": "Ask the manager to explain repairs_maintenance"
+        }
+      }
+    },
+    "P2": {
+      "occupancy_pct": 94.8,
+      "collections_pct": 98.6,
+      "loss_to_lease_pct": 1.6,
+      "late_61_plus": 0,
+      "noi": 109995,
+      "noi_budget": 110519,
+      "noi_vs_budget_pct": -0.5,
+      "dscr": 1.55,
+      "annualized_basis": "trailing_3m",
+      "cash_flow_after_ds": 38953,
+      "cash_on_cash_pct": 3.2,
+      "flags": {}
+    },
+    "P3": {
+      "occupancy_pct": 90.8,
+      "collections_pct": 96.3,
+      "loss_to_lease_pct": 1.9,
+      "late_61_plus": 0,
+      "noi": 133192,
+      "noi_budget": 140044,
+      "noi_vs_budget_pct": -4.9,
+      "dscr": 1.27,
+      "annualized_basis": "trailing_3m",
+      "cash_flow_after_ds": 25931,
+      "cash_on_cash_pct": 2.4,
+      "flags": {
+        "F1": {
+          "level": "AMBER",
+          "value": "1.27x vs 1.25x minimum",
+          "action": "Close to the loan minimum: watch expenses and reserves"
+        },
+        "F3": {
+          "level": "AMBER",
+          "value": "NOI $133,192 vs budget $140,044 (-4.9%)",
+          "action": "Profit before the loan behind plan by $6,852"
+        },
+        "F4": {
+          "level": "AMBER",
+          "value": "90.8% vs 94% market",
+          "action": "Leasing behind the Dallas market"
+        },
+        "F5": {
+          "level": "AMBER",
+          "value": "96.3%",
+          "action": "Collections behind: ask for the late-rent plan"
+        }
+      }
+    },
+    "PORTFOLIO": {
+      "occupancy_pct": 93.2,
+      "collections_pct": 97.6,
+      "loss_to_lease_pct": 1.7,
+      "late_61_plus": 0,
+      "noi": 300165,
+      "noi_budget": 308256,
+      "noi_vs_budget_pct": -2.6,
+      "dscr": 1.41,
+      "annualized_basis": "trailing_3m",
+      "cash_flow_after_ds": 83638,
+      "cash_on_cash_pct": 2.9,
+      "flags": {}
+    }
+  },
+  "suspicious_notes": []
+}
