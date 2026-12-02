@@ -1,7 +1,7 @@
 # PROJECT_BRIEF.md: Portfolio Pulse (ITOM 4336 Final Project)
 
 Owner: Lan Vu (SMU Cox, working alone). Course: ITOM 4336 AI in Business, Dr. Karthik Kannan. Presentation: Wed Dec 2, 2026.
-Status as of 2026-11-28: Steps P and 0-10 built and run; open [LAN] items remain in Steps 1, 7, 9 and 10. Live status is in PROGRESS.md.
+Status as of 2026-12-01: all steps are done; see PROGRESS.md for the live status.
 
 This is the one-page-per-topic overview of the whole project: what it is for, how it will be built, how it is graded, and how to check it. Details live in the files it points to; if this brief and a detail file disagree, the detail file wins and this brief must be corrected.
 

@@ -67,6 +67,14 @@ def chip(level: str) -> str:
             f'padding:1px 7px;font-size:0.75em;font-weight:600;white-space:nowrap">{icon} {level}</span>')
 
 
+def loan_payment_line(r) -> str:
+    """Outside-person test (Lan, 2026-12-01): the stored monthly_payment under the F1 chip; nothing if missing."""
+    v = r.get("monthly_payment")
+    if v is None or (isinstance(v, str) and not v.strip()) or pd.isna(v):
+        return ""
+    return f'<br><span style="font-size:0.8em;color:#666">loan payment {money(float(v))} this month</span>'
+
+
 def md(text: str) -> str:
     """Escape $ so Streamlit markdown does not read money as maths."""
     return text.replace("$", r"\$")
@@ -124,7 +132,9 @@ box(md(decision_line(status, names, pm_m, flags_m, lines_m, sep="  \n")))  # one
 # no flag colours (the portfolio row carries no flags).
 if "PORTFOLIO" in pm_m.index:
     st.markdown(f'<div style="border:1px solid rgba(128,128,128,0.35);border-radius:6px;padding:8px 12px;'
-                f'margin:4px 0 12px 0">{html.escape(portfolio_line(pm_m.loc["PORTFOLIO"]))}</div>'
+                f'margin:4px 0 12px 0">'
+                f'{html.escape(portfolio_line(pm_m.loc["PORTFOLIO"])).replace("Whole portfolio:", "<b>Whole portfolio:</b>", 1)}'
+                f'</div>'
                 .replace("$", "&#36;"), unsafe_allow_html=True)
 
 early = (pm_m.loc[pids, "annualized_basis"] == "early_estimate").any()
@@ -164,7 +174,8 @@ for pid in sorted(pids, key=lambda p: STATUS_RANK[status[p]]):  # worst first; t
     cells = [f'<td style="{td}"><b>{html.escape(names[pid])}</b><br>'
              f'<span style="font-size:0.8em;color:#666">{status[pid]}</span></td>']
     for flag, _ in cols:
-        cells.append(f'<td style="{td}">{cell_value(flag, r, fl)}<br>{chip(fl.loc[flag, "level"])}</td>')
+        cells.append(f'<td style="{td}">{cell_value(flag, r, fl)}<br>{chip(fl.loc[flag, "level"])}'
+                     f'{loan_payment_line(r) if flag == "F1" else ""}</td>')
     cells.append(f'<td style="{td}">{money(r.cash_flow_after_ds)}</td>')
     cells.append(f'<td style="{td}">{pct(r.cash_on_cash)}</td>')
     rows.append("<tr>" + "".join(cells) + "</tr>")

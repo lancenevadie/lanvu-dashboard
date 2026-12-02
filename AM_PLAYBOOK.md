@@ -147,6 +147,7 @@ Reviewer tolerance (section 6, step 5) (Lan, 2026-11-28): the reviewer's recompu
 - First line = the decision: which property needs attention and why, e.g. "Oak Row needs attention: DSCR 1.18x vs 1.25x minimum; repairs 22% over budget. Two properties on track." (example figures)
 - Show the data month ("Results for October 2026") at the top
 - "Whole portfolio" box under the top line (Lan, 2026-11-28): "Whole portfolio: profit before the loan $X (Y% vs plan); loan safety cushion Z.ZZx", read from the stored PORTFOLIO row of the selected month (sum of the three properties, section 3); "(early estimate)" added in months 1–2. No flag colour: the portfolio row carries no flags.
+- Loan payment line and bold portfolio label (Lan, 2026-12-01, outside-person test): under the loan safety cushion level chip, each property shows "loan payment $X this month" from the stored monthly_payment (nothing shown if it is missing), so profit before the loan minus the loan payment equals the cash left for owners; the label "Whole portfolio:" in the box is bold. No new figure or calculation.
 - Labels use "Peter's words" from section 3, never column names
 - At least: a property scorecard (flags F1–F8), NOI vs budget by month, late-rent table
 - Footer: "VBL Residential Partners, LLC is a fictional firm created for a class project; all property data is generated. Rent check (F9): HUD FY2026 Fair Market Rents. Occupancy benchmark: DFW 94% in Q3 2026 (CRE Daily, citing Colliers data)."

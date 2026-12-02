@@ -344,6 +344,50 @@ def test_online_mysql_failure_without_local_copy(monkeypatch):
     assert "db.example.test" not in " ".join(e.value for e in at.error)
 
 
+# ---------- outside-person test changes (Lan, 2026-12-01) ----------
+def scorecard(at: AppTest) -> str:
+    """The scorecard table's HTML (the markdown block holding the "Loan safety cushion" header)."""
+    return next(m.value for m in at.markdown if "Loan safety cushion</th>" in m.value)
+
+
+def test_scorecard_shows_loan_payment_per_property():
+    """Each property's stored monthly_payment, under the loan safety cushion chip (October 2026)."""
+    table = scorecard(render(EMPTY))
+    for amount in ("38,224", "71,042", "107,261"):  # Halden Flats, Larkspur Yard, Corvel Heights
+        assert table.count(f"loan payment &#36;{amount} this month") == 1
+    assert table.count("loan payment") == 3  # one per property, no new column
+    assert "Loan payment</th>" not in table
+
+
+def test_loan_payment_line_hidden_when_missing(monkeypatch):
+    """A missing monthly_payment shows nothing extra (never "nan" or "$0")."""
+    import dashboard_db
+    real = dashboard_db.read_db
+
+    def read_without_p3_payment():
+        d = real()
+        d["pm"] = d["pm"].copy()
+        d["pm"].loc[d["pm"].property_id == "P3", "monthly_payment"] = None
+        return d
+
+    monkeypatch.setattr(dashboard_db, "read_db", read_without_p3_payment)
+    table = scorecard(render(EMPTY))
+    assert table.count("loan payment") == 2
+    assert "&#36;107,261" not in table and "nan" not in table.lower()
+
+
+def test_whole_portfolio_label_is_bold():
+    at = render(EMPTY)
+    assert any("<b>Whole portfolio:</b> profit before the loan &#36;291,936 (-6.7% vs plan); "
+               "loan safety cushion 1.39x" in m.value for m in at.markdown)
+
+
+def test_loan_payment_line_in_playbook():
+    playbook = (ROOT / "AM_PLAYBOOK.md").read_text(encoding="utf-8")
+    line = next(x for x in playbook.splitlines() if x.startswith("- Loan payment line and bold portfolio label"))
+    assert "(Lan, 2026-12-01, outside-person test)" in line and '"loan payment $X this month"' in line
+
+
 def test_laptop_without_database_still_says_no_database_yet(monkeypatch):
     _no_local_db(monkeypatch)
     st.cache_data.clear()

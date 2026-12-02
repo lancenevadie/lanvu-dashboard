@@ -20,12 +20,13 @@ Master copy: `PROGRESS.md` in the project folder. The claude.ai Project doc `cla
 Peter (fictional) is an equity asset manager at VBL Residential Partners, LLC (fictional), a Dallas firm that owns three Class A mid-rise multifamily properties (48, 96, 120 units) with fixed-rate loans. Each month the property managers send a package per property: a rent roll and an operating statement. One command (`/refresh-portfolio data/raw/<YYYY-MM>/`) validates the files, calculates occupancy, collections, loss-to-lease, NOI vs budget, DSCR vs the loan minimum, and cash-on-cash return, has a reviewer subagent recheck the figures, waits for Lan's approval, loads SQLite, and updates a Streamlit dashboard that leads with what Peter should act on. Chrome DevTools MCP checks the dashboard after each run. Property data is generated; market data is public (HUD FY2026 Fair Market Rents; DFW occupancy 94% in Q3 2026 via CRE Daily; HUD Dallas-Plano-Irving market analysis 2024 for reference). CoStar is not used.
 
 ## Current position
-- Last updated: 2026-11-29 CT
-- NEXT: audit fixes; Lan's decisions, outside-person test, report, synthesis; Step 11 Part C (Lan)
-- Open [LAN] items: Step 9 outside-person test; Step 10 approve each run's database write / check README, finish decisions.md; Step 7 write the decisions on why each agent exists; Step 1 D4/D5 and the AM_PLAYBOOK.md approval; Step 11 change the MySQL password.
+- Last updated: 2026-12-01 CT
+- NEXT: submission (PDFs, zip, final check)
+- Open [LAN] items: Step 12 submit the zip (no .env), report and synthesis.
+- Done since 11/29: decisions.md D5/D6 written by Lan (eccf1e8); outside-person test 2026-12-01 (a friend with a finance background, not in the course; live app, October 2026; 5 of 6 tasks right without help; Lan's decisions: show each property's loan payment next to the loan safety cushion, make the "Whole portfolio:" label stand out, keep no LTV); cloud bonus live at https://lanvu-dashboard.streamlit.app reading the class MySQL database (deployed from the public repo lancenevadie/lanvu-dashboard, a fresh one-commit copy); MySQL password changed by Lan.
+- 2026-12-01: outside-person test changes made (Claude Code): loan payment line under the loan safety cushion and bold "Whole portfolio:" label (display only, no figure changed); AM_PLAYBOOK.md §7 line; Step 10 database-write box ticked (Lan).
 - Done: Step P; Step 0 (commit 4bb7632); Step 1 reference data (commits 00ff965 and 0132946: market.csv, properties.csv, loans.csv, budget.csv, SOURCES.md, 3 scripts; transcript work/transcripts/step-1.txt). Class MySQL login received 11/27 by email from Dr. Kannan (host, port 25060, username, database, temporary password). The values live ONLY in that email and, from Step 11, in .env and Streamlit Secrets; never in chat, PROGRESS.md or any repo file. The temporary password was pasted in Claude chat once on 11/27, so Lan changes it first (scripts/mysql_change_password.py asks for it in the terminal and stores nothing).
 - Starting figures: DSCR P1 1.50x, P2 1.55x, P3 1.30x; cash-on-cash 3.1%, 3.2%, 2.6%; LTV 47.5%, 46.8%, 55.5%.
-- Open questions [LAN]: Present on this Windows laptop too? Is Dec 2 also the final-delivery deadline? Proposal submitted, and does this project match it?
 
 ## Environment notes (for every tool)
 - Windows, PowerShell. Use `.venv\Scripts\python.exe` (built with `py -3.12 -m venv .venv`). Plain `python` points to Anaconda; do not use it.
@@ -85,12 +86,12 @@ Authority: items 1-4 are the graded rules and win any conflict. Item 5 is a guid
 - [x] Projects folder connected to the Claude chat
 - [x] [LAN] `git config --global` user.name "Lan Vu", user.email [school email removed] (private repo if the bonus is done, so the email stays private)
 - [x] Resources in itom-final-resources\: FY26_FMRs(+_revised).xlsx, fy2026_safmrs(+_revised).xlsx, HUD Dallas CHMA 2024 PDF, Fannie Mae term sheet PDF, 3 course guide PDFs. Use the _revised HUD files.
-- [ ] [LAN] GitHub account (free). Can wait until Step 11.
+- [x] [LAN] GitHub account (free). Can wait until Step 11. (lancenevadie)
 Graded items: enables R3 (Node + Chrome), B-Cloud (Git + GitHub), X-Secret (resources folder outside the repo)
 
 ### Step 0 · Setup (Thu 26)
 - [x] [LAN] Class DB request email sent (11/26)
-- [ ] [LAN] Join a Canvas group by yourself
+- [x] [LAN] Join a Canvas group by yourself (joined, solo)
 - [x] Folders, .gitignore, .venv (py -3.12) + requirements.txt, CLAUDE.md rules, AM_PLAYBOOK.md (replaces definitions.md), decisions.md D1-D3, PROJECT_BRIEF.md, README stub; git init (deny rule moves to Step 7; SOURCE.md checksums move to Step 2)
 - [x] [LAN] File list checked: nothing secret; first commit 4bb7632
 - [x] [LAN] Decisions D1 (user), D2 (Class A), D3 (thresholds) recorded
@@ -102,8 +103,8 @@ Graded items: Q-Agents (CLAUDE.md) · R6 (README) · X-Secret (.gitignore) · P-
 - [x] Generate properties, loans and budgets (Jul-Oct 2026, incl. income lines) into data/reference/ (commit 00ff965)
 - [x] [LAN] Sanity-check done: P2 studio raised to $1,700; property tax corrected 1.6% -> 2.0% of price with loans resized; F4 benchmark changed to 94% occupancy; DSCR 1.50/1.55/1.30x, LTV < 80%, cash-on-cash positive
 - [x] Fix the occupancy source label in build_market.py / market.csv / SOURCES.md to: "DFW occupancy 94% in Q3 (2026), CRE Daily, Nov 13 2026, citing Colliers data (credaily.com/?p=225424)"
-- [ ] [LAN] Write decisions D4 (generated vs public data; why the revised HUD file) and D5 (property tax and F4 benchmark corrections)
-- [ ] [LAN] Approve the AM_PLAYBOOK.md update (written by Claude chat 11/27; committed, status CONFIRMED): status CONFIRMED; §2 lists market_occupancy_benchmark; F4 = below 94% amber, under 89% red; property tax basis; footer and sources
+- [ ] [LAN] Write decisions D4 (generated vs public data; why the revised HUD file) and D5 (property tax and F4 benchmark corrections) (D5 done, eccf1e8; D4 not written: optional, the data choice is covered in report section 4 and data/reference/SOURCES.md)
+- [x] [LAN] Approve the AM_PLAYBOOK.md update (written by Claude chat 11/27; committed, status CONFIRMED): status CONFIRMED; §2 lists market_occupancy_benchmark; F4 = below 94% amber, under 89% red; property tax basis; footer and sources (status CONFIRMED; D5 written by Lan, eccf1e8)
 Graded items: R4 · Q-Create · D-Report §4 · P-Dec
 
 ### Step 2 · Generator (Thu 26)
@@ -133,7 +134,7 @@ Graded items: R1 · R6 · P-Run
 ### Step 7 · Agents and safety (Sat 28)
 - [x] Write the reviewer subagent, the approval stop, and the data/raw hook; test the hook (2026-11-28: live test blocked all 4 attempts; raw files unchanged)
 - [x] [LAN] Approve or reject the database write when the workflow asks (2026-11-28: run 2026-10_20261128-131050 loaded, Lan confirmed)
-- [ ] [LAN] Write decisions on why each agent exists
+- [x] [LAN] Write decisions on why each agent exists (decisions.md D6)
 Graded items: R2 · Q-Agents · Q-Check · X-Approval
 
 ### Step 8 · Broken-file test (Sat 28)
@@ -145,27 +146,27 @@ Graded items: Q-Robust · D-Report §6 · P-Dec
 - [x] [LAN] Approve the MCP install and its browser actions when prompted (2026-11-28: install approved by Lan; .mcp.json added at project scope with --no-usage-statistics; browser actions approved by Lan)
 - [x] Run the test report; propose 3 design changes (2026-11-28, Claude Code with chrome-devtools MCP; screenshots in work/screenshots/step9-*)
 - [x] [LAN] Choose which design changes to make (2026-11-28: Lan chose 5 in chat: charts, banner lines, expense table, toolbar, scorecard order; all made)
-- [ ] [LAN] Ask one person outside the class to try the dashboard; note what they said and what changed
+- [x] [LAN] Ask one person outside the class to try the dashboard; note what they said and what changed (2026-12-01; changes in this session)
 Graded items: R3 · Q-UX · Q-Agents · D-Report §3
 
 ### Step 10 · Proof (Mon 30)
 - [x] Run 2+ full months; save logs and screenshots; time the run (2026-09 run 2026-09_20261128-143208: 2.8 min, 1.7 waiting; 2026-10 run 2026-10_20261128-143607: 3.6 min, 2.6 waiting; both LOADED, reviewer PASS, dashboard check OK. October finished from files after a /clear: approved load, skill steps 7-9 resumed)
-- [ ] [LAN] Approve each run's database write; check README instructions work
-- [ ] [LAN] Finish decisions.md in your own words
+- [x] [LAN] Approve each run's database write; check README instructions work (Lan approved both proof runs 2026-09_20261128-224216 and 2026-10_20261128-224707, log section 6; ticked 2026-12-01)
+- [x] [LAN] Finish decisions.md in your own words (D1-D3, D5, D6; eccf1e8)
 Graded items: R6 · D-Zip · Q-Value · P-Dec · D-Report §5
 
 ### Step 11 · Cloud bonus (Mon 30, optional)
-- [ ] [LAN] Put the DB password into .env and .streamlit/secrets.toml yourself (never in chat)
-- [ ] [LAN] FIRST, as soon as possible: change the temporary MySQL password (pip install pymysql; .venv\Scripts\python.exe scripts\mysql_change_password.py). Keep the new one in a password manager only. Delete any pasted copy of the email outside the inbox.
-- [ ] Switch the app to MySQL; test locally
-- [ ] [LAN] Read the file list before the first GitHub push; confirm no .env, secrets.toml, .db or course PDFs
-- [ ] [LAN] Sign in to GitHub and Streamlit; paste secrets into the Streamlit settings; open the link in a private window
+- [x] [LAN] Put the DB password into .env and .streamlit/secrets.toml yourself (never in chat) (secrets filled by Lan)
+- [x] [LAN] FIRST, as soon as possible: change the temporary MySQL password (pip install pymysql; .venv\Scripts\python.exe scripts\mysql_change_password.py). Keep the new one in a password manager only. Delete any pasted copy of the email outside the inbox. (password changed)
+- [x] Switch the app to MySQL; test locally (app reads MySQL; footer checked)
+- [x] [LAN] Read the file list before the first GitHub push; confirm no .env, secrets.toml, .db or course PDFs (file list checked before push)
+- [x] [LAN] Sign in to GitHub and Streamlit; paste secrets into the Streamlit settings; open the link in a private window (live app https://lanvu-dashboard.streamlit.app checked in a private window)
 Graded items: B-Cloud · D-Report §7 · X-Secret
 
 ### Step 12 · Present and submit (Tue Dec 1)
-- [ ] Draft the report §1-8 and the diagram/slides
-- [ ] [LAN] Check every report claim is true and you can explain it; AI-use statement included
-- [ ] [LAN] Write the synthesis yourself, 1-2 pages, no AI writing
+- [x] Draft the report §1-8 and the diagram/slides (report sections 1-8, diagram and 4 slides drafted)
+- [x] [LAN] Check every report claim is true and you can explain it; AI-use statement included (report claims checked with Claude chat; AI-use statement included)
+- [x] [LAN] Write the synthesis yourself, 1-2 pages, no AI writing (synthesis written by Lan, 2 pages, 12 pt)
 - [ ] [LAN] Rehearse the 6-minute talk twice with a timer; test the HDMI/USB-C adapter
 - [ ] [LAN] Submit the zip (no .env), report and synthesis
 - [ ] Final Product Pack for Lan and outside LLM review
@@ -245,3 +246,4 @@ R1→6 · R2→7 · R3→P,9 · R4→1,2,4 · R5→5 · R6→0,6,10 · Q-Value�
 - 2026-11-29: Step 11 Part A (Claude Code; no database connected, nothing pushed): requirements.txt pinned to .venv (pandas 3.1.1, openpyxl 3.1.5, streamlit 1.67.0, plotly 7.2.0, pytest 9.2.0, pymysql 1.2.4, cryptography 50.0.2; .venv is Python 3.12.4); .env and .streamlit/secrets.toml created with the five DB_ keys empty (git-ignored, checked with git check-ignore; Lan fills them in his own editor); guard files proposed by Claude Code and copied in by Lan: deny rules and hook block agents from reading, writing, searching or naming the two secret files (only plain `git check-ignore` allowed) and from running copy_to_mysql.py, db_check.py and mysql_change_password.py (Lan runs them in plain PowerShell); hook matcher adds Read, Grep, Glob; pipeline_common.read_env (no python-dotenv); mysql_change_password.py reads host/port/user from .env if filled in, passwords by getpass only, says the connection is encrypted but the certificate is not verified; new scripts/db_check.py (prints account, database, "Login OK"; on error one line, never the password or error text). +91 tests (69 guard, 22 login, fake connections); 369 pass. Neither script run. Part B plan (copy_to_mysql.py, dashboard on MySQL with SQLite fallback, config.toml/README) agreed; footer data-source wording is [LAN].
 - 2026-11-29: Step 11 Part B (Claude Code; no database connected, no script or dashboard run, nothing committed): new scripts/copy_to_mysql.py (Lan runs it in plain PowerShell after every approved load.py: terminal-only yes/no, empty key named before connecting, plan of 7 tables with row counts, every value checked to fit before connecting (key columns VARCHAR(64), other text TEXT, INT range), one transaction with rollback, re-count = FAIL on any difference, error type only; validation_notes gets id INT AUTO_INCREMENT PRIMARY KEY in MySQL only, Lan); app/dashboard.py reads the class MySQL database when all five Streamlit secrets are filled in (one cached connection, same queries, cached 10 min), else SQLite as before; on a MySQL error a warning with the error type only, then SQLite; figures and layout unchanged; data-source line under the footer, wording added to AM_PLAYBOOK.md §7 (Lan, 2026-11-29); .streamlit/config.toml no longer sets server.address (Streamlit Cloud), local runs use `--server.address localhost` (README, dashboard docstring, REVIEW_PACK.md); REVIEW_LATER.md E24 FIXED; README "Cloud database (bonus)" section. AppTest reads the project's secrets file when at.secrets is empty (Streamlit source), so tests/conftest.py blocks every real pymysql.connect. +28 tests (23 copy, 5 dashboard source); 397 pass. NEXT for Step 11: Lan fills in the secret files, changes the password, runs db_check.py and copy_to_mysql.py, restarts the dashboard and checks the footer.
 - 2026-11-29: Audit fixes (Claude Code; findings from ChatGPT, Codex and the Claude Code audit, verified by Claude chat; no figure, flag, threshold or proof-run changes; nothing committed): wording A1 "loan safety cushion ... assumed 1.25x loan minimum" and A2 footer "Rent check (F9): HUD FY2026 Fair Market Rents." in AM_PLAYBOOK.md §7, dashboard and README; README cloud fallback note and honest approval limits (load.py and copy_to_mysql.py ask only when run as a command); REVIEW_PACK.md facts (3.0/2.2 and 2.8/1.8 minutes, MySQL or local source, 417 tests, E11/E12/E24 fixed, cloud code built not deployed); REVIEW_LATER.md E11, E12 FIXED; dashboard charts stop at the picked month; MySQL reader moved to scripts/dashboard_db.py (autocommit, one read at a time, close + clear on error, cache 60 s; online with no local copy: "The class database could not be reached; please try again in a minute."); late-rent bucket "current" = "Not yet late"; copy_to_mysql.py says "after the data was copied" for an error after the commit; validate.py STOP rules C1-C5 (zero totals or budget NOI, lease_end before lease_start, a different month's file resent, foreign unit_id, lease_start after month end), AM_PLAYBOOK.md §5 (Lan, 2026-11-29). 2026-07..10 validate OK; 2026-11 the same 5 problems. +20 tests; 417 pass. Lan restarts the dashboard to see it.
+- 2026-12-01: Outside-person test changes (Claude Code; display only, no figure, flag, threshold or wording changed beyond these): scorecard "Loan safety cushion" cell shows "loan payment $X this month" from the stored monthly_payment (Corvel Heights Oct 2026: $122,602 - $107,261 = $15,341 cash left for owners), nothing if missing; "Whole portfolio:" label bold; AM_PLAYBOOK.md §7 line (Lan, 2026-12-01, outside-person test); +4 tests. Status lines refreshed (Current position, PROJECT_BRIEF.md, REVIEW_LATER.md E15/E16/E19/E20/F13/F19-F21, README live-app line); Step 10 database-write box ticked by Lan. Lan restarts the dashboard to see it.

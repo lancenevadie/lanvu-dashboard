@@ -90,6 +90,7 @@ Always use `.venv\Scripts\python.exe`. Never use plain `python` (on this laptop 
 The tests never connect to a real database (fake connections only; `tests/conftest.py` blocks any real MySQL login).
 
 ## Cloud database (bonus)
+Live app: https://lanvu-dashboard.streamlit.app (reads the class MySQL database; deployed from a public copy of the committed files).
 The dashboard can read the class MySQL database instead of the local file. Lan does every step himself, in plain PowerShell in the project folder, never inside Claude Code:
 1. Fill in `.env` and `.streamlit/secrets.toml` yourself, in your own editor: the five keys `DB_HOST`, `DB_PORT`, `DB_USER`, `DB_PASSWORD`, `DB_NAME` from the professor's email. Never paste them in a chat. Both files are git-ignored.
 2. Change the starting password (it asks for the current and new passwords, hidden):
